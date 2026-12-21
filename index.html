@@ -107,7 +107,21 @@
     .table-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
     .t-item { background: #dcfce7; border: 2px solid #86efac; border-radius: 12px; padding: 12px; text-align: center; font-weight: 900; color: #14532d; }
     .feedback { margin-top: 10px; font-weight: 900; text-align: center; min-height: 22px; }
-    @media print { header, .tabs, .hud button, #summaryActions, #preBox { display: none !important; } body { background: #fff; } }
+
+    @media print {
+      @page { size: auto; margin: 8mm; }
+      header, .tabs, .hud button, #summaryActions, #preBox, .unlink-btn { display: none !important; }
+      html, body { height: auto !important; overflow: visible !important; background: #fff !important; }
+      .container { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
+      .panel { border: 2px solid #cbd5e1 !important; box-shadow: none !important; padding: 8px !important; break-inside: avoid; }
+      .hud { margin-bottom: 6px !important; padding: 6px 10px !important; font-size: 0.85rem !important; }
+      .match-board { gap: 5px !important; }
+      .match-col-title { padding: 3px !important; margin-bottom: 4px !important; font-size: 0.82rem !important; }
+      .match-list { gap: 4px !important; }
+      .q-card, .drop-slot { min-height: 32px !important; padding: 4px 8px !important; font-size: 0.82rem !important; border-radius: 8px !important; }
+      .feedback { margin-top: 6px !important; min-height: 18px !important; font-size: 0.9rem !important; }
+      .summary-card { margin-top: 6px !important; padding: 8px !important; font-size: 0.85rem !important; break-inside: avoid; page-break-inside: avoid; }
+    }
   </style>
 </head>
 <body>
@@ -372,125 +386,3 @@
             const medal = right === pairs.length ? '<div class="medal">وسام الإتقان: بطل ' + tableSelect.options[tableSelect.selectedIndex].text + '</div>' : '';
             const cmp = preScore !== null ? '<div>المقارنة: قبل (' + toAr(preScore) + '/٣) ← بعد (' + toAr(right) + '/' + toAr(pairs.length) + ')</div>' : '';
             const errTxt = wrongPairs.length ? '<div>الأخطاء: ' + wrongPairs.map((w) => w.label).join(' ، ') + '</div>' : '<div>لا توجد أخطاء.</div>';
-            sum.innerHTML = medal +
-              '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><input id="stuName" placeholder="اسم الطالب (اختياري)" style="border:1px solid #cbd5e1;max-width:210px" /><button class="soft-btn" id="copySum" type="button">نسخ الملخص</button><button class="soft-btn" id="printSum" type="button">طباعة</button>' +
-              (wrongPairs.length ? '<button class="secondary-btn" id="retryErr" type="button">إعادة فرز الخطأ (' + toAr(wrongPairs.length) + ')</button>' : '') + '</div>' +
-              cmp + errTxt;
-
-            document.getElementById('copySum').addEventListener('click', () => {
-              const name = (document.getElementById('stuName').value || 'طالب').trim();
-              const txt = 'مجمع الجهراء التعليمي - ' + name + ' - ' + tableSelect.options[tableSelect.selectedIndex].text + ' - النتيجة: ' + toAr(right) + '/' + toAr(pairs.length);
-              navigator.clipboard && navigator.clipboard.writeText(txt);
-              fb.textContent = 'تم نسخ الملخص.';
-            });
-            document.getElementById('printSum').addEventListener('click', () => window.print());
-            const retryErr = document.getElementById('retryErr');
-            if (retryErr) retryErr.addEventListener('click', () => renderMatch(wrongPairs.map((w) => w.key)));
-            return;
-          }
-          const el = slotEls[idx], slotId = Number(el.dataset.slot), ans = Number(el.dataset.ans), pair = pairs.find((x) => x.id === placements[slotId]);
-          el.classList.add('checking'); fb.textContent = 'فرز الفقرة ' + toAr(idx + 1) + ' من ' + toAr(slotEls.length) + '...';
-          const mark = document.createElement('span'); mark.className = 'grade-mark';
-          if (pair && pair.ans === ans) { right++; el.classList.add('correct'); mark.textContent = '✓'; beep(780, 0.1); }
-          else { el.classList.add('wrong'); mark.textContent = '✕'; beep(250, 0.12); if (pair) { addStubborn(pair.key); wrongPairs.push(pair); } }
-          el.appendChild(mark); idx++; gradeTimer = setTimeout(stepGrade, 320);
-        }
-        stepGrade();
-      });
-    }
-
-    function renderQuiz() {
-      let score = 0, q = 1, cur = getPair();
-      function draw() {
-        const set = {}; set[cur.ans] = true; const opts = [cur.ans];
-        while (opts.length < 4) { const d = Math.floor(Math.random() * 10) + 1, c = Math.max(0, cur.ans + (Math.random() < 0.5 ? d : -d)); if (!set[c]) { set[c] = true; opts.push(c); } }
-        panel.innerHTML = '<div class="hud"><span>السؤال: ' + toAr(q) + '</span><span>النقاط: ' + toAr(score) + '</span></div><div class="big-q">' + cur.label + ' = ؟</div><div class="choices">' + shuffle(opts).map((o) => '<button class="choice-btn" data-v="' + o + '">' + toAr(o) + '</button>').join('') + '</div><div class="feedback" id="qFb"></div>';
-        panel.querySelectorAll('.choice-btn').forEach((btn) => btn.addEventListener('click', () => {
-          const v = Number(btn.dataset.v);
-          if (v === cur.ans) { score += 10; beep(760, 0.14); document.getElementById('qFb').textContent = 'أحسنت'; }
-          else { addStubborn(cur.key); beep(220, 0.18); document.getElementById('qFb').textContent = 'الصحيح: ' + toAr(cur.ans); }
-          q++; cur = getPair(); setTimeout(draw, 450);
-        }));
-      }
-      draw();
-    }
-
-    function renderMemory() {
-      const pairs = getUniquePairs(6), cards = shuffle(pairs.flatMap((p, i) => [{ id: i, text: p.label }, { id: i, text: toAr(p.ans) }]));
-      let first = null, lock = false, matched = 0;
-      panel.innerHTML = '<div class="hud"><span>طابق المسألة مع ناتجها</span><span id="mStat">٠ / ٦</span></div><div class="memory-grid" id="mGrid"></div>';
-      const grid = document.getElementById('mGrid');
-      cards.forEach((c) => {
-        const el = document.createElement('div'); el.className = 'mem-card'; el.textContent = '؟';
-        el.addEventListener('click', () => {
-          if (lock || el.className.indexOf('revealed') !== -1 || el.className.indexOf('matched') !== -1) return;
-          el.textContent = c.text; el.classList.add('revealed');
-          if (!first) { first = { el, c }; return; }
-          if (first.c.id === c.id && first.el !== el) { first.el.classList.add('matched'); el.classList.add('matched'); matched++; beep(820, 0.15); document.getElementById('mStat').textContent = toAr(matched) + ' / ٦'; first = null; }
-          else { lock = true; beep(240, 0.15); setTimeout(() => { first.el.textContent = '؟'; first.el.classList.remove('revealed'); el.textContent = '؟'; el.classList.remove('revealed'); first = null; lock = false; }, 600); }
-        });
-        grid.appendChild(el);
-      });
-    }
-
-    function renderRace() {
-      let left = 60, score = 0, cur = getPair();
-      function draw() {
-        const set = {}; set[cur.ans] = true; const opts = [cur.ans];
-        while (opts.length < 4) { const d = Math.floor(Math.random() * 9) + 1, c = Math.max(0, cur.ans + (Math.random() < 0.5 ? d : -d)); if (!set[c]) { set[c] = true; opts.push(c); } }
-        panel.innerHTML = '<div class="hud"><span id="rTime">الوقت: ' + toAr(left) + ' ث</span><span>النقاط: ' + toAr(score) + '</span></div><div class="big-q">' + cur.label + ' = ؟</div><div class="choices">' + shuffle(opts).map((o) => '<button class="choice-btn" data-v="' + o + '">' + toAr(o) + '</button>').join('') + '</div>';
-        panel.querySelectorAll('.choice-btn').forEach((btn) => btn.addEventListener('click', () => { if (left <= 0) return; if (Number(btn.dataset.v) === cur.ans) score++; cur = getPair(); draw(); }));
-      }
-      draw();
-      raceTimer = setInterval(() => { left--; if (left <= 0) { clearTimers(); panel.innerHTML = '<div class="big-q">انتهى الوقت! نتيجتك: ' + toAr(score) + '</div>'; } else { const t = document.getElementById('rTime'); if (t) t.textContent = 'الوقت: ' + toAr(left) + ' ث'; } }, 1000);
-    }
-
-    function renderBalloon() {
-      let lives = 3, score = 0, target = getPair();
-      panel.innerHTML = '<div class="hud"><span id="bT">فرقع ناتج: ' + target.label + '</span><span id="bL">القلوب: ♥♥♥</span><span id="bS">النقاط: ٠</span></div><div class="balloon-arena" id="arena"></div>';
-      const arena = document.getElementById('arena'), colors = ['#ef4444','#3b82f6','#10b981','#f59e0b','#8b5cf6'];
-      balloonTimer = setInterval(() => {
-        if (lives <= 0) return;
-        const right = Math.random() < 0.35; let val = target.ans;
-        if (!right) { const d = (Math.floor(Math.random() * 8) + 1) * (Math.random() < 0.5 ? 1 : -1); val = Math.max(0, target.ans + d); if (val === target.ans) val += 2; }
-        const b = document.createElement('div'); b.className = 'balloon'; b.textContent = toAr(val);
-        b.style.left = (Math.random() * 75 + 6) + '%'; b.style.background = colors[Math.floor(Math.random() * colors.length)];
-        b.addEventListener('click', () => { b.remove(); if (val === target.ans) { score += 10; beep(840, 0.12); target = getPair(); document.getElementById('bT').textContent = 'فرقع ناتج: ' + target.label; document.getElementById('bS').textContent = 'النقاط: ' + toAr(score); } else { lives--; beep(200, 0.16); document.getElementById('bL').textContent = 'القلوب: ' + '♥'.repeat(Math.max(0, lives)); if (lives <= 0) { clearTimers(); arena.innerHTML = '<div class="big-q" style="padding-top:90px">انتهت المحاولات! نقاطك: ' + toAr(score) + '</div>'; } } });
-        arena.appendChild(b); setTimeout(() => b.remove(), 5400);
-      }, 950);
-    }
-
-    function renderTable() {
-      const t = tableSelect.value === 'all' ? 2 : Number(tableSelect.value);
-      let items = ''; for (let i = 0; i <= MAX_NUM; i++) items += '<div class="t-item">' + toAr(t) + ' × ' + toAr(i) + ' = ' + toAr(t * i) + '</div>';
-      panel.innerHTML = '<div class="hud"><span>جدول ' + toAr(t) + ' التفاعلي (٠ إلى ١٠)</span></div><div class="table-grid">' + items + '</div>';
-    }
-
-    document.getElementById('startBtn').addEventListener('click', () => { welcomeScreen.style.display = 'none'; gameApp.style.display = 'block'; render(); });
-    document.getElementById('homeBtn').addEventListener('click', () => { clearTimers(); gameApp.style.display = 'none'; welcomeScreen.style.display = 'block'; });
-    document.getElementById('qrBtn').addEventListener('click', () => {
-      const box = document.getElementById('qrBox'), show = box.style.display !== 'block';
-      box.style.display = show ? 'block' : 'none';
-      if (show) {
-        const url = location.href.indexOf('http') === 0 ? location.href : 'https://abofares999222-eng.github.io/multiplication-game/';
-        document.getElementById('qrLink').textContent = url;
-        document.getElementById('qrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=' + encodeURIComponent(url);
-      }
-    });
-    document.getElementById('projBtn').addEventListener('click', () => {
-      const on = document.body.classList.toggle('projector'), timerEl = document.getElementById('projTimer');
-      clearInterval(projInterval);
-      if (on) {
-        let sec = 60; timerEl.style.display = 'inline-block'; timerEl.textContent = toAr(sec) + ' ث';
-        projInterval = setInterval(() => { sec--; timerEl.textContent = toAr(Math.max(0, sec)) + ' ث'; if (sec <= 0) clearInterval(projInterval); }, 1000);
-      } else timerEl.style.display = 'none';
-    });
-    document.querySelectorAll('.tab').forEach((btn) => btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active'); currentGame = btn.dataset.game; render();
-    }));
-    document.getElementById('soundBtn').addEventListener('click', (e) => { soundOn = !soundOn; e.target.textContent = soundOn ? 'الصوت: يعمل' : 'الصوت: مكتوم'; if (soundOn) beep(660, 0.14); });
-    tableSelect.addEventListener('change', render);
-  </script>
-</body>
-</html>
