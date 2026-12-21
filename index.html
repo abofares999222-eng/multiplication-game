@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مغامرة جدول الضرب</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header h1 { margin: 0; font-size: 1.35rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    select, button {
+      font-family: inherit;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    select { background: #fff; color: var(--text); }
+    .btn { background: var(--accent); color: #111827; }
+    .btn-ghost { background: rgba(255,255,255,0.18); color: #fff; }
+    .container { max-width: 980px; margin: 18px auto; padding: 0 14px 40px; }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab {
+      background: var(--card);
+      border: 2px solid var(--border);
+      color: var(--text);
+      padding: 11px 10px;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+    .tab.active {
+      border-color: var(--primary);
+      background: #eff6ff;
+      color: var(--primary-dark);
+    }
+    .panel {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+    }
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-weight: 700;
+    }
+    .match-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+    .match-col-title {
+      text-align: center;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--primary-dark);
+      font-size: 0.95rem;
+    }
+    .match-list { display: flex; flex-direction: column; gap: 8px; }
+    .q-card, .drop-slot {
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      user-select: none;
+      touch-action: none;
+    }
+    .q-card {
+      background: #dbeafe;
+      border: 2px solid #93c5fd;
+      color: #1e3a8a;
+      cursor: grab;
+    }
+    .q-card.selected { outline: 3px solid var(--accent); transform: scale(1.02); }
+    .q-card.used { opacity: 0.45; }
+    .drop-slot {
+      background: #f8fafc;
+      border: 2px dashed #94a3b8;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .drop-slot.over { border-color: var(--primary); background: #eff6ff; }
+    .drop-slot.correct { border-style: solid; border-color: var(--success); background: #dcfce7; color: #14532d; }
+    .drop-slot.wrong { border-style: solid; border-color: var(--danger); background: #fee2e2; color: #7f1d1d; }
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .choice-btn {
+      background: #f1f5f9;
+      border: 2px solid var(--border);
+      padding: 16px;
+      font-size: 1.25rem;
+      border-radius: 12px;
+    }
+    .big-q { font-size: 2rem; font-weight: 900; text-align: center; margin: 12px 0; }
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 10px;
+    }
+    .mem-card {
+      background: #1d4ed8;
+      color: #fff;
+      min-height: 76px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+    .mem-card.revealed { background: #eff6ff; color: #0f172a; border: 2px solid var(--primary); }
+    .mem-card.matched { background: #dcfce7; color: #14532d; border: 2px solid var(--success); }
+    .balloon-arena {
+      position: relative;
+      height: 320px;
+      background: linear-gradient(180deg, #e0f2fe, #f8fafc);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #bae6fd;
+    }
+    .balloon {
+      position: absolute;
+      bottom: -70px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.14);
+      animation: floatUp linear forwards;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0); }
+      to { transform: translateY(-410px); }
+    }
+    .table-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+    }
+    .t-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      font-weight: 800;
+    }
+    .feedback { margin-top: 12px; font-weight: 800; text-align: center; min-height: 26px; }
+    .primary-btn { background: var(--primary); color: #fff; }
+    .confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 99;
+    }
+    .confetti i {
+      position: absolute;
+      top: -12px;
+      width: 10px;
+      height: 16px;
+      animation: fall 1.8s ease-in forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎯 مغامرة جدول الضرب</h1>
+    <div class="controls">
+      <label for="tableSelect">الجدول:</label>
+      <select id="tableSelect"></select>
+      <button class="btn-ghost" id="soundBtn" type="button">🔊 الصوت: يعمل</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-game="match">المطابقة (عمودان)</button>
+      <button class="tab" data-game="quiz">الاختيار السريع</button>
+      <button class="tab" data-game="memory">الذا
