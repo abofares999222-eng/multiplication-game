@@ -2,79 +2,108 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>مغامرة جدول الضرب</title>
   <style>
     :root {
-      --bg: #f4f7fb;
+      --bg: #fff8eb;
       --card: #ffffff;
       --primary: #2563eb;
       --primary-dark: #1d4ed8;
       --accent: #f59e0b;
       --success: #16a34a;
-      --danger: #dc2626;
+      --danger: #e11d48;
       --text: #0f172a;
-      --border: #e2e8f0;
+      --border: #fde68a;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { max-width: 100%; overflow-x: hidden; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 12% 10%, #fef08a 0%, transparent 28%),
+        radial-gradient(circle at 88% 15%, #fbcfe8 0%, transparent 28%),
+        radial-gradient(circle at 50% 100%, #bae6fd 0%, transparent 35%),
+        var(--bg);
       color: var(--text);
-      min-height: 100vh;
+      min-height: 100dvh;
     }
     header {
-      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      background: linear-gradient(120deg, #ff6b6b, #f59e0b 48%, #2563eb);
       color: #fff;
-      padding: 14px 18px;
+      padding: 14px 16px;
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
       justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.2);
     }
-    header h1 { margin: 0; font-size: 1.3rem; }
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+      text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     select, button {
       font-family: inherit;
       border: none;
-      border-radius: 10px;
-      padding: 9px 13px;
-      font-size: 0.94rem;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: clamp(0.88rem, 1.8vw, 1rem);
       cursor: pointer;
-      font-weight: 700;
+      font-weight: 800;
+      touch-action: manipulation;
+      transition: transform 0.12s ease;
     }
-    select { background: #fff; color: var(--text); min-width: 120px; }
-    .btn-ghost { background: rgba(255,255,255,0.2); color: #fff; }
-    .primary-btn { background: var(--primary); color: #fff; }
-    .secondary-btn { background: #64748b; color: #fff; }
-    .container { max-width: 980px; margin: 16px auto; padding: 0 12px 36px; }
+    button:active { transform: scale(0.97); }
+    select {
+      background: #fff;
+      color: var(--text);
+      min-width: 120px;
+      box-shadow: 0 3px 0 rgba(0,0,0,0.12);
+    }
+    .btn-ghost { background: rgba(255,255,255,0.26); color: #fff; }
+    .primary-btn {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      box-shadow: 0 4px 0 #1e3a8a;
+    }
+    .secondary-btn {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      box-shadow: 0 4px 0 #9a3412;
+    }
+    .container { max-width: 1020px; margin: 14px auto; padding: 0 12px 40px; }
     .tabs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 8px;
       margin-bottom: 14px;
     }
     .tab {
-      background: var(--card);
-      border: 2px solid var(--border);
+      background: #fff;
+      border: 2px solid #e2e8f0;
       color: var(--text);
-      padding: 10px 8px;
-      border-radius: 12px;
-      font-weight: 700;
+      padding: 11px 8px;
+      border-radius: 14px;
+      font-weight: 800;
+      box-shadow: 0 3px 0 #e2e8f0;
     }
-    .tab.active {
-      border-color: var(--primary);
-      background: #eff6ff;
-      color: var(--primary-dark);
-    }
+    .tab[data-game="match"].active { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; box-shadow: 0 3px 0 #93c5fd; }
+    .tab[data-game="quiz"].active { background: #fef3c7; border-color: #d97706; color: #92400e; box-shadow: 0 3px 0 #fcd34d; }
+    .tab[data-game="memory"].active { background: #fce7f3; border-color: #db2777; color: #9d174d; box-shadow: 0 3px 0 #f9a8d4; }
+    .tab[data-game="race"].active { background: #ede9fe; border-color: #7c3aed; color: #5b21b6; box-shadow: 0 3px 0 #c4b5fd; }
+    .tab[data-game="balloon"].active { background: #ccfbf1; border-color: #0d9488; color: #115e59; box-shadow: 0 3px 0 #5eead4; }
+    .tab[data-game="table"].active { background: #dcfce7; border-color: #16a34a; color: #166534; box-shadow: 0 3px 0 #86efac; }
+
     .panel {
       background: var(--card);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
-      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: clamp(12px, 2.5vw, 20px);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      border: 3px solid var(--border);
     }
     .hud {
       display: flex;
@@ -82,121 +111,146 @@
       gap: 10px;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
-      padding: 10px 12px;
-      background: #f8fafc;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      font-weight: 700;
+      margin-bottom: 14px;
+      padding: 11px 14px;
+      background: linear-gradient(90deg, #eff6ff, #fef9c3, #fdf2f8);
+      border-radius: 14px;
+      border: 2px solid #e2e8f0;
+      font-weight: 800;
     }
     .match-board {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
       align-items: start;
+    }
+    @media (max-width: 560px) {
+      .match-board { gap: 8px; }
+      .q-card, .drop-slot { padding: 9px 8px; font-size: 0.9rem; min-height: 52px; }
+      .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     .match-col-title {
       text-align: center;
-      font-weight: 800;
+      font-weight: 900;
       margin-bottom: 8px;
-      color: var(--primary-dark);
+      padding: 7px;
+      border-radius: 10px;
+      color: #fff;
     }
-    .match-list { display: flex; flex-direction: column; gap: 9px; }
+    .q-title { background: linear-gradient(135deg, #2563eb, #0ea5e9); }
+    .a-title { background: linear-gradient(135deg, #ec4899, #f59e0b); }
+    .match-list { display: flex; flex-direction: column; gap: 8px; }
     .q-card, .drop-slot {
-      border-radius: 12px;
-      padding: 12px;
-      min-height: 58px;
+      border-radius: 13px;
+      padding: 11px 12px;
+      min-height: 56px;
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: clamp(0.92rem, 1.8vw, 1.06rem);
       user-select: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
     .q-card {
-      background: #dbeafe;
-      border: 2px solid #93c5fd;
+      background: linear-gradient(135deg, #dbeafe, #e0f2fe);
+      border: 2px solid #60a5fa;
       color: #1e3a8a;
-      cursor: pointer;
+      cursor: grab;
+      touch-action: none;
     }
-    .q-card.selected { outline: 3px solid var(--accent); }
-    .q-card.used { background: #eff6ff; border-style: dashed; opacity: 0.75; }
+    .q-card.selected { outline: 3px solid #f59e0b; transform: scale(1.01); }
+    .q-card.used { background: #f1f5f9; border-style: dashed; border-color: #93c5fd; opacity: 0.78; cursor: default; touch-action: manipulation; }
     .badge-ok {
-      font-size: 0.76rem;
-      background: #1d4ed8;
+      font-size: 0.74rem;
+      background: #16a34a;
       color: #fff;
-      padding: 3px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       white-space: nowrap;
     }
     .drop-slot {
-      background: #f8fafc;
-      border: 2px dashed #94a3b8;
+      background: #fffbeb;
+      border: 2px dashed #f59e0b;
+      color: #78350f;
     }
+    .drop-slot.over { background: #fef3c7; border-color: #2563eb; }
     .drop-slot.correct { border-style: solid; border-color: var(--success); background: #dcfce7; color: #14532d; }
-    .drop-slot.wrong { border-style: solid; border-color: var(--danger); background: #fee2e2; color: #7f1d1d; }
-    .slot-meta {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .drop-slot.wrong { border-style: solid; border-color: var(--danger); background: #ffe4e6; color: #881337; }
+    .slot-meta { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
     .picked-tag {
-      background: #1e293b;
+      background: #1d4ed8;
       color: #fff;
-      padding: 3px 8px;
+      padding: 3px 7px;
       border-radius: 8px;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       direction: ltr;
       unicode-bidi: isolate;
     }
-    .unlink-btn {
-      background: #e2e8f0;
-      color: #0f172a;
-      padding: 4px 8px;
-      border-radius: 8px;
-      font-size: 0.78rem;
+    .unlink-btn { background: #fee2e2; color: #991b1b; padding: 3px 7px; border-radius: 8px; font-size: 0.76rem; }
+    .drag-ghost {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      background: #1d4ed8;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 900;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.25);
+      transform: translate(-50%, -50%);
     }
+
     .choices {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 10px;
       margin-top: 12px;
     }
     .choice-btn {
-      background: #f1f5f9;
-      border: 2px solid var(--border);
-      padding: 15px;
-      font-size: 1.2rem;
-      border-radius: 12px;
+      color: #fff;
+      padding: 16px;
+      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+      border-radius: 14px;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.14);
     }
-    .big-q { font-size: 1.9rem; font-weight: 900; text-align: center; margin: 12px 0; }
+    .choice-btn:nth-child(1) { background: #2563eb; }
+    .choice-btn:nth-child(2) { background: #ec4899; }
+    .choice-btn:nth-child(3) { background: #f59e0b; }
+    .choice-btn:nth-child(4) { background: #0d9488; }
+
+    .big-q { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 900; text-align: center; margin: 12px 0; color: #1e3a8a; }
     .memory-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
       gap: 10px;
     }
     .mem-card {
-      background: #1d4ed8;
+      background: linear-gradient(135deg, #8b5cf6, #ec4899);
       color: #fff;
-      min-height: 74px;
-      border-radius: 12px;
+      min-height: 76px;
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
+      font-weight: 900;
+      font-size: 1.1rem;
       cursor: pointer;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.12);
+      padding: 6px;
+      text-align: center;
     }
-    .mem-card.revealed { background: #eff6ff; color: #0f172a; border: 2px solid var(--primary); }
-    .mem-card.matched { background: #dcfce7; color: #14532d; border: 2px solid var(--success); }
+    .mem-card.revealed { background: #eff6ff; color: #1e3a8a; border: 3px solid #2563eb; box-shadow: none; }
+    .mem-card.matched { background: #dcfce7; color: #14532d; border: 3px solid #16a34a; box-shadow: none; }
+
     .balloon-arena {
       position: relative;
-      height: 310px;
-      background: linear-gradient(180deg, #e0f2fe, #f8fafc);
-      border-radius: 14px;
+      height: clamp(280px, 45dvh, 380px);
+      background: linear-gradient(180deg, #7dd3fc 0%, #e0f2fe 65%, #bbf7d0 100%);
+      border-radius: 16px;
       overflow: hidden;
-      border: 2px solid #bae6fd;
+      border: 3px solid #38bdf8;
     }
     .balloon {
       position: absolute;
@@ -206,17 +260,18 @@
       padding: 0 12px;
       border-radius: 999px;
       font-weight: 900;
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       color: #fff;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: floatUp 5.2s linear forwards;
+      box-shadow: inset -4px -6px 10px rgba(0,0,0,0.18), 0 6px 12px rgba(0,0,0,0.14);
+      animation: floatUp 5.4s linear forwards;
     }
     @keyframes floatUp {
       from { transform: translateY(0); }
-      to { transform: translateY(-400px); }
+      to { transform: translateY(-440px); }
     }
     .table-grid {
       display: grid;
@@ -224,34 +279,35 @@
       gap: 10px;
     }
     .t-item {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+      background: linear-gradient(135deg, #fef9c3, #dcfce7);
+      border: 2px solid #86efac;
+      border-radius: 14px;
+      padding: 13px;
       text-align: center;
-      font-weight: 800;
+      font-weight: 900;
+      color: #14532d;
     }
-    .feedback { margin-top: 12px; font-weight: 800; text-align: center; min-height: 24px; }
+    .feedback { margin-top: 12px; font-weight: 900; text-align: center; min-height: 26px; font-size: 1.05rem; }
   </style>
 </head>
 <body>
   <header>
-    <h1>مغامرة جدول الضرب</h1>
+    <h1>🌟 مغامرة جدول الضرب</h1>
     <div class="controls">
       <label for="tableSelect">الجدول:</label>
       <select id="tableSelect"></select>
-      <button class="btn-ghost" id="soundBtn" type="button">الصوت: يعمل</button>
+      <button class="btn-ghost" id="soundBtn" type="button">🔊 الصوت: يعمل</button>
     </div>
   </header>
 
   <main class="container">
     <div class="tabs" id="tabs">
-      <button class="tab active" data-game="match">المطابقة (عمودان)</button>
-      <button class="tab" data-game="quiz">الاختيار السريع</button>
-      <button class="tab" data-game="memory">الذاكرة</button>
-      <button class="tab" data-game="race">سباق ٦٠ ثانية</button>
-      <button class="tab" data-game="balloon">صائد النواتج</button>
-      <button class="tab" data-game="table">الجدول التفاعلي</button>
+      <button class="tab active" data-game="match">🧩 المطابقة (عمودان)</button>
+      <button class="tab" data-game="quiz">⚡ الاختيار السريع</button>
+      <button class="tab" data-game="memory">🃏 الذاكرة</button>
+      <button class="tab" data-game="race">⏱️ سباق ٦٠ ثانية</button>
+      <button class="tab" data-game="balloon">🎈 صائد النواتج</button>
+      <button class="tab" data-game="table">📘 الجدول التفاعلي</button>
     </div>
     <section class="panel" id="gamePanel"></section>
   </main>
@@ -262,12 +318,20 @@
 
     let soundOn = true;
     let audioCtx = null;
-    function beep(freq, dur) {
+    function unlockAudio() {
       if (!soundOn) return;
       try {
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return;
         audioCtx = audioCtx || new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      } catch (e) {}
+    }
+    function beep(freq, dur) {
+      if (!soundOn) return;
+      try {
+        unlockAudio();
+        if (!audioCtx) return;
         const o = audioCtx.createOscillator();
         const g = audioCtx.createGain();
         o.frequency.value = freq;
@@ -278,6 +342,7 @@
         o.stop(audioCtx.currentTime + dur);
       } catch (e) {}
     }
+    document.addEventListener('pointerdown', unlockAudio, { once: true });
 
     const tableSelect = document.getElementById('tableSelect');
     function fillTableSelect() {
@@ -333,7 +398,7 @@
       const seen = {};
       const out = [];
       let guard = 0;
-      while (out.length < count && guard < 300) {
+      while (out.length < count && guard < 400) {
         guard++;
         const a = Math.floor(Math.random() * 12) + 1;
         const b = Math.floor(Math.random() * 12) + 1;
@@ -359,42 +424,105 @@
     }
 
     function renderMatch() {
-      const pairs = getUniquePairs(6);
+      const pairs = getUniquePairs(10);
       const slots = shuffle(pairs.map((p) => ({ slotId: p.id, ans: p.ans })));
       let selectedId = null;
+      let pointerDragId = null;
+      let startX = 0, startY = 0, moved = false;
+      let ghostEl = null;
       const placements = {};
       const started = Date.now();
 
       panel.innerHTML =
         '<div class="hud">' +
-          '<span>انقر على المسألة ثم انقر على الناتج (أو اسحبها)</span>' +
+          '<span id="matchProg">١٠ فقرات • المرتبط: ٠ / ١٠</span>' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
             '<button class="secondary-btn" id="newMatchBtn" type="button">مجموعة جديدة</button>' +
             '<button class="primary-btn" id="checkMatchBtn" type="button">إرسال الإجابات</button>' +
           '</div>' +
         '</div>' +
         '<div class="match-board">' +
-          '<div><div class="match-col-title">مسائل الضرب</div><div class="match-list" id="qCol"></div></div>' +
-          '<div><div class="match-col-title">النواتج</div><div class="match-list" id="aCol"></div></div>' +
+          '<div><div class="match-col-title q-title">مسائل الضرب</div><div class="match-list" id="qCol"></div></div>' +
+          '<div><div class="match-col-title a-title">النواتج</div><div class="match-list" id="aCol"></div></div>' +
         '</div>' +
         '<div class="feedback" id="matchFb"></div>';
 
       const qCol = document.getElementById('qCol');
       const aCol = document.getElementById('aCol');
 
+      function removeGhost() {
+        if (ghostEl && ghostEl.parentNode) ghostEl.parentNode.removeChild(ghostEl);
+        ghostEl = null;
+      }
+
+      function place(slotId, cardId) {
+        Object.keys(placements).forEach((k) => {
+          if (placements[k] === cardId) delete placements[k];
+        });
+        placements[slotId] = cardId;
+        selectedId = null;
+        beep(700, 0.06);
+        sync();
+      }
+
       pairs.forEach((p) => {
         const el = document.createElement('div');
         el.className = 'q-card';
-        el.draggable = true;
         el.dataset.id = String(p.id);
-        el.addEventListener('dragstart', (e) => e.dataTransfer.setData('text/plain', String(p.id)));
-        el.addEventListener('click', () => {
+
+        el.addEventListener('pointerdown', (e) => {
+          if (e.button !== undefined && e.button !== 0) return;
           const used = Object.keys(placements).some((k) => placements[k] === p.id);
           if (used) return;
-          selectedId = selectedId === p.id ? null : p.id;
-          beep(600, 0.06);
-          sync();
+          pointerDragId = p.id;
+          startX = e.clientX;
+          startY = e.clientY;
+          moved = false;
+          el.setPointerCapture && el.setPointerCapture(e.pointerId);
         });
+
+        el.addEventListener('pointermove', (e) => {
+          if (pointerDragId !== p.id) return;
+          if (!moved && Math.hypot(e.clientX - startX, e.clientY - startY) > 8) {
+            moved = true;
+            removeGhost();
+            ghostEl = document.createElement('div');
+            ghostEl.className = 'drag-ghost';
+            ghostEl.textContent = p.label;
+            document.body.appendChild(ghostEl);
+          }
+          if (moved && ghostEl) {
+            ghostEl.style.left = e.clientX + 'px';
+            ghostEl.style.top = e.clientY + 'px';
+            document.querySelectorAll('.drop-slot').forEach((s) => s.classList.remove('over'));
+            const under = document.elementFromPoint(e.clientX, e.clientY);
+            const slot = under && under.closest ? under.closest('.drop-slot') : null;
+            if (slot) slot.classList.add('over');
+          }
+        });
+
+        const finishPointer = (e) => {
+          if (pointerDragId !== p.id) return;
+          const cardId = pointerDragId;
+          const wasMoved = moved;
+          pointerDragId = null;
+          moved = false;
+          document.querySelectorAll('.drop-slot').forEach((s) => s.classList.remove('over'));
+          removeGhost();
+
+          if (wasMoved) {
+            const under = document.elementFromPoint(e.clientX, e.clientY);
+            const slot = under && under.closest ? under.closest('.drop-slot') : null;
+            if (slot) place(Number(slot.dataset.slot), cardId);
+          } else {
+            selectedId = selectedId === cardId ? null : cardId;
+            beep(620, 0.06);
+            sync();
+          }
+        };
+
+        el.addEventListener('pointerup', finishPointer);
+        el.addEventListener('pointercancel', () => { pointerDragId = null; moved = false; removeGhost(); });
         qCol.appendChild(el);
       });
 
@@ -403,34 +531,23 @@
         el.className = 'drop-slot';
         el.dataset.slot = String(s.slotId);
         el.dataset.ans = String(s.ans);
-        el.addEventListener('dragover', (e) => e.preventDefault());
-        el.addEventListener('drop', (e) => {
-          e.preventDefault();
-          const id = Number(e.dataTransfer.getData('text/plain'));
-          if (!isNaN(id)) place(s.slotId, id);
-        });
         el.addEventListener('click', () => {
           if (selectedId !== null) place(s.slotId, selectedId);
         });
         aCol.appendChild(el);
       });
 
-      function place(slotId, cardId) {
-        Object.keys(placements).forEach((k) => {
-          if (placements[k] === cardId) delete placements[k];
-        });
-        placements[slotId] = cardId;
-        selectedId = null;
-        sync();
-      }
-
       function sync() {
+        const countUsed = Object.keys(placements).length;
+        const prog = document.getElementById('matchProg');
+        if (prog) prog.textContent = '١٠ فقرات • المرتبط: ' + toAr(countUsed) + ' / ' + toAr(pairs.length);
+
         document.querySelectorAll('.q-card').forEach((el) => {
           const id = Number(el.dataset.id);
           const pair = pairs.find((x) => x.id === id);
           const used = Object.keys(placements).some((k) => placements[k] === id);
           el.className = 'q-card' + (selectedId === id ? ' selected' : '') + (used ? ' used' : '');
-          el.innerHTML = '<span>' + pair.label + '</span>' + (used ? '<span class="badge-ok">مرتبط</span>' : '');
+          el.innerHTML = '<span>' + pair.label + '</span>' + (used ? '<span class="badge-ok">مرتبط ✓</span>' : '');
         });
 
         document.querySelectorAll('.drop-slot').forEach((el) => {
@@ -443,7 +560,7 @@
             '<span>' + toAr(ans) + '</span>' +
             (pair
               ? '<span class="slot-meta"><span class="picked-tag">' + pair.label + '</span><button type="button" class="unlink-btn" data-clear="' + slotId + '">فك</button></span>'
-              : '<span style="color:#64748b;font-size:0.85rem">اختر أو أفلت</span>');
+              : '<span style="color:#92400e;font-size:0.82rem">اسحب أو انقر</span>');
         });
 
         document.querySelectorAll('[data-clear]').forEach((btn) => {
@@ -456,7 +573,7 @@
       }
 
       sync();
-      document.getElementById('newMatchBtn').addEventListener('click', renderMatch);
+      document.getElementById('newMatchBtn').addEventListener('click', () => { removeGhost(); renderMatch(); });
       document.getElementById('checkMatchBtn').addEventListener('click', () => {
         let right = 0;
         document.querySelectorAll('.drop-slot').forEach((el) => {
@@ -469,8 +586,8 @@
         });
         const sec = Math.max(1, Math.round((Date.now() - started) / 1000));
         document.getElementById('matchFb').textContent =
-          'النتيجة: ' + toAr(right) + ' من ' + toAr(pairs.length) + ' خلال ' + toAr(sec) + ' ثانية';
-        beep(right === pairs.length ? 860 : 240, 0.18);
+          '🎉 النتيجة: ' + toAr(right) + ' من ' + toAr(pairs.length) + ' خلال ' + toAr(sec) + ' ثانية';
+        beep(right === pairs.length ? 880 : 240, 0.2);
       });
     }
 
@@ -484,14 +601,14 @@
           if (!set[cand]) { set[cand] = true; opts.push(cand); }
         }
         panel.innerHTML =
-          '<div class="hud"><span>السؤال: ' + toAr(q) + '</span><span>النقاط: ' + toAr(score) + '</span></div>' +
+          '<div class="hud"><span>السؤال: ' + toAr(q) + '</span><span>⭐ النقاط: ' + toAr(score) + '</span></div>' +
           '<div class="big-q">' + cur.label + ' = ؟</div>' +
           '<div class="choices">' + shuffle(opts).map((o) => '<button class="choice-btn" data-v="' + o + '">' + toAr(o) + '</button>').join('') + '</div>' +
           '<div class="feedback" id="qFb"></div>';
         panel.querySelectorAll('.choice-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             const v = Number(btn.dataset.v);
-            if (v === cur.ans) { score += 10; beep(760, 0.12); document.getElementById('qFb').textContent = 'أحسنت'; }
+            if (v === cur.ans) { score += 10; beep(760, 0.12); document.getElementById('qFb').textContent = 'أحسنت! 🌟'; }
             else { beep(220, 0.15); document.getElementById('qFb').textContent = 'الصحيح: ' + toAr(cur.ans); }
             q++; cur = getPair();
             setTimeout(draw, 500);
@@ -577,7 +694,7 @@
         '<div class="hud"><span id="bT">فرقع ناتج: ' + target.label + '</span><span id="bL">القلوب: ♥♥♥</span><span id="bS">النقاط: ٠</span></div>' +
         '<div class="balloon-arena" id="arena"></div>';
       const arena = document.getElementById('arena');
-      const colors = ['#ef4444','#3b82f6','#10b981','#f59e0b','#8b5cf6'];
+      const colors = ['#ef4444','#3b82f6','#10b981','#f59e0b','#8b5cf6','#ec4899'];
       balloonTimer = setInterval(() => {
         if (lives <= 0) return;
         const right = Math.random() < 0.35;
@@ -606,7 +723,7 @@
           }
         });
         arena.appendChild(b);
-        setTimeout(() => b.remove(), 5400);
+        setTimeout(() => b.remove(), 5600);
       }, 950);
     }
 
@@ -621,20 +738,3 @@
 
     document.querySelectorAll('.tab').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentGame = btn.dataset.game;
-        render();
-      });
-    });
-
-    document.getElementById('soundBtn').addEventListener('click', (e) => {
-      soundOn = !soundOn;
-      e.target.textContent = soundOn ? 'الصوت: يعمل' : 'الصوت: مكتوم';
-    });
-
-    tableSelect.addEventListener('change', render);
-    render();
-  </script>
-</body>
-</html>
