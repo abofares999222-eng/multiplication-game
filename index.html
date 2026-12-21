@@ -132,7 +132,20 @@
       <button class="btn-ghost" id="projBtn" type="button">عرض صفي</button>
       <span class="btn-ghost" id="projTimer" style="display:none">٦٠ ث</span>
       <label for="tableSelect">الجدول:</label>
-      <select id="tableSelect"></select>
+      <select id="tableSelect">
+        <option value="all">تحدي الكل</option>
+        <option value="0">جدول ٠</option>
+        <option value="1">جدول ١</option>
+        <option value="2" selected>جدول ٢</option>
+        <option value="3">جدول ٣</option>
+        <option value="4">جدول ٤</option>
+        <option value="5">جدول ٥</option>
+        <option value="6">جدول ٦</option>
+        <option value="7">جدول ٧</option>
+        <option value="8">جدول ٨</option>
+        <option value="9">جدول ٩</option>
+        <option value="10">جدول ١٠</option>
+      </select>
       <button class="btn-ghost" id="soundBtn" type="button">الصوت: يعمل</button>
     </div>
   </header>
@@ -170,219 +183,332 @@
   </main>
 
   <script>
-    const MAX_NUM = 10;
-    const MULTIPLIERS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-    const MATCH_COUNT = MULTIPLIERS.length;
-    const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
-    const PAIR_COLORS = ['#2563eb','#e11d48','#16a34a','#ea580c','#7c3aed','#0d9488','#db2777','#ca8a04','#4f46e5','#0284c7','#059669'];
-    const toAr = (n) => String(n).replace(/\d/g, (d) => AR[d]);
-    let soundOn = true, audioCtx = null;
+    try {
+      const MAX_NUM = 10;
+      const MULTIPLIERS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+      const MATCH_COUNT = MULTIPLIERS.length;
+      const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+      const PAIR_COLORS = ['#2563eb','#e11d48','#16a34a','#ea580c','#7c3aed','#0d9488','#db2777','#ca8a04','#4f46e5','#0284c7','#059669'];
+      const toAr = (n) => String(n).replace(/\d/g, (d) => AR[d]);
+      let soundOn = true, audioCtx = null;
 
-    function unlockAudio() {
-      try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        if (!audioCtx) audioCtx = new Ctx();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-      } catch (e) {}
-    }
-    function beep(freq, dur) {
-      if (!soundOn) return;
-      try {
-        unlockAudio();
-        if (!audioCtx) return;
-        const now = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
-        o.type = 'sine'; o.frequency.setValueAtTime(freq, now);
-        g.gain.setValueAtTime(0.18, now); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
-        o.connect(g); g.connect(audioCtx.destination); o.start(now); o.stop(now + dur);
-      } catch (e) {}
-    }
-
-    const tableSelect = document.getElementById('tableSelect');
-    function populateTables() {
-      tableSelect.innerHTML = '';
-      const allOpt = document.createElement('option'); allOpt.value = 'all'; allOpt.textContent = 'تحدي الكل';
-      tableSelect.appendChild(allOpt);
-      for (let i = 0; i <= MAX_NUM; i++) {
-        const opt = document.createElement('option'); opt.value = String(i); opt.textContent = 'جدول ' + toAr(i);
-        tableSelect.appendChild(opt);
+      function unlockAudio() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+        } catch (e) {}
       }
-      tableSelect.value = '2';
-    }
-    populateTables();
-
-    const STUBBORN_KEY = 'jahra_mult_stubborn_v1';
-    function getStubborn() {
-      try { return JSON.parse(localStorage.getItem(STUBBORN_KEY) || '{}'); } catch (e) { return {}; }
-    }
-    function addStubborn(key) {
-      const map = getStubborn(); map[key] = (map[key] || 0) + 1;
-      try { localStorage.setItem(STUBBORN_KEY, JSON.stringify(map)); } catch (e) {}
-    }
-
-    let currentGame = 'match', raceTimer = null, balloonTimer = null, gradeTimer = null, projInterval = null;
-    const panel = document.getElementById('gamePanel');
-    const welcomeScreen = document.getElementById('welcomeScreen');
-    const gameApp = document.getElementById('gameApp');
-
-    function clearTimers() {
-      clearInterval(raceTimer); clearInterval(balloonTimer); clearTimeout(gradeTimer);
-      raceTimer = null; balloonTimer = null; gradeTimer = null;
-    }
-    function shuffle(arr) {
-      const a = arr.slice();
-      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
-      return a;
-    }
-    function getPair() {
-      const v = tableSelect.value || '2';
-      const a = v === 'all' ? Math.floor(Math.random() * (MAX_NUM + 1)) : Number(v);
-      const b = Math.floor(Math.random() * (MAX_NUM + 1));
-      return { a, b, key: a + 'x' + b, ans: a * b, label: toAr(a) + ' × ' + toAr(b) };
-    }
-    function getUniquePairs(count, forcedKeys) {
-      if (forcedKeys && forcedKeys.length) {
-        return forcedKeys.slice(0, count).map((k, id) => {
-          const parts = k.split('x'); const a = Number(parts[0]), b = Number(parts[1]);
-          return { id, a, b, key: k, ans: a * b, color: PAIR_COLORS[id % PAIR_COLORS.length], label: toAr(a) + ' × ' + toAr(b) };
-        });
+      function beep(freq, dur) {
+        if (!soundOn) return;
+        try {
+          unlockAudio();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = 'sine'; o.frequency.setValueAtTime(freq, now);
+          g.gain.setValueAtTime(0.18, now); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          o.connect(g); g.connect(audioCtx.destination); o.start(now); o.stop(now + dur);
+        } catch (e) {}
       }
-      const v = tableSelect.value || '2';
-      if (v !== 'all') {
-        const a = Number(v), bs = shuffle(MULTIPLIERS).slice(0, count);
-        return bs.map((b, id) => ({ id, a, b, key: a + 'x' + b, ans: a * b, color: PAIR_COLORS[id % PAIR_COLORS.length], label: toAr(a) + ' × ' + toAr(b) }));
+
+      const tableSelect = document.getElementById('tableSelect');
+      const STUBBORN_KEY = 'jahra_mult_stubborn_v1';
+      function getStubborn() {
+        try { return JSON.parse(localStorage.getItem(STUBBORN_KEY) || '{}'); } catch (e) { return {}; }
       }
-      const seenAns = {}, seenLabel = {}, out = [];
-      for (let g = 0; out.length < count && g < 800; g++) {
-        const a = Math.floor(Math.random() * (MAX_NUM + 1)), b = Math.floor(Math.random() * (MAX_NUM + 1)), ans = a * b, key = a + 'x' + b;
-        if (!seenAns[ans] && !seenLabel[key]) {
-          seenAns[ans] = true; seenLabel[key] = true;
-          out.push({ id: out.length, a, b, key, ans, color: PAIR_COLORS[out.length % PAIR_COLORS.length], label: toAr(a) + ' × ' + toAr(b) });
+      function addStubborn(key) {
+        const map = getStubborn(); map[key] = (map[key] || 0) + 1;
+        try { localStorage.setItem(STUBBORN_KEY, JSON.stringify(map)); } catch (e) {}
+      }
+
+      let currentGame = 'match', raceTimer = null, balloonTimer = null, gradeTimer = null, projInterval = null;
+      const panel = document.getElementById('gamePanel');
+      const welcomeScreen = document.getElementById('welcomeScreen');
+      const gameApp = document.getElementById('gameApp');
+
+      function clearTimers() {
+        clearInterval(raceTimer); clearInterval(balloonTimer); clearTimeout(gradeTimer);
+        raceTimer = null; balloonTimer = null; gradeTimer = null;
+      }
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+        return a;
+      }
+      function getPair() {
+        const v = (tableSelect && tableSelect.value) || '2';
+        const a = v === 'all' ? Math.floor(Math.random() * (MAX_NUM + 1)) : Number(v);
+        const b = Math.floor(Math.random() * (MAX_NUM + 1));
+        return { a, b, key: a + 'x' + b, ans: a * b, label: toAr(a) + ' × ' + toAr(b) };
+      }
+      function getUniquePairs(count, forcedKeys) {
+        if (forcedKeys && forcedKeys.length) {
+          return forcedKeys.slice(0, count).map((k, id) => {
+            const parts = k.split('x'); const a = Number(parts[0]), b = Number(parts[1]);
+            return { id, a, b, key: k, ans: a * b, color: PAIR_COLORS[id % PAIR_COLORS.length], label: toAr(a) + ' × ' + toAr(b) };
+          });
         }
-      }
-      for (let f = 0; out.length < count && f < 400; f++) {
-        const a = Math.floor(Math.random() * (MAX_NUM + 1)), b = Math.floor(Math.random() * (MAX_NUM + 1)), key = a + 'x' + b;
-        if (!seenLabel[key]) {
-          seenLabel[key] = true;
-          out.push({ id: out.length, a, b, key, ans: a * b, color: PAIR_COLORS[out.length % PAIR_COLORS.length], label: toAr(a) + ' × ' + toAr(b) });
+        const v = (tableSelect && tableSelect.value) || '2';
+        if (v !== 'all') {
+          const a = Number(v), bs = shuffle(MULTIPLIERS).slice(0, count);
+          return bs.map((b, id) => ({ id, a, b, key: a + 'x' + b, ans: a * b, color: PAIR_COLORS[id % PAIR_COLORS.length], label: toAr(a) + ' × ' + toAr(b) }));
         }
+        const seenAns = {}, seenLabel = {}, out = [];
+        for (let g = 0; out.length < count && g < 800; g++) {
+          const a = Math.floor(Math.random() * (MAX_NUM + 1)), b = Math.floor(Math.random() * (MAX_NUM + 1)), ans = a * b, key = a + 'x' + b;
+          if (!seenAns[ans] && !seenLabel[key]) {
+            seenAns[ans] = true; seenLabel[key] = true;
+            out.push({ id: out.length, a, b, key, ans, color: PAIR_COLORS[out.length % PAIR_COLORS.length], label: toAr(a) + ' × ' + toAr(b) });
+          }
+        }
+        for (let f = 0; out.length < count && f < 400; f++) {
+          const a = Math.floor(Math.random() * (MAX_NUM + 1)), b = Math.floor(Math.random() * (MAX_NUM + 1)), key = a + 'x' + b;
+          if (!seenLabel[key]) {
+            seenLabel[key] = true;
+            out.push({ id: out.length, a, b, key, ans: a * b, color: PAIR_COLORS[out.length % PAIR_COLORS.length], label: toAr(a) + ' × ' + toAr(b) });
+          }
+        }
+        return out;
       }
-      return out;
-    }
 
-    function render() {
-      clearTimers();
-      if (currentGame === 'match') renderMatch();
-      else if (currentGame === 'quiz') renderQuiz();
-      else if (currentGame === 'memory') renderMemory();
-      else if (currentGame === 'race') renderRace();
-      else if (currentGame === 'balloon') renderBalloon();
-      else renderTable();
-    }
+      function render() {
+        clearTimers();
+        if (currentGame === 'match') renderMatch();
+        else if (currentGame === 'quiz') renderQuiz();
+        else if (currentGame === 'memory') renderMemory();
+        else if (currentGame === 'race') renderRace();
+        else if (currentGame === 'balloon') renderBalloon();
+        else renderTable();
+      }
 
-    function renderMatch(forcedKeys) {
-      const pairs = getUniquePairs(forcedKeys ? forcedKeys.length : MATCH_COUNT, forcedKeys);
-      const slots = shuffle(pairs.map((p) => ({ slotId: p.id, ans: p.ans })));
-      const stubbornKeys = Object.keys(getStubborn());
-      let selectedId = null, isGrading = false, preScore = null;
-      const placements = {};
-      const started = Date.now();
+      function renderMatch(forcedKeys) {
+        const pairs = getUniquePairs(forcedKeys ? forcedKeys.length : MATCH_COUNT, forcedKeys);
+        const slots = shuffle(pairs.map((p) => ({ slotId: p.id, ans: p.ans })));
+        const stubbornKeys = Object.keys(getStubborn());
+        let selectedId = null, isGrading = false, preScore = null;
+        const placements = {};
+        const started = Date.now();
 
-      panel.innerHTML =
-        '<div class="hud"><span id="mProg">' + toAr(pairs.length) + ' فقرة • المرتبط: ٠</span>' +
-          '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
-            '<button class="soft-btn" id="preBtn" type="button">تشخيص سريع (٣)</button>' +
-            (stubbornKeys.length ? '<button class="soft-btn" id="warmBtn" type="button">إحماء العنيدة (' + toAr(stubbornKeys.length) + ')</button>' : '') +
-            '<button class="soft-btn" id="peerBtn" type="button">المعلم الصغير</button>' +
-            '<button class="secondary-btn" id="newM" type="button">مجموعة جديدة</button>' +
-            '<button class="primary-btn" id="chkM" type="button">فرز الإجابات</button>' +
+        panel.innerHTML =
+          '<div class="hud"><span id="mProg">' + toAr(pairs.length) + ' فقرة • المرتبط: ٠</span>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+              '<button class="soft-btn" id="preBtn" type="button">تشخيص سريع (٣)</button>' +
+              (stubbornKeys.length ? '<button class="soft-btn" id="warmBtn" type="button">إحماء العنيدة (' + toAr(stubbornKeys.length) + ')</button>' : '') +
+              '<button class="soft-btn" id="peerBtn" type="button">المعلم الصغير</button>' +
+              '<button class="secondary-btn" id="newM" type="button">مجموعة جديدة</button>' +
+              '<button class="primary-btn" id="chkM" type="button">فرز الإجابات</button>' +
+            '</div>' +
           '</div>' +
-        '</div>' +
-        '<div class="pre-box" id="preBox" style="display:none"></div>' +
-        '<div class="match-board"><div><div class="match-col-title q-title">مسائل الضرب</div><div class="match-list" id="qCol"></div></div><div><div class="match-col-title a-title">النواتج</div><div class="match-list" id="aCol"></div></div></div>' +
-        '<div class="feedback" id="mFb"></div>' +
-        '<div class="summary-card" id="summaryCard"></div>';
+          '<div class="pre-box" id="preBox" style="display:none"></div>' +
+          '<div class="match-board"><div><div class="match-col-title q-title">مسائل الضرب</div><div class="match-list" id="qCol"></div></div><div><div class="match-col-title a-title">النواتج</div><div class="match-list" id="aCol"></div></div></div>' +
+          '<div class="feedback" id="mFb"></div>' +
+          '<div class="summary-card" id="summaryCard"></div>';
 
-      const qCol = document.getElementById('qCol'), aCol = document.getElementById('aCol');
-      pairs.forEach((p) => {
-        const el = document.createElement('div'); el.className = 'q-card'; el.dataset.id = String(p.id);
-        el.addEventListener('click', () => {
-          if (isGrading || Object.keys(placements).some((k) => placements[k] === p.id)) return;
-          selectedId = selectedId === p.id ? null : p.id; beep(620, 0.1); sync();
+        const qCol = document.getElementById('qCol'), aCol = document.getElementById('aCol');
+        pairs.forEach((p) => {
+          const el = document.createElement('div'); el.className = 'q-card'; el.dataset.id = String(p.id);
+          el.addEventListener('click', () => {
+            if (isGrading || Object.keys(placements).some((k) => placements[k] === p.id)) return;
+            selectedId = selectedId === p.id ? null : p.id; beep(620, 0.1); sync();
+          });
+          qCol.appendChild(el);
         });
-        qCol.appendChild(el);
-      });
-      slots.forEach((s) => {
-        const el = document.createElement('div'); el.className = 'drop-slot'; el.dataset.slot = String(s.slotId); el.dataset.ans = String(s.ans);
-        el.addEventListener('click', () => {
-          if (isGrading || selectedId === null) return;
-          Object.keys(placements).forEach((k) => { if (placements[k] === selectedId) delete placements[k]; });
-          placements[s.slotId] = selectedId; selectedId = null; beep(760, 0.12); sync();
+        slots.forEach((s) => {
+          const el = document.createElement('div'); el.className = 'drop-slot'; el.dataset.slot = String(s.slotId); el.dataset.ans = String(s.ans);
+          el.addEventListener('click', () => {
+            if (isGrading || selectedId === null) return;
+            Object.keys(placements).forEach((k) => { if (placements[k] === selectedId) delete placements[k]; });
+            placements[s.slotId] = selectedId; selectedId = null; beep(760, 0.12); sync();
+          });
+          aCol.appendChild(el);
         });
-        aCol.appendChild(el);
-      });
 
-      function sync() {
-        const usedCount = Object.keys(placements).length;
-        const prog = document.getElementById('mProg');
-        if (prog) prog.textContent = toAr(pairs.length) + ' فقرة • المرتبط: ' + toAr(usedCount);
-        document.querySelectorAll('.q-card').forEach((el) => {
-          const id = Number(el.dataset.id), pair = pairs.find((x) => x.id === id), used = Object.keys(placements).some((k) => placements[k] === id);
-          el.className = 'q-card' + (selectedId === id ? ' selected' : '') + (used ? ' used' : '');
-          el.style.background = used ? '' : pair.color;
-          el.innerHTML = '<span>' + pair.label + '</span>' + (used ? '<span class="badge-ok">مرتبط</span>' : '');
-        });
-        document.querySelectorAll('.drop-slot').forEach((el) => {
-          const slotId = Number(el.dataset.slot), ans = Number(el.dataset.ans), pair = pairs.find((x) => x.id === placements[slotId]);
-          el.className = 'drop-slot' + (pair ? ' filled' : '');
-          el.style.background = pair ? pair.color : '';
-          el.innerHTML = '<span>' + toAr(ans) + '</span>' + (pair
-            ? '<span style="display:flex;gap:6px;align-items:center"><span class="picked-tag">' + pair.label + '</span><button type="button" class="unlink-btn" data-c="' + slotId + '">فك</button></span>'
-            : '<span style="color:#92400e;font-size:0.85rem">انقر للربط</span>');
-        });
-        document.querySelectorAll('[data-c]').forEach((btn) => btn.addEventListener('click', (e) => {
-          e.stopPropagation(); if (isGrading) return; delete placements[Number(btn.dataset.c)]; sync();
-        }));
-      }
-      sync();
-
-      document.getElementById('preBtn').addEventListener('click', () => {
-        const box = document.getElementById('preBox'), sample = shuffle(pairs).slice(0, 3);
-        let i = 0, hits = 0; box.style.display = 'block';
-        function ask() {
-          if (i >= sample.length) { preScore = hits; box.innerHTML = '<strong>القياس القبلي:</strong> ' + toAr(hits) + ' من ٣ — ابدأ الفرز للمقارنة.'; return; }
-          const q = sample[i], ans = Number(prompt('تشخيص سريع: كم ' + q.label + '؟', ''));
-          if (ans === q.ans) hits++; i++; ask();
+        function sync() {
+          const usedCount = Object.keys(placements).length;
+          const prog = document.getElementById('mProg');
+          if (prog) prog.textContent = toAr(pairs.length) + ' فقرة • المرتبط: ' + toAr(usedCount);
+          document.querySelectorAll('.q-card').forEach((el) => {
+            const id = Number(el.dataset.id), pair = pairs.find((x) => x.id === id), used = Object.keys(placements).some((k) => placements[k] === id);
+            el.className = 'q-card' + (selectedId === id ? ' selected' : '') + (used ? ' used' : '');
+            el.style.background = used ? '' : pair.color;
+            el.innerHTML = '<span>' + pair.label + '</span>' + (used ? '<span class="badge-ok">مرتبط</span>' : '');
+          });
+          document.querySelectorAll('.drop-slot').forEach((el) => {
+            const slotId = Number(el.dataset.slot), ans = Number(el.dataset.ans), pair = pairs.find((x) => x.id === placements[slotId]);
+            el.className = 'drop-slot' + (pair ? ' filled' : '');
+            el.style.background = pair ? pair.color : '';
+            el.innerHTML = '<span>' + toAr(ans) + '</span>' + (pair
+              ? '<span style="display:flex;gap:6px;align-items:center"><span class="picked-tag">' + pair.label + '</span><button type="button" class="unlink-btn" data-c="' + slotId + '">فك</button></span>'
+              : '<span style="color:#92400e;font-size:0.85rem">انقر للربط</span>');
+          });
+          document.querySelectorAll('[data-c]').forEach((btn) => btn.addEventListener('click', (e) => {
+            e.stopPropagation(); if (isGrading) return; delete placements[Number(btn.dataset.c)]; sync();
+          }));
         }
-        ask();
+        sync();
+
+        document.getElementById('preBtn').addEventListener('click', () => {
+          const box = document.getElementById('preBox'), sample = shuffle(pairs).slice(0, 3);
+          let i = 0, hits = 0; box.style.display = 'block';
+          function ask() {
+            if (i >= sample.length) { preScore = hits; box.innerHTML = '<strong>القياس القبلي:</strong> ' + toAr(hits) + ' من ٣ — ابدأ الفرز للمقارنة.'; return; }
+            const q = sample[i], ans = Number(prompt('تشخيص سريع: كم ' + q.label + '؟', ''));
+            if (ans === q.ans) hits++; i++; ask();
+          }
+          ask();
+        });
+
+        const warmBtn = document.getElementById('warmBtn');
+        if (warmBtn) warmBtn.addEventListener('click', () => renderMatch(stubbornKeys.slice(0, MATCH_COUNT)));
+
+        document.getElementById('peerBtn').addEventListener('click', () => {
+          const keys = shuffle(pairs).slice(0, 3).map((p) => p.key);
+          renderMatch(keys);
+        });
+
+        document.getElementById('newM').addEventListener('click', () => renderMatch());
+
+        document.getElementById('chkM').addEventListener('click', () => {
+          if (isGrading) return; isGrading = true;
+          const slotEls = Array.from(document.querySelectorAll('.drop-slot'));
+          slotEls.forEach((el) => { el.classList.remove('correct', 'wrong', 'checking'); const m = el.querySelector('.grade-mark'); if (m) m.remove(); });
+          const fb = document.getElementById('mFb'), wrongPairs = [];
+          let idx = 0, right = 0;
+
+          function stepGrade() {
+            slotEls.forEach((el) => el.classList.remove('checking'));
+            if (idx >= slotEls.length) {
+              isGrading = false;
+              const sec = Math.max(1, Math.round((Date.now() - started) / 1000));
+              fb.textContent = 'اكتمل الفرز: ' + toAr(right) + ' من ' + toAr(pairs.length) + ' خلال ' + toAr(sec) + ' ثانية';
+              beep(right === pairs.length ? 880 : 240, 0.25);
+
+              const sum = document.getElementById('summaryCard'); sum.style.display = 'block';
+              const tableLabel = tableSelect ? tableSelect.options[tableSelect.selectedIndex].text : 'جدول ٢';
+              const medal = right === pairs.length ? '<div class="medal">وسام الإتقان: بطل ' + tableLabel + '</div>' : '';
+              const cmp = preScore !== null ? '<div>المقارنة: قبل (' + toAr(preScore) + '/٣) ← بعد (' + toAr(right) + '/' + toAr(pairs.length) + ')</div>' : '';
+              const errTxt = wrongPairs.length ? '<div>الأخطاء: ' + wrongPairs.map((w) => w.label).join(' ، ') + '</div>' : '<div>لا توجد أخطاء.</div>';
+              sum.innerHTML = medal +
+                '<div id="summaryActions" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><input id="stuName" placeholder="اسم الطالب (اختياري)" style="border:1px solid #cbd5e1;max-width:210px" /><button class="soft-btn" id="copySum" type="button">نسخ الملخص</button><button class="soft-btn" id="printSum" type="button">طباعة</button>' +
+                (wrongPairs.length ? '<button class="secondary-btn" id="retryErr" type="button">إعادة فرز الخطأ (' + toAr(wrongPairs.length) + ')</button>' : '') + '</div>' +
+                cmp + errTxt;
+
+              document.getElementById('copySum').addEventListener('click', () => {
+                const name = (document.getElementById('stuName').value || 'طالب').trim();
+                const txt = 'مجمع الجهراء التعليمي - ' + name + ' - ' + tableLabel + ' - النتيجة: ' + toAr(right) + '/' + toAr(pairs.length);
+                navigator.clipboard && navigator.clipboard.writeText(txt);
+                fb.textContent = 'تم نسخ الملخص.';
+              });
+              document.getElementById('printSum').addEventListener('click', () => window.print());
+              const retryErr = document.getElementById('retryErr');
+              if (retryErr) retryErr.addEventListener('click', () => renderMatch(wrongPairs.map((w) => w.key)));
+              return;
+            }
+            const el = slotEls[idx], slotId = Number(el.dataset.slot), ans = Number(el.dataset.ans), pair = pairs.find((x) => x.id === placements[slotId]);
+            el.classList.add('checking'); fb.textContent = 'فرز الفقرة ' + toAr(idx + 1) + ' من ' + toAr(slotEls.length) + '...';
+            const mark = document.createElement('span'); mark.className = 'grade-mark';
+            if (pair && pair.ans === ans) { right++; el.classList.add('correct'); mark.textContent = '✓'; beep(780, 0.1); }
+            else { el.classList.add('wrong'); mark.textContent = '✕'; beep(250, 0.12); if (pair) { addStubborn(pair.key); wrongPairs.push(pair); } }
+            el.appendChild(mark); idx++; gradeTimer = setTimeout(stepGrade, 850);
+          }
+          stepGrade();
+        });
+      }
+
+      function renderQuiz() {
+        let score = 0, q = 1, cur = getPair();
+        function draw() {
+          const set = {}; set[cur.ans] = true; const opts = [cur.ans];
+          while (opts.length < 4) { const d = Math.floor(Math.random() * 10) + 1, c = Math.max(0, cur.ans + (Math.random() < 0.5 ? d : -d)); if (!set[c]) { set[c] = true; opts.push(c); } }
+          panel.innerHTML = '<div class="hud"><span>السؤال: ' + toAr(q) + '</span><span>النقاط: ' + toAr(score) + '</span></div><div class="big-q">' + cur.label + ' = ؟</div><div class="choices">' + shuffle(opts).map((o) => '<button class="choice-btn" data-v="' + o + '">' + toAr(o) + '</button>').join('') + '</div><div class="feedback" id="qFb"></div>';
+          panel.querySelectorAll('.choice-btn').forEach((btn) => btn.addEventListener('click', () => {
+            const v = Number(btn.dataset.v);
+            if (v === cur.ans) { score += 10; beep(760, 0.14); document.getElementById('qFb').textContent = 'أحسنت'; }
+            else { addStubborn(cur.key); beep(220, 0.18); document.getElementById('qFb').textContent = 'الصحيح: ' + toAr(cur.ans); }
+            q++; cur = getPair(); setTimeout(draw, 450);
+          }));
+        }
+        draw();
+      }
+
+      function renderMemory() {
+        const pairs = getUniquePairs(6), cards = shuffle(pairs.flatMap((p, i) => [{ id: i, text: p.label }, { id: i, text: toAr(p.ans) }]));
+        let first = null, lock = false, matched = 0;
+        panel.innerHTML = '<div class="hud"><span>طابق المسألة مع ناتجها</span><span id="mStat">٠ / ٦</span></div><div class="memory-grid" id="mGrid"></div>';
+        const grid = document.getElementById('mGrid');
+        cards.forEach((c) => {
+          const el = document.createElement('div'); el.className = 'mem-card'; el.textContent = '؟';
+          el.addEventListener('click', () => {
+            if (lock || el.className.indexOf('revealed') !== -1 || el.className.indexOf('matched') !== -1) return;
+            el.textContent = c.text; el.classList.add('revealed');
+            if (!first) { first = { el, c }; return; }
+            if (first.c.id === c.id && first.el !== el) { first.el.classList.add('matched'); el.classList.add('matched'); matched++; beep(820, 0.15); document.getElementById('mStat').textContent = toAr(matched) + ' / ٦'; first = null; }
+            else { lock = true; beep(240, 0.15); setTimeout(() => { first.el.textContent = '؟'; first.el.classList.remove('revealed'); el.textContent = '؟'; el.classList.remove('revealed'); first = null; lock = false; }, 600); }
+          });
+          grid.appendChild(el);
+        });
+      }
+
+      function renderRace() {
+        let left = 60, score = 0, cur = getPair();
+        function draw() {
+          const set = {}; set[cur.ans] = true; const opts = [cur.ans];
+          while (opts.length < 4) { const d = Math.floor(Math.random() * 9) + 1, c = Math.max(0, cur.ans + (Math.random() < 0.5 ? d : -d)); if (!set[c]) { set[c] = true; opts.push(c); } }
+          panel.innerHTML = '<div class="hud"><span id="rTime">الوقت: ' + toAr(left) + ' ث</span><span>النقاط: ' + toAr(score) + '</span></div><div class="big-q">' + cur.label + ' = ؟</div><div class="choices">' + shuffle(opts).map((o) => '<button class="choice-btn" data-v="' + o + '">' + toAr(o) + '</button>').join('') + '</div>';
+          panel.querySelectorAll('.choice-btn').forEach((btn) => btn.addEventListener('click', () => { if (left <= 0) return; if (Number(btn.dataset.v) === cur.ans) score++; cur = getPair(); draw(); }));
+        }
+        draw();
+        raceTimer = setInterval(() => { left--; if (left <= 0) { clearTimers(); panel.innerHTML = '<div class="big-q">انتهى الوقت! نتيجتك: ' + toAr(score) + '</div>'; } else { const t = document.getElementById('rTime'); if (t) t.textContent = 'الوقت: ' + toAr(left) + ' ث'; } }, 1000);
+      }
+
+      function renderBalloon() {
+        let lives = 3, score = 0, target = getPair();
+        panel.innerHTML = '<div class="hud"><span id="bT">فرقع ناتج: ' + target.label + '</span><span id="bL">القلوب: ♥♥♥</span><span id="bS">النقاط: ٠</span></div><div class="balloon-arena" id="arena"></div>';
+        const arena = document.getElementById('arena'), colors = ['#ef4444','#3b82f6','#10b981','#f59e0b','#8b5cf6'];
+        balloonTimer = setInterval(() => {
+          if (lives <= 0) return;
+          const right = Math.random() < 0.35; let val = target.ans;
+          if (!right) { const d = (Math.floor(Math.random() * 8) + 1) * (Math.random() < 0.5 ? 1 : -1); val = Math.max(0, target.ans + d); if (val === target.ans) val += 2; }
+          const b = document.createElement('div'); b.className = 'balloon'; b.textContent = toAr(val);
+          b.style.left = (Math.random() * 75 + 6) + '%'; b.style.background = colors[Math.floor(Math.random() * colors.length)];
+          b.addEventListener('click', () => { b.remove(); if (val === target.ans) { score += 10; beep(840, 0.12); target = getPair(); document.getElementById('bT').textContent = 'فرقع ناتج: ' + target.label; document.getElementById('bS').textContent = 'النقاط: ' + toAr(score); } else { lives--; beep(200, 0.16); document.getElementById('bL').textContent = 'القلوب: ' + '♥'.repeat(Math.max(0, lives)); if (lives <= 0) { clearTimers(); arena.innerHTML = '<div class="big-q" style="padding-top:90px">انتهت المحاولات! نقاطك: ' + toAr(score) + '</div>'; } } });
+          arena.appendChild(b); setTimeout(() => b.remove(), 5400);
+        }, 950);
+      }
+
+      function renderTable() {
+        const t = tableSelect.value === 'all' ? 2 : Number(tableSelect.value);
+        let items = ''; for (let i = 0; i <= MAX_NUM; i++) items += '<div class="t-item">' + toAr(t) + ' × ' + toAr(i) + ' = ' + toAr(t * i) + '</div>';
+        panel.innerHTML = '<div class="hud"><span>جدول ' + toAr(t) + ' التفاعلي (٠ إلى ١٠)</span></div><div class="table-grid">' + items + '</div>';
+      }
+
+      document.getElementById('startBtn').addEventListener('click', () => { welcomeScreen.style.display = 'none'; gameApp.style.display = 'block'; render(); });
+      document.getElementById('homeBtn').addEventListener('click', () => { clearTimers(); gameApp.style.display = 'none'; welcomeScreen.style.display = 'block'; });
+      document.getElementById('qrBtn').addEventListener('click', () => {
+        const box = document.getElementById('qrBox'), show = box.style.display !== 'block';
+        box.style.display = show ? 'block' : 'none';
+        if (show) {
+          const url = location.href.indexOf('http') === 0 ? location.href : 'https://abofares999222-eng.github.io/multiplication-game/';
+          document.getElementById('qrLink').textContent = url;
+          document.getElementById('qrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=' + encodeURIComponent(url);
+        }
       });
-
-      const warmBtn = document.getElementById('warmBtn');
-      if (warmBtn) warmBtn.addEventListener('click', () => renderMatch(stubbornKeys.slice(0, MATCH_COUNT)));
-
-      document.getElementById('peerBtn').addEventListener('click', () => {
-        const keys = shuffle(pairs).slice(0, 3).map((p) => p.key);
-        renderMatch(keys);
+      document.getElementById('projBtn').addEventListener('click', () => {
+        const on = document.body.classList.toggle('projector'), timerEl = document.getElementById('projTimer');
+        clearInterval(projInterval);
+        if (on) {
+          let sec = 60; timerEl.style.display = 'inline-block'; timerEl.textContent = toAr(sec) + ' ث';
+          projInterval = setInterval(() => { sec--; timerEl.textContent = toAr(Math.max(0, sec)) + ' ث'; if (sec <= 0) clearInterval(projInterval); }, 1000);
+        } else timerEl.style.display = 'none';
       });
-
-      document.getElementById('newM').addEventListener('click', () => renderMatch());
-
-      document.getElementById('chkM').addEventListener('click', () => {
-        if (isGrading) return; isGrading = true;
-        const slotEls = Array.from(document.querySelectorAll('.drop-slot'));
-        slotEls.forEach((el) => { el.classList.remove('correct', 'wrong', 'checking'); const m = el.querySelector('.grade-mark'); if (m) m.remove(); });
-        const fb = document.getElementById('mFb'), wrongPairs = [];
-        let idx = 0, right = 0;
-
-        function stepGrade() {
-          slotEls.forEach((el) => el.classList.remove('checking'));
-          if (idx >= slotEls.length) {
-            isGrading = false;
-            const sec = Math.max(1, Math.round((Date.now() - started) / 1000));
-            fb.textContent = 'اكتمل الفرز: ' + toAr(right) + ' من ' + toAr(pairs.length) + ' خلال ' + toAr(sec) + ' ثانية';
-            beep(right === pairs.length ? 880 : 240, 0.25);
-
-            const sum = document.getElementById('summaryCard'); sum.style.display = 'block';
-            const medal = right === pairs.length ? '<div class="medal">وسام الإتقان: بطل ' + tableSelect.options[tableSelect.selectedIndex].text + '</div>' : '';
-            const cmp = preScore !== null ? '<div>المقارنة: قبل (' + toAr(preScore) + '/٣) ← بعد (' + toAr(right) + '/' + toAr(pairs.length) + ')</div>' : '';
-            const errTxt = wrongPairs.length ? '<div>الأخطاء: ' + wrongPairs.map((w) => w.label).join(' ، ') + '</div>' : '<div>لا توجد أخطاء.</div>';
+      document.querySelectorAll('.tab').forEach((btn) => btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active'); currentGame = btn.dataset.game; render();
+      }));
+      document.getElementById('soundBtn').addEventListener('click', (e) => { soundOn = !soundOn; e.target.textContent = soundOn ? 'الصوت: يعمل' : 'الصوت: مكتوم'; if (soundOn) beep(660, 0.14); });
+      tableSelect.addEventListener('change', render);
+    } catch (e) {}
+  </script>
+</body>
+</html>
