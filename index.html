@@ -14,7 +14,6 @@
       --success: #16a34a;
       --danger: #dc2626;
       --text: #0f172a;
-      --muted: #64748b;
       --border: #e2e8f0;
     }
     * { box-sizing: border-box; }
@@ -28,39 +27,40 @@
     header {
       background: linear-gradient(135deg, #1e3a8a, #2563eb);
       color: #fff;
-      padding: 16px 20px;
+      padding: 14px 18px;
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
       justify-content: space-between;
     }
-    header h1 { margin: 0; font-size: 1.35rem; }
+    header h1 { margin: 0; font-size: 1.3rem; }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     select, button {
       font-family: inherit;
       border: none;
       border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 0.95rem;
+      padding: 9px 13px;
+      font-size: 0.94rem;
       cursor: pointer;
       font-weight: 700;
     }
-    select { background: #fff; color: var(--text); }
-    .btn-ghost { background: rgba(255,255,255,0.18); color: #fff; }
+    select { background: #fff; color: var(--text); min-width: 120px; }
+    .btn-ghost { background: rgba(255,255,255,0.2); color: #fff; }
     .primary-btn { background: var(--primary); color: #fff; }
-    .container { max-width: 980px; margin: 18px auto; padding: 0 14px 40px; }
+    .secondary-btn { background: #64748b; color: #fff; }
+    .container { max-width: 980px; margin: 16px auto; padding: 0 12px 36px; }
     .tabs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .tab {
       background: var(--card);
       border: 2px solid var(--border);
       color: var(--text);
-      padding: 11px 10px;
+      padding: 10px 8px;
       border-radius: 12px;
       font-weight: 700;
     }
@@ -72,7 +72,7 @@
     .panel {
       background: var(--card);
       border-radius: 16px;
-      padding: 18px;
+      padding: 16px;
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
       border: 1px solid var(--border);
     }
@@ -82,8 +82,8 @@
       gap: 10px;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
-      padding: 10px 14px;
+      margin-bottom: 12px;
+      padding: 10px 12px;
       background: #f8fafc;
       border-radius: 12px;
       border: 1px solid var(--border);
@@ -92,25 +92,23 @@
     .match-board {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 12px;
       align-items: start;
     }
     .match-col-title {
       text-align: center;
       font-weight: 800;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       color: var(--primary-dark);
-      font-size: 1rem;
     }
-    .match-list { display: flex; flex-direction: column; gap: 10px; }
+    .match-list { display: flex; flex-direction: column; gap: 9px; }
     .q-card, .drop-slot {
       border-radius: 12px;
-      padding: 13px 12px;
-      min-height: 56px;
+      padding: 12px;
+      min-height: 54px;
       font-weight: 800;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       user-select: none;
-      touch-action: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -120,12 +118,12 @@
       background: #dbeafe;
       border: 2px solid #93c5fd;
       color: #1e3a8a;
-      cursor: grab;
+      cursor: pointer;
     }
-    .q-card.selected { outline: 3px solid var(--accent); transform: scale(1.01); }
-    .q-card.used { background: #eff6ff; border-style: dashed; opacity: 0.72; }
+    .q-card.selected { outline: 3px solid var(--accent); }
+    .q-card.used { background: #eff6ff; border-style: dashed; opacity: 0.75; }
     .badge-ok {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       background: #1d4ed8;
       color: #fff;
       padding: 3px 8px;
@@ -135,54 +133,45 @@
     .drop-slot {
       background: #f8fafc;
       border: 2px dashed #94a3b8;
-      color: var(--text);
     }
-    .drop-slot.over { border-color: var(--primary); background: #eff6ff; }
     .drop-slot.correct { border-style: solid; border-color: var(--success); background: #dcfce7; color: #14532d; }
     .drop-slot.wrong { border-style: solid; border-color: var(--danger); background: #fee2e2; color: #7f1d1d; }
-    .unlink-btn {
-      background: #0f172a;
-      color: #fff;
-      padding: 4px 9px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-    }
+    .unlink-btn { background: #0f172a; color: #fff; padding: 4px 8px; border-radius: 8px; font-size: 0.8rem; }
     .choices {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
     .choice-btn {
       background: #f1f5f9;
       border: 2px solid var(--border);
-      padding: 16px;
-      font-size: 1.25rem;
+      padding: 15px;
+      font-size: 1.2rem;
       border-radius: 12px;
     }
-    .big-q { font-size: 2rem; font-weight: 900; text-align: center; margin: 12px 0; }
+    .big-q { font-size: 1.9rem; font-weight: 900; text-align: center; margin: 12px 0; }
     .memory-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
       gap: 10px;
     }
     .mem-card {
       background: #1d4ed8;
       color: #fff;
-      min-height: 76px;
+      min-height: 74px;
       border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 1.05rem;
       cursor: pointer;
     }
     .mem-card.revealed { background: #eff6ff; color: #0f172a; border: 2px solid var(--primary); }
     .mem-card.matched { background: #dcfce7; color: #14532d; border: 2px solid var(--success); }
     .balloon-arena {
       position: relative;
-      height: 320px;
+      height: 310px;
       background: linear-gradient(180deg, #e0f2fe, #f8fafc);
       border-radius: 14px;
       overflow: hidden;
@@ -190,24 +179,23 @@
     }
     .balloon {
       position: absolute;
-      bottom: -70px;
-      min-width: 58px;
-      height: 58px;
-      padding: 0 14px;
+      bottom: -65px;
+      min-width: 56px;
+      height: 56px;
+      padding: 0 12px;
       border-radius: 999px;
       font-weight: 900;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       color: #fff;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 14px rgba(0,0,0,0.14);
-      animation: floatUp linear forwards;
+      animation: floatUp 5.2s linear forwards;
     }
     @keyframes floatUp {
       from { transform: translateY(0); }
-      to { transform: translateY(-410px); }
+      to { transform: translateY(-400px); }
     }
     .table-grid {
       display: grid;
@@ -222,24 +210,16 @@
       text-align: center;
       font-weight: 800;
     }
-    .feedback { margin-top: 12px; font-weight: 800; text-align: center; min-height: 26px; }
-    .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 99; }
-    .confetti i {
-      position: absolute; top: -12px; width: 10px; height: 16px;
-      animation: fall 1.8s ease-in forwards;
-    }
-    @keyframes fall {
-      to { transform: translateY(105vh) rotate(540deg); opacity: 0; }
-    }
+    .feedback { margin-top: 12px; font-weight: 800; text-align: center; min-height: 24px; }
   </style>
 </head>
 <body>
   <header>
-    <h1>🎯 مغامرة جدول الضرب</h1>
+    <h1>مغامرة جدول الضرب</h1>
     <div class="controls">
       <label for="tableSelect">الجدول:</label>
       <select id="tableSelect"></select>
-      <button class="btn-ghost" id="soundBtn" type="button">🔊 الصوت: يعمل</button>
+      <button class="btn-ghost" id="soundBtn" type="button">الصوت: يعمل</button>
     </div>
   </header>
 
@@ -255,99 +235,94 @@
     <section class="panel" id="gamePanel"></section>
   </main>
 
-  <div class="confetti" id="confetti"></div>
-
   <script>
-    const AR_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
-    const toAr = (n) => String(n).replace(/\d/g, d => AR_DIGITS[d]);
+    const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+    const toAr = (n) => String(n).replace(/\d/g, (d) => AR[d]);
 
     let soundOn = true;
     let audioCtx = null;
-    function beep(freq = 520, dur = 0.12) {
+    function beep(freq, dur) {
       if (!soundOn) return;
       try {
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        audioCtx = audioCtx || new Ctx();
         const o = audioCtx.createOscillator();
         const g = audioCtx.createGain();
         o.frequency.value = freq;
-        g.gain.value = 0.08;
-        o.connect(g); g.connect(audioCtx.destination);
-        o.start(); o.stop(audioCtx.currentTime + dur);
-      } catch (_) {}
-    }
-
-    function celebrate() {
-      const box = document.getElementById('confetti');
-      const colors = ['#2563eb','#f59e0b','#16a34a','#ec4899','#8b5cf6'];
-      for (let i = 0; i < 36; i++) {
-        const piece = document.createElement('i');
-        piece.style.left = Math.random() * 100 + '%';
-        piece.style.background = colors[i % colors.length];
-        piece.style.animationDelay = (Math.random() * 0.35) + 's';
-        box.appendChild(piece);
-        setTimeout(() => piece.remove(), 2200);
-      }
+        g.gain.value = 0.07;
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start();
+        o.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
     }
 
     const tableSelect = document.getElementById('tableSelect');
-    tableSelect.length = 0;
-    const allOpt = document.createElement('option');
-    allOpt.value = 'all';
-    allOpt.textContent = 'تحدي الكل';
-    tableSelect.appendChild(allOpt);
-    for (let i = 1; i <= 12; i++) {
-      const opt = document.createElement('option');
-      opt.value = String(i);
-      opt.textContent = `جدول ${toAr(i)}`;
-      tableSelect.appendChild(opt);
+    function fillTableSelect() {
+      tableSelect.innerHTML = '';
+      const all = document.createElement('option');
+      all.value = 'all';
+      all.textContent = 'تحدي الكل';
+      tableSelect.appendChild(all);
+      for (let i = 1; i <= 12; i++) {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = 'جدول ' + toAr(i);
+        tableSelect.appendChild(opt);
+      }
+      tableSelect.value = '2';
     }
+    fillTableSelect();
 
     let currentGame = 'match';
     let raceTimer = null;
     let balloonTimer = null;
 
     function clearTimers() {
-      clearInterval(raceTimer);
-      clearInterval(balloonTimer);
+      if (raceTimer) clearInterval(raceTimer);
+      if (balloonTimer) clearInterval(balloonTimer);
+      raceTimer = null;
+      balloonTimer = null;
     }
 
     function shuffle(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
+        const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
       }
-      return copy;
+      return a;
     }
 
     function getPair() {
-      const val = tableSelect.value;
-      const a = val === 'all' ? Math.floor(Math.random() * 12) + 1 : Number(val);
+      const v = tableSelect.value;
+      const a = v === 'all' ? Math.floor(Math.random() * 12) + 1 : Number(v);
       const b = Math.floor(Math.random() * 12) + 1;
-      return { a, b, ans: a * b, label: `${toAr(a)} × ${toAr(b)}` };
+      return { a, b, ans: a * b, label: toAr(a) + ' × ' + toAr(b) };
     }
 
-    function getUniqueMatchPairs(count = 6) {
-      const val = tableSelect.value;
-      if (val !== 'all') {
-        const a = Number(val);
+    function getUniquePairs(count) {
+      const v = tableSelect.value;
+      if (v !== 'all') {
+        const a = Number(v);
         const bs = shuffle([1,2,3,4,5,6,7,8,9,10,11,12]).slice(0, count);
-        return bs.map((b, id) => ({ id, a, b, ans: a * b, label: `${toAr(a)} × ${toAr(b)}` }));
+        return bs.map((b, id) => ({ id, a, b, ans: a * b, label: toAr(a) + ' × ' + toAr(b) }));
       }
-      const usedAns = new Set();
-      const pairs = [];
-      let safety = 0;
-      while (pairs.length < count && safety < 200) {
-        safety++;
+      const seen = {};
+      const out = [];
+      let guard = 0;
+      while (out.length < count && guard < 300) {
+        guard++;
         const a = Math.floor(Math.random() * 12) + 1;
         const b = Math.floor(Math.random() * 12) + 1;
         const ans = a * b;
-        if (!usedAns.has(ans)) {
-          usedAns.add(ans);
-          pairs.push({ id: pairs.length, a, b, ans, label: `${toAr(a)} × ${toAr(b)}` });
+        if (!seen[ans]) {
+          seen[ans] = true;
+          out.push({ id: out.length, a, b, ans, label: toAr(a) + ' × ' + toAr(b) });
         }
       }
-      return pairs;
+      return out;
     }
 
     const panel = document.getElementById('gamePanel');
@@ -363,160 +338,144 @@
     }
 
     function renderMatch() {
-      const pairs = getUniqueMatchPairs(6);
-      const answers = shuffle(pairs.map(p => ({ slotId: p.id, ans: p.ans })));
-      let selectedCardId = null;
-      const placements = {}; // slotId -> cardId
-      const startTime = Date.now();
+      const pairs = getUniquePairs(6);
+      const slots = shuffle(pairs.map((p) => ({ slotId: p.id, ans: p.ans })));
+      let selectedId = null;
+      const placements = {};
+      const started = Date.now();
 
-      panel.innerHTML = `
-        <div class="hud">
-          <span>اسحب المسألة إلى الناتج أو انقر عليها ثم انقر على الناتج</span>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn-ghost" style="background:#64748b" id="resetMatchBtn" type="button">مجموعة جديدة</button>
-            <button class="primary-btn" id="checkMatchBtn" type="button">إرسال الإجابات</button>
-          </div>
-        </div>
-        <div class="match-board">
-          <div>
-            <div class="match-col-title">مسائل الضرب</div>
-            <div class="match-list" id="qCol"></div>
-          </div>
-          <div>
-            <div class="match-col-title">النواتج</div>
-            <div class="match-list" id="aCol"></div>
-          </div>
-        </div>
-        <div class="feedback" id="matchFeedback"></div>
-      `;
+      panel.innerHTML =
+        '<div class="hud">' +
+          '<span>انقر على المسألة ثم انقر على الناتج (أو اسحبها)</span>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+            '<button class="secondary-btn" id="newMatchBtn" type="button">مجموعة جديدة</button>' +
+            '<button class="primary-btn" id="checkMatchBtn" type="button">إرسال الإجابات</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="match-board">' +
+          '<div><div class="match-col-title">مسائل الضرب</div><div class="match-list" id="qCol"></div></div>' +
+          '<div><div class="match-col-title">النواتج</div><div class="match-list" id="aCol"></div></div>' +
+        '</div>' +
+        '<div class="feedback" id="matchFb"></div>';
 
       const qCol = document.getElementById('qCol');
       const aCol = document.getElementById('aCol');
 
-      pairs.forEach(p => {
+      pairs.forEach((p) => {
         const el = document.createElement('div');
         el.className = 'q-card';
         el.draggable = true;
-        el.dataset.id = p.id;
-        el.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', String(p.id)));
+        el.dataset.id = String(p.id);
+        el.addEventListener('dragstart', (e) => e.dataTransfer.setData('text/plain', String(p.id)));
         el.addEventListener('click', () => {
-          const isUsed = Object.values(placements).includes(p.id);
-          if (isUsed) return;
-          selectedCardId = selectedCardId === p.id ? null : p.id;
+          const used = Object.keys(placements).some((k) => placements[k] === p.id);
+          if (used) return;
+          selectedId = selectedId === p.id ? null : p.id;
           beep(600, 0.06);
-          syncMatchUI();
+          sync();
         });
         qCol.appendChild(el);
       });
 
-      answers.forEach(item => {
-        const slot = document.createElement('div');
-        slot.className = 'drop-slot';
-        slot.dataset.slot = item.slotId;
-        slot.dataset.ans = item.ans;
-        slot.addEventListener('dragover', e => { e.preventDefault(); slot.classList.add('over'); });
-        slot.addEventListener('dragleave', () => slot.classList.remove('over'));
-        slot.addEventListener('drop', e => {
+      slots.forEach((s) => {
+        const el = document.createElement('div');
+        el.className = 'drop-slot';
+        el.dataset.slot = String(s.slotId);
+        el.dataset.ans = String(s.ans);
+        el.addEventListener('dragover', (e) => e.preventDefault());
+        el.addEventListener('drop', (e) => {
           e.preventDefault();
-          slot.classList.remove('over');
-          const cardId = Number(e.dataTransfer.getData('text/plain'));
-          if (!Number.isNaN(cardId)) placeCard(item.slotId, cardId);
+          const id = Number(e.dataTransfer.getData('text/plain'));
+          if (!isNaN(id)) place(s.slotId, id);
         });
-        slot.addEventListener('click', () => {
-          if (selectedCardId !== null) placeCard(item.slotId, selectedCardId);
+        el.addEventListener('click', () => {
+          if (selectedId !== null) place(s.slotId, selectedId);
         });
-        aCol.appendChild(slot);
+        aCol.appendChild(el);
       });
 
-      function placeCard(slotId, cardId) {
-        Object.keys(placements).forEach(k => {
+      function place(slotId, cardId) {
+        Object.keys(placements).forEach((k) => {
           if (placements[k] === cardId) delete placements[k];
         });
         placements[slotId] = cardId;
-        selectedCardId = null;
-        syncMatchUI();
+        selectedId = null;
+        sync();
       }
 
-      function syncMatchUI() {
-        document.querySelectorAll('.q-card').forEach(el => {
+      function sync() {
+        document.querySelectorAll('.q-card').forEach((el) => {
           const id = Number(el.dataset.id);
-          const pair = pairs.find(p => p.id === id);
-          const isUsed = Object.values(placements).includes(id);
-          el.classList.toggle('selected', selectedCardId === id);
-          el.classList.toggle('used', isUsed);
-          el.innerHTML = `<span>${pair.label}</span>` + (isUsed ? `<span class="badge-ok">مرتبط ✓</span>` : '');
+          const pair = pairs.find((x) => x.id === id);
+          const used = Object.keys(placements).some((k) => placements[k] === id);
+          el.className = 'q-card' + (selectedId === id ? ' selected' : '') + (used ? ' used' : '');
+          el.innerHTML = '<span>' + pair.label + '</span>' + (used ? '<span class="badge-ok">مرتبط</span>' : '');
         });
 
-        document.querySelectorAll('.drop-slot').forEach(slot => {
-          const slotId = Number(slot.dataset.slot);
-          const ansVal = Number(slot.dataset.ans);
+        document.querySelectorAll('.drop-slot').forEach((el) => {
+          const slotId = Number(el.dataset.slot);
+          const ans = Number(el.dataset.ans);
           const cardId = placements[slotId];
-          const pair = pairs.find(p => p.id === cardId);
-          slot.classList.remove('correct', 'wrong');
-          slot.innerHTML =
-            `<span>${toAr(ansVal)}</span>` +
+          const pair = pairs.find((x) => x.id === cardId);
+          el.className = 'drop-slot';
+          el.innerHTML =
+            '<span>' + toAr(ans) + '</span>' +
             (pair
-              ? `<button type="button" class="unlink-btn" data-clear="${slotId}">${pair.label} ✕</button>`
-              : `<span style="color:#64748b;font-size:0.85rem">اختر أو أفلت</span>`);
+              ? '<button type="button" class="unlink-btn" data-clear="' + slotId + '">' + pair.label + ' ×</button>'
+              : '<span style="color:#64748b;font-size:0.85rem">اختر أو أفلت</span>');
         });
 
-        document.querySelectorAll('[data-clear]').forEach(btn => {
-          btn.addEventListener('click', e => {
+        document.querySelectorAll('[data-clear]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
             e.stopPropagation();
             delete placements[Number(btn.dataset.clear)];
-            syncMatchUI();
+            sync();
           });
         });
       }
 
-      syncMatchUI();
-
-      document.getElementById('resetMatchBtn').addEventListener('click', renderMatch);
+      sync();
+      document.getElementById('newMatchBtn').addEventListener('click', renderMatch);
       document.getElementById('checkMatchBtn').addEventListener('click', () => {
         let right = 0;
-        document.querySelectorAll('.drop-slot').forEach(slot => {
-          const slotId = Number(slot.dataset.slot);
-          const ansVal = Number(slot.dataset.ans);
-          const card = pairs.find(p => p.id === placements[slotId]);
-          slot.classList.remove('correct', 'wrong');
-          if (card && card.ans === ansVal) {
-            right++;
-            slot.classList.add('correct');
-          } else {
-            slot.classList.add('wrong');
-          }
+        document.querySelectorAll('.drop-slot').forEach((el) => {
+          const slotId = Number(el.dataset.slot);
+          const ans = Number(el.dataset.ans);
+          const pair = pairs.find((x) => x.id === placements[slotId]);
+          el.classList.remove('correct', 'wrong');
+          if (pair && pair.ans === ans) { right++; el.classList.add('correct'); }
+          else { el.classList.add('wrong'); }
         });
-        const secs = Math.max(1, Math.round((Date.now() - startTime) / 1000));
-        const fb = document.getElementById('matchFeedback');
-        fb.textContent = `النتيجة: ${toAr(right)} من ${toAr(pairs.length)} خلال ${toAr(secs)} ثانية`;
-        if (right === pairs.length) { beep(880, 0.22); celebrate(); }
-        else { beep(240, 0.18); }
+        const sec = Math.max(1, Math.round((Date.now() - started) / 1000));
+        document.getElementById('matchFb').textContent =
+          'النتيجة: ' + toAr(right) + ' من ' + toAr(pairs.length) + ' خلال ' + toAr(sec) + ' ثانية';
+        beep(right === pairs.length ? 860 : 240, 0.18);
       });
     }
 
     function renderQuiz() {
-      let score = 0, qNum = 1, current = getPair();
+      let score = 0, q = 1, cur = getPair();
       function draw() {
-        const distractors = new Set([current.ans]);
-        while (distractors.size < 4) {
-          const delta = Math.floor(Math.random() * 12) + 1;
-          const cand = Math.random() < 0.5 ? current.ans + delta : Math.max(1, current.ans - delta);
-          distractors.add(cand);
+        const set = {};
+        set[cur.ans] = true;
+        const opts = [cur.ans];
+        while (opts.length < 4) {
+          const d = Math.floor(Math.random() * 10) + 1;
+          const cand = Math.max(1, cur.ans + (Math.random() < 0.5 ? d : -d));
+          if (!set[cand]) { set[cand] = true; opts.push(cand); }
         }
-        const opts = shuffle([...distractors]);
-        panel.innerHTML = `
-          <div class="hud"><span>السؤال: ${toAr(qNum)}</span><span>النقاط: ${toAr(score)}</span></div>
-          <div class="big-q">${current.label} = ؟</div>
-          <div class="choices">${opts.map(o => `<button class="choice-btn" data-v="${o}">${toAr(o)}</button>`).join('')}</div>
-          <div class="feedback" id="qFb"></div>
-        `;
-        panel.querySelectorAll('.choice-btn').forEach(btn => {
+        panel.innerHTML =
+          '<div class="hud"><span>السؤال: ' + toAr(q) + '</span><span>النقاط: ' + toAr(score) + '</span></div>' +
+          '<div class="big-q">' + cur.label + ' = ؟</div>' +
+          '<div class="choices">' + shuffle(opts).map((o) => '<button class="choice-btn" data-v="' + o + '">' + toAr(o) + '</button>').join('') + '</div>' +
+          '<div class="feedback" id="qFb"></div>';
+        panel.querySelectorAll('.choice-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             const v = Number(btn.dataset.v);
-            if (v === current.ans) { score += 10; beep(760, 0.12); document.getElementById('qFb').textContent = 'أحسنت! ✓'; }
-            else { beep(220, 0.16); document.getElementById('qFb').textContent = `الإجابة الصحيحة: ${toAr(current.ans)}`; }
-            qNum++; current = getPair();
-            setTimeout(draw, 550);
+            if (v === cur.ans) { score += 10; beep(760, 0.12); document.getElementById('qFb').textContent = 'أحسنت'; }
+            else { beep(220, 0.15); document.getElementById('qFb').textContent = 'الصحيح: ' + toAr(cur.ans); }
+            q++; cur = getPair();
+            setTimeout(draw, 500);
           });
         });
       }
@@ -524,28 +483,27 @@
     }
 
     function renderMemory() {
-      const pairs = getUniqueMatchPairs(6);
+      const pairs = getUniquePairs(6);
       const cards = shuffle(pairs.flatMap((p, i) => [
         { id: i, text: p.label },
         { id: i, text: toAr(p.ans) }
       ]));
       let first = null, lock = false, matched = 0;
-      panel.innerHTML = `<div class="hud"><span>طابق المسألة مع ناتجها</span><span id="memStatus">٠ / ٦</span></div><div class="memory-grid" id="memGrid"></div>`;
-      const grid = document.getElementById('memGrid');
-      cards.forEach(c => {
+      panel.innerHTML = '<div class="hud"><span>طابق المسألة مع ناتجها</span><span id="mStat">٠ / ٦</span></div><div class="memory-grid" id="mGrid"></div>';
+      const grid = document.getElementById('mGrid');
+      cards.forEach((c) => {
         const el = document.createElement('div');
         el.className = 'mem-card';
         el.textContent = '؟';
         el.addEventListener('click', () => {
-          if (lock || el.classList.contains('revealed') || el.classList.contains('matched')) return;
+          if (lock || el.className.indexOf('revealed') !== -1 || el.className.indexOf('matched') !== -1) return;
           el.textContent = c.text; el.classList.add('revealed');
           if (!first) { first = { el, c }; return; }
           if (first.c.id === c.id && first.el !== el) {
             first.el.classList.add('matched'); el.classList.add('matched');
             matched++; beep(820, 0.14);
-            document.getElementById('memStatus').textContent = `${toAr(matched)} / ٦`;
+            document.getElementById('mStat').textContent = toAr(matched) + ' / ٦';
             first = null;
-            if (matched === 6) celebrate();
           } else {
             lock = true; beep(240, 0.14);
             setTimeout(() => {
@@ -560,30 +518,23 @@
     }
 
     function renderRace() {
-      const bestKey = 'mult_best_' + tableSelect.value;
-      let best = Number(localStorage.getItem(bestKey) || 0);
-      let left = 60, score = 0, current = getPair();
+      let left = 60, score = 0, cur = getPair();
       function draw() {
-        const distractors = new Set([current.ans]);
-        while (distractors.size < 4) {
-          const delta = Math.floor(Math.random() * 10) + 1;
-          distractors.add(Math.random() < 0.5 ? current.ans + delta : Math.max(1, current.ans - delta));
+        const set = {}; set[cur.ans] = true; const opts = [cur.ans];
+        while (opts.length < 4) {
+          const d = Math.floor(Math.random() * 9) + 1;
+          const cand = Math.max(1, cur.ans + (Math.random() < 0.5 ? d : -d));
+          if (!set[cand]) { set[cand] = true; opts.push(cand); }
         }
-        const opts = shuffle([...distractors]);
-        panel.innerHTML = `
-          <div class="hud">
-            <span>الوقت: ${toAr(left)} ث</span>
-            <span>النقاط: ${toAr(score)}</span>
-            <span>الأعلى: ${toAr(best)}</span>
-          </div>
-          <div class="big-q">${current.label} = ؟</div>
-          <div class="choices">${opts.map(o => `<button class="choice-btn" data-v="${o}">${toAr(o)}</button>`).join('')}</div>
-        `;
-        panel.querySelectorAll('.choice-btn').forEach(btn => {
+        panel.innerHTML =
+          '<div class="hud"><span id="rTime">الوقت: ' + toAr(left) + ' ث</span><span>النقاط: ' + toAr(score) + '</span></div>' +
+          '<div class="big-q">' + cur.label + ' = ؟</div>' +
+          '<div class="choices">' + shuffle(opts).map((o) => '<button class="choice-btn" data-v="' + o + '">' + toAr(o) + '</button>').join('') + '</div>';
+        panel.querySelectorAll('.choice-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             if (left <= 0) return;
-            if (Number(btn.dataset.v) === current.ans) { score++; beep(780, 0.08); } else { beep(220, 0.1); }
-            current = getPair(); draw();
+            if (Number(btn.dataset.v) === cur.ans) { score++; beep(780, 0.08); } else { beep(220, 0.1); }
+            cur = getPair(); draw();
           });
         });
       }
@@ -591,57 +542,48 @@
       raceTimer = setInterval(() => {
         left--;
         if (left <= 0) {
-          clearInterval(raceTimer);
-          if (score > best) { best = score; localStorage.setItem(bestKey, String(best)); celebrate(); }
-          panel.innerHTML = `<div class="big-q">انتهى الوقت! نتيجتك: ${toAr(score)}</div><div style="text-align:center"><button class="primary-btn" onclick="render()">إعادة السباق</button></div>`;
+          clearTimers();
+          panel.innerHTML = '<div class="big-q">انتهى الوقت! نتيجتك: ' + toAr(score) + '</div><div style="text-align:center"><button class="primary-btn" id="retryRace" type="button">إعادة السباق</button></div>';
+          document.getElementById('retryRace').addEventListener('click', renderRace);
         } else {
-          const hud = panel.querySelector('.hud span');
-          if (hud) hud.textContent = `الوقت: ${toAr(left)} ث`;
+          const t = document.getElementById('rTime');
+          if (t) t.textContent = 'الوقت: ' + toAr(left) + ' ث';
         }
       }, 1000);
     }
 
     function renderBalloon() {
       let lives = 3, score = 0, target = getPair();
-      panel.innerHTML = `
-        <div class="hud">
-          <span id="bTarget">فرقع ناتج: ${target.label}</span>
-          <span id="bLives">القلوب: ♥♥♥</span>
-          <span id="bScore">النقاط: ٠</span>
-        </div>
-        <div class="balloon-arena" id="arena"></div>
-      `;
+      panel.innerHTML =
+        '<div class="hud"><span id="bT">فرقع ناتج: ' + target.label + '</span><span id="bL">القلوب: ♥♥♥</span><span id="bS">النقاط: ٠</span></div>' +
+        '<div class="balloon-arena" id="arena"></div>';
       const arena = document.getElementById('arena');
       const colors = ['#ef4444','#3b82f6','#10b981','#f59e0b','#8b5cf6'];
       balloonTimer = setInterval(() => {
         if (lives <= 0) return;
-        const isRight = Math.random() < 0.35;
+        const right = Math.random() < 0.35;
         let val = target.ans;
-        if (!isRight) {
-          const offset = (Math.floor(Math.random() * 8) + 1) * (Math.random() < 0.5 ? 1 : -1);
-          val = Math.max(1, target.ans + offset);
+        if (!right) {
+          const d = (Math.floor(Math.random() * 8) + 1) * (Math.random() < 0.5 ? 1 : -1);
+          val = Math.max(1, target.ans + d);
           if (val === target.ans) val += 2;
         }
         const b = document.createElement('div');
         b.className = 'balloon';
         b.textContent = toAr(val);
-        b.style.left = (Math.random() * 76 + 6) + '%';
+        b.style.left = (Math.random() * 75 + 6) + '%';
         b.style.background = colors[Math.floor(Math.random() * colors.length)];
-        b.style.animationDuration = '5.2s';
         b.addEventListener('click', () => {
           b.remove();
           if (val === target.ans) {
             score += 10; beep(840, 0.12);
             target = getPair();
-            document.getElementById('bTarget').textContent = `فرقع ناتج: ${target.label}`;
-            document.getElementById('bScore').textContent = `النقاط: ${toAr(score)}`;
+            document.getElementById('bT').textContent = 'فرقع ناتج: ' + target.label;
+            document.getElementById('bS').textContent = 'النقاط: ' + toAr(score);
           } else {
             lives--; beep(200, 0.16);
-            document.getElementById('bLives').textContent = 'القلوب: ' + '♥'.repeat(Math.max(0, lives));
-            if (lives <= 0) {
-              clearInterval(balloonTimer);
-              arena.innerHTML = `<div class="big-q" style="padding-top:90px">انتهت المحاولات! نقاطك: ${toAr(score)}</div>`;
-            }
+            document.getElementById('bL').textContent = 'القلوب: ' + '♥'.repeat(Math.max(0, lives));
+            if (lives <= 0) { clearTimers(); arena.innerHTML = '<div class="big-q" style="padding-top:90px">انتهت المحاولات! نقاطك: ' + toAr(score) + '</div>'; }
           }
         });
         arena.appendChild(b);
@@ -651,11 +593,29 @@
 
     function renderTable() {
       const t = tableSelect.value === 'all' ? 2 : Number(tableSelect.value);
-      panel.innerHTML = `
-        <div class="hud"><span>جدول ${toAr(t)} التفاعلي</span></div>
-        <div class="table-grid">${Array.from({length: 12}, (_, i) => `<div class="t-item">${toAr(t)} × ${toAr(i+1)} =${toAr(t*(i+1))}</div>`).join('')}</div>
-      `;
+      let items = '';
+      for (let i = 1; i <= 12; i++) {
+        items += '<div class="t-item">' + toAr(t) + ' × ' + toAr(i) + ' = ' + toAr(t * i) + '</div>';
+      }
+      panel.innerHTML = '<div class="hud"><span>جدول ' + toAr(t) + ' التفاعلي</span></div><div class="table-grid">' + items + '</div>';
     }
 
-    document.querySelectorAll('.tab').forEach(btn => {
-      btn.addEventListener('click
+    document.querySelectorAll('.tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentGame = btn.dataset.game;
+        render();
+      });
+    });
+
+    document.getElementById('soundBtn').addEventListener('click', (e) => {
+      soundOn = !soundOn;
+      e.target.textContent = soundOn ? 'الصوت: يعمل' : 'الصوت: مكتوم';
+    });
+
+    tableSelect.addEventListener('change', render);
+    render();
+  </script>
+</body>
+</html>
