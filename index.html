@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>مغامرة جدول الضرب - مجمع الجهراء التعليمي</title>
   <style>
     :root {
@@ -14,13 +14,14 @@
       --text: #0f172a;
       --border: #fde68a;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { max-width: 100%; overflow-x: hidden; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background: linear-gradient(180deg, #fef9c3 0%, #fff8eb 45%, #e0f2fe 100%);
       color: var(--text);
-      min-height: 100vh;
+      min-height: 100dvh;
     }
     header {
       background: linear-gradient(120deg, #ff6b6b, #f59e0b 50%, #2563eb);
@@ -32,7 +33,7 @@
       align-items: center;
       justify-content: space-between;
     }
-    header h1 { margin: 0; font-size: 1.3rem; }
+    header h1 { margin: 0; font-size: clamp(1.1rem, 2.5vw, 1.4rem); }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     select, button {
       font-family: inherit;
@@ -42,6 +43,7 @@
       font-size: 0.95rem;
       cursor: pointer;
       font-weight: 800;
+      touch-action: manipulation;
     }
     select { background: #fff; color: var(--text); min-width: 125px; }
     .btn-ghost { background: rgba(255,255,255,0.28); color: #fff; }
@@ -49,7 +51,6 @@
     .secondary-btn { background: #f59e0b; color: #fff; }
     .container { max-width: 1000px; margin: 16px auto; padding: 0 12px 36px; }
 
-    /* واجهة البداية */
     .welcome-screen {
       background: #fff;
       border: 4px solid #f59e0b;
@@ -119,14 +120,14 @@
       display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
       margin-bottom: 14px; padding: 10px 14px; background: #fef9c3; border-radius: 12px; font-weight: 800;
     }
-    .match-board { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .match-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .match-col-title { text-align: center; font-weight: 900; margin-bottom: 8px; padding: 6px; border-radius: 10px; color: #fff; }
     .q-title { background: #2563eb; }
     .a-title { background: #ec4899; }
     .match-list { display: flex; flex-direction: column; gap: 8px; }
     .q-card, .drop-slot {
       border-radius: 12px; padding: 11px 12px; min-height: 54px; font-weight: 800;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
       transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
     }
     .q-card { border: 2px solid transparent; color: #fff; cursor: pointer; }
@@ -144,6 +145,17 @@
     .drop-slot.wrong { border: 3px solid #881337 !important; box-shadow: 0 0 0 2px #fda4af inset; }
     .picked-tag { background: rgba(0,0,0,0.22); color: #fff; padding: 3px 8px; border-radius: 8px; font-size: 0.85rem; direction: ltr; unicode-bidi: isolate; }
     .unlink-btn { background: #fff; color: #0f172a; padding: 3px 8px; border-radius: 8px; font-size: 0.78rem; }
+    .grade-mark {
+      background: #fff;
+      color: #0f172a;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 900;
+    }
+    .drop-slot.correct .grade-mark { background: #14532d; color: #dcfce7; }
+    .drop-slot.wrong .grade-mark { background: #881337; color: #ffe4e6; }
+
     .choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
     .choice-btn { color: #fff; padding: 15px; font-size: 1.2rem; border-radius: 12px; }
     .choice-btn:nth-child(1) { background: #2563eb; }
@@ -397,7 +409,11 @@
         if (isGrading) return;
         isGrading = true;
         const slotEls = Array.from(document.querySelectorAll('.drop-slot'));
-        slotEls.forEach((el) => el.classList.remove('correct', 'wrong', 'checking'));
+        slotEls.forEach((el) => {
+          el.classList.remove('correct', 'wrong', 'checking');
+          const oldMark = el.querySelector('.grade-mark');
+          if (oldMark) oldMark.remove();
+        });
         const fb = document.getElementById('mFb');
         let idx = 0, right = 0;
 
@@ -417,16 +433,22 @@
           el.classList.add('checking');
           fb.textContent = 'جاري فرز الفقرة ' + toAr(idx + 1) + ' من ' + toAr(slotEls.length) + '...';
 
-          if (pair && pair.ans === ans) {
+          const isRight = Boolean(pair && pair.ans === ans);
+          const mark = document.createElement('span');
+          mark.className = 'grade-mark';
+          if (isRight) {
             right++;
             el.classList.add('correct');
+            mark.textContent = '✓';
             beep(780, 0.1);
           } else {
             el.classList.add('wrong');
+            mark.textContent = '✕';
             beep(250, 0.12);
           }
+          el.appendChild(mark);
           idx++;
-          gradeTimer = setTimeout(stepGrade, 320);
+          gradeTimer = setTimeout(stepGrade, 340);
         }
         stepGrade();
       });
@@ -495,45 +517,4 @@
         b.addEventListener('click', () => {
           b.remove();
           if (val === target.ans) { score += 10; beep(840, 0.14); target = getPair(); document.getElementById('bT').textContent = 'فرقع ناتج: ' + target.label; document.getElementById('bS').textContent = 'النقاط: ' + toAr(score); }
-          else { lives--; beep(200, 0.18); document.getElementById('bL').textContent = 'القلوب: ' + '♥'.repeat(Math.max(0, lives)); if (lives <= 0) { clearTimers(); arena.innerHTML = '<div class="big-q" style="padding-top:90px">انتهت المحاولات! نقاطك: ' + toAr(score) + '</div>'; } }
-        });
-        arena.appendChild(b); setTimeout(() => b.remove(), 5400);
-      }, 950);
-    }
-
-    function renderTable() {
-      const t = tableSelect.value === 'all' ? 2 : Number(tableSelect.value);
-      let items = '';
-      for (let i = 0; i <= MAX_NUM; i++) items += '<div class="t-item">' + toAr(t) + ' × ' + toAr(i) + ' = ' + toAr(t * i) + '</div>';
-      panel.innerHTML = '<div class="hud"><span>جدول ' + toAr(t) + ' التفاعلي (٠ إلى ١٠)</span></div><div class="table-grid">' + items + '</div>';
-    }
-
-    document.getElementById('startBtn').addEventListener('click', () => {
-      welcomeScreen.style.display = 'none';
-      gameApp.style.display = 'block';
-      beep(660, 0.12);
-      render();
-    });
-
-    document.getElementById('homeBtn').addEventListener('click', () => {
-      clearTimers();
-      gameApp.style.display = 'none';
-      welcomeScreen.style.display = 'block';
-      beep(520, 0.08);
-    });
-
-    document.querySelectorAll('.tab').forEach((btn) => btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active'); currentGame = btn.dataset.game; beep(560, 0.08); render();
-    }));
-
-    document.getElementById('soundBtn').addEventListener('click', (e) => {
-      soundOn = !soundOn;
-      e.target.textContent = soundOn ? 'الصوت: يعمل' : 'الصوت: مكتوم';
-      if (soundOn) beep(660, 0.15);
-    });
-
-    tableSelect.addEventListener('change', render);
-  </script>
-</body>
-</html>
+          else { lives--; beep(200, 0.18); document.getElementById('bL').textContent = 'القلوب: ' + '♥'.repeat(Math.max(0, lives)); if (lives <= 0) { clearTimers(); arena.innerHTML = '<div class="big-q
