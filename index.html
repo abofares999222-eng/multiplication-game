@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مغامرة جدول الضرب</title>
+  <title>مغامرة جدول الضرب - مجمع الجهراء التعليمي</title>
   <style>
     :root {
       --bg: #fff8eb;
@@ -48,6 +48,52 @@
     .primary-btn { background: #2563eb; color: #fff; }
     .secondary-btn { background: #f59e0b; color: #fff; }
     .container { max-width: 1000px; margin: 16px auto; padding: 0 12px 36px; }
+
+    /* واجهة البداية */
+    .welcome-screen {
+      background: #fff;
+      border: 4px solid #f59e0b;
+      border-radius: 24px;
+      padding: 34px 22px;
+      text-align: center;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.1);
+      margin-top: 12px;
+    }
+    .welcome-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 900;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .welcome-title { margin: 6px 0 14px; font-size: clamp(1.6rem, 4vw, 2.3rem); color: #1e3a8a; }
+    .welcome-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      max-width: 640px;
+      margin: 18px auto 26px;
+    }
+    .meta-box {
+      background: linear-gradient(135deg, #fef9c3, #eff6ff);
+      border: 2px solid #fde68a;
+      border-radius: 16px;
+      padding: 14px;
+      font-weight: 800;
+    }
+    .meta-label { color: #64748b; font-size: 0.88rem; margin-bottom: 4px; }
+    .meta-val { color: #0f172a; font-size: 1.12rem; }
+    .start-btn {
+      background: linear-gradient(120deg, #16a34a, #2563eb);
+      color: #fff;
+      font-size: 1.2rem;
+      padding: 14px 34px;
+      border-radius: 16px;
+      box-shadow: 0 6px 0 #1e3a8a;
+    }
+
     .tabs {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
@@ -81,13 +127,9 @@
     .q-card, .drop-slot {
       border-radius: 12px; padding: 11px 12px; min-height: 54px; font-weight: 800;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      transition: background 0.2s, border-color 0.2s, color 0.2s;
+      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
     }
-    .q-card {
-      border: 2px solid transparent;
-      color: #fff;
-      cursor: pointer;
-    }
+    .q-card { border: 2px solid transparent; color: #fff; cursor: pointer; }
     .q-card.selected { outline: 4px solid #0f172a; transform: scale(1.01); }
     .q-card.used {
       background: #f1f5f9 !important;
@@ -97,6 +139,7 @@
     .badge-ok { background: #16a34a; color: #fff; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; }
     .drop-slot { background: #fffbeb; border: 2px dashed #f59e0b; color: #78350f; cursor: pointer; }
     .drop-slot.filled { border-style: solid; border-color: rgba(0,0,0,0.18); color: #fff; }
+    .drop-slot.checking { transform: scale(1.03); outline: 4px solid #0f172a; }
     .drop-slot.correct { border: 3px solid #14532d !important; box-shadow: 0 0 0 2px #86efac inset; }
     .drop-slot.wrong { border: 3px solid #881337 !important; box-shadow: 0 0 0 2px #fda4af inset; }
     .picked-tag { background: rgba(0,0,0,0.22); color: #fff; padding: 3px 8px; border-radius: 8px; font-size: 0.85rem; direction: ltr; unicode-bidi: isolate; }
@@ -124,27 +167,47 @@
   <header>
     <h1>مغامرة جدول الضرب</h1>
     <div class="controls">
+      <button class="btn-ghost" id="homeBtn" type="button">الواجهة</button>
       <label for="tableSelect">الجدول:</label>
       <select id="tableSelect"></select>
       <button class="btn-ghost" id="soundBtn" type="button">الصوت: يعمل</button>
     </div>
   </header>
+
   <main class="container">
-    <div class="tabs" id="tabs">
-      <button class="tab active" data-game="match">المطابقة (عمودان)</button>
-      <button class="tab" data-game="quiz">الاختيار السريع</button>
-      <button class="tab" data-game="memory">الذاكرة</button>
-      <button class="tab" data-game="race">سباق ٦٠ ثانية</button>
-      <button class="tab" data-game="balloon">صائد النواتج</button>
-      <button class="tab" data-game="table">الجدول التفاعلي</button>
+    <section class="welcome-screen" id="welcomeScreen">
+      <div class="welcome-badge">أرقام عربية (٠ – ١٠)</div>
+      <h2 class="welcome-title">مغامرة جدول الضرب التفاعلية</h2>
+      <div class="welcome-meta">
+        <div class="meta-box">
+          <div class="meta-label">اسم المعلم</div>
+          <div class="meta-val">عيسى الحربي</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">اسم المدرسة</div>
+          <div class="meta-val">مجمع الجهراء التعليمي</div>
+        </div>
+      </div>
+      <button class="start-btn" id="startBtn" type="button">ابدأ المغامرة</button>
+    </section>
+
+    <div id="gameApp" style="display:none">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-game="match">المطابقة (عمودان)</button>
+        <button class="tab" data-game="quiz">الاختيار السريع</button>
+        <button class="tab" data-game="memory">الذاكرة</button>
+        <button class="tab" data-game="race">سباق ٦٠ ثانية</button>
+        <button class="tab" data-game="balloon">صائد النواتج</button>
+        <button class="tab" data-game="table">الجدول التفاعلي</button>
+      </div>
+      <section class="panel" id="gamePanel"></section>
     </div>
-    <section class="panel" id="gamePanel"></section>
   </main>
 
   <script>
     const MAX_NUM = 10;
     const MULTIPLIERS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-    const MATCH_COUNT = MULTIPLIERS.length; // ١١ فقرة (٠ إلى ١٠)
+    const MATCH_COUNT = MULTIPLIERS.length;
     const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
     const PAIR_COLORS = [
       '#2563eb', '#e11d48', '#16a34a', '#ea580c', '#7c3aed',
@@ -193,21 +256,29 @@
     }
     tableSelect.value = '2';
 
-    let currentGame = 'match', raceTimer = null, balloonTimer = null;
+    let currentGame = 'match', raceTimer = null, balloonTimer = null, gradeTimer = null;
     const panel = document.getElementById('gamePanel');
+    const welcomeScreen = document.getElementById('welcomeScreen');
+    const gameApp = document.getElementById('gameApp');
 
-    function clearTimers() { clearInterval(raceTimer); clearInterval(balloonTimer); raceTimer = null; balloonTimer = null; }
+    function clearTimers() {
+      clearInterval(raceTimer); clearInterval(balloonTimer); clearTimeout(gradeTimer);
+      raceTimer = null; balloonTimer = null; gradeTimer = null;
+    }
+
     function shuffle(arr) {
       const a = arr.slice();
       for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
       return a;
     }
+
     function getPair() {
       const v = tableSelect.value;
       const a = v === 'all' ? Math.floor(Math.random() * (MAX_NUM + 1)) : Number(v);
       const b = Math.floor(Math.random() * (MAX_NUM + 1));
       return { a, b, ans: a * b, label: toAr(a) + ' × ' + toAr(b) };
     }
+
     function getUniquePairs(count) {
       const v = tableSelect.value;
       if (v !== 'all') {
@@ -224,8 +295,7 @@
         const ans = a * b;
         const key = a + 'x' + b;
         if (!seenAns[ans] && !seenLabel[key]) {
-          seenAns[ans] = true;
-          seenLabel[key] = true;
+          seenAns[ans] = true; seenLabel[key] = true;
           out.push({ id: out.length, a, b, ans, color: PAIR_COLORS[out.length % PAIR_COLORS.length], label: toAr(a) + ' × ' + toAr(b) });
         }
       }
@@ -256,12 +326,12 @@
     function renderMatch() {
       const pairs = getUniquePairs(MATCH_COUNT);
       const slots = shuffle(pairs.map((p) => ({ slotId: p.id, ans: p.ans })));
-      let selectedId = null;
+      let selectedId = null, isGrading = false;
       const placements = {};
       const started = Date.now();
 
       panel.innerHTML =
-        '<div class="hud"><span id="mProg">١١ فقرة • المرتبط: ٠ / ١١</span><div style="display:flex;gap:8px"><button class="secondary-btn" id="newM" type="button">مجموعة جديدة</button><button class="primary-btn" id="chkM" type="button">إرسال الإجابات</button></div></div>' +
+        '<div class="hud"><span id="mProg">١١ فقرة • المرتبط: ٠ / ١١</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="secondary-btn" id="newM" type="button">مجموعة جديدة</button><button class="primary-btn" id="chkM" type="button">فرز الإجابات</button></div></div>' +
         '<div class="match-board"><div><div class="match-col-title q-title">مسائل الضرب</div><div class="match-list" id="qCol"></div></div><div><div class="match-col-title a-title">النواتج</div><div class="match-list" id="aCol"></div></div></div>' +
         '<div class="feedback" id="mFb"></div>';
 
@@ -270,6 +340,7 @@
         const el = document.createElement('div');
         el.className = 'q-card'; el.dataset.id = String(p.id);
         el.addEventListener('click', () => {
+          if (isGrading) return;
           if (Object.keys(placements).some((k) => placements[k] === p.id)) return;
           selectedId = selectedId === p.id ? null : p.id;
           beep(620, 0.12); sync();
@@ -281,7 +352,7 @@
         const el = document.createElement('div');
         el.className = 'drop-slot'; el.dataset.slot = String(s.slotId); el.dataset.ans = String(s.ans);
         el.addEventListener('click', () => {
-          if (selectedId === null) return;
+          if (isGrading || selectedId === null) return;
           Object.keys(placements).forEach((k) => { if (placements[k] === selectedId) delete placements[k]; });
           placements[s.slotId] = selectedId; selectedId = null; beep(760, 0.14); sync();
         });
@@ -311,22 +382,53 @@
         });
 
         document.querySelectorAll('[data-c]').forEach((btn) => {
-          btn.addEventListener('click', (e) => { e.stopPropagation(); delete placements[Number(btn.dataset.c)]; beep(400, 0.08); sync(); });
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (isGrading) return;
+            delete placements[Number(btn.dataset.c)]; beep(400, 0.08); sync();
+          });
         });
       }
       sync();
 
       document.getElementById('newM').addEventListener('click', () => { beep(520, 0.1); renderMatch(); });
+
       document.getElementById('chkM').addEventListener('click', () => {
-        let right = 0;
-        document.querySelectorAll('.drop-slot').forEach((el) => {
-          const slotId = Number(el.dataset.slot), ans = Number(el.dataset.ans), pair = pairs.find((x) => x.id === placements[slotId]);
-          el.classList.remove('correct', 'wrong');
-          if (pair && pair.ans === ans) { right++; el.classList.add('correct'); } else { el.classList.add('wrong'); }
-        });
-        const sec = Math.max(1, Math.round((Date.now() - started) / 1000));
-        document.getElementById('mFb').textContent = 'النتيجة: ' + toAr(right) + ' من ' + toAr(pairs.length) + ' خلال ' + toAr(sec) + ' ثانية';
-        beep(right === pairs.length ? 880 : 240, 0.25);
+        if (isGrading) return;
+        isGrading = true;
+        const slotEls = Array.from(document.querySelectorAll('.drop-slot'));
+        slotEls.forEach((el) => el.classList.remove('correct', 'wrong', 'checking'));
+        const fb = document.getElementById('mFb');
+        let idx = 0, right = 0;
+
+        function stepGrade() {
+          slotEls.forEach((el) => el.classList.remove('checking'));
+          if (idx >= slotEls.length) {
+            isGrading = false;
+            const sec = Math.max(1, Math.round((Date.now() - started) / 1000));
+            fb.textContent = 'اكتمل الفرز: ' + toAr(right) + ' من ' + toAr(pairs.length) + ' خلال ' + toAr(sec) + ' ثانية';
+            beep(right === pairs.length ? 880 : 240, 0.25);
+            return;
+          }
+          const el = slotEls[idx];
+          const slotId = Number(el.dataset.slot);
+          const ans = Number(el.dataset.ans);
+          const pair = pairs.find((x) => x.id === placements[slotId]);
+          el.classList.add('checking');
+          fb.textContent = 'جاري فرز الفقرة ' + toAr(idx + 1) + ' من ' + toAr(slotEls.length) + '...';
+
+          if (pair && pair.ans === ans) {
+            right++;
+            el.classList.add('correct');
+            beep(780, 0.1);
+          } else {
+            el.classList.add('wrong');
+            beep(250, 0.12);
+          }
+          idx++;
+          gradeTimer = setTimeout(stepGrade, 320);
+        }
+        stepGrade();
       });
     }
 
@@ -406,17 +508,32 @@
       panel.innerHTML = '<div class="hud"><span>جدول ' + toAr(t) + ' التفاعلي (٠ إلى ١٠)</span></div><div class="table-grid">' + items + '</div>';
     }
 
+    document.getElementById('startBtn').addEventListener('click', () => {
+      welcomeScreen.style.display = 'none';
+      gameApp.style.display = 'block';
+      beep(660, 0.12);
+      render();
+    });
+
+    document.getElementById('homeBtn').addEventListener('click', () => {
+      clearTimers();
+      gameApp.style.display = 'none';
+      welcomeScreen.style.display = 'block';
+      beep(520, 0.08);
+    });
+
     document.querySelectorAll('.tab').forEach((btn) => btn.addEventListener('click', () => {
       document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active'); currentGame = btn.dataset.game; beep(560, 0.08); render();
     }));
+
     document.getElementById('soundBtn').addEventListener('click', (e) => {
       soundOn = !soundOn;
       e.target.textContent = soundOn ? 'الصوت: يعمل' : 'الصوت: مكتوم';
       if (soundOn) beep(660, 0.15);
     });
+
     tableSelect.addEventListener('change', render);
-    render();
   </script>
 </body>
 </html>
