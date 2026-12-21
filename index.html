@@ -44,11 +44,11 @@
       padding: 9px 14px;
       font-size: 0.95rem;
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 700;
     }
     select { background: #fff; color: var(--text); }
-    .btn { background: var(--accent); color: #111827; }
     .btn-ghost { background: rgba(255,255,255,0.18); color: #fff; }
+    .primary-btn { background: var(--primary); color: #fff; }
     .container { max-width: 980px; margin: 18px auto; padding: 0 14px 40px; }
     .tabs {
       display: grid;
@@ -92,25 +92,29 @@
     .match-board {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 14px;
       align-items: start;
     }
     .match-col-title {
       text-align: center;
       font-weight: 800;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       color: var(--primary-dark);
-      font-size: 0.95rem;
+      font-size: 1rem;
     }
-    .match-list { display: flex; flex-direction: column; gap: 8px; }
+    .match-list { display: flex; flex-direction: column; gap: 10px; }
     .q-card, .drop-slot {
       border-radius: 12px;
-      padding: 12px 10px;
-      text-align: center;
+      padding: 13px 12px;
+      min-height: 56px;
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       user-select: none;
       touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
     .q-card {
       background: #dbeafe;
@@ -118,21 +122,31 @@
       color: #1e3a8a;
       cursor: grab;
     }
-    .q-card.selected { outline: 3px solid var(--accent); transform: scale(1.02); }
-    .q-card.used { opacity: 0.45; }
+    .q-card.selected { outline: 3px solid var(--accent); transform: scale(1.01); }
+    .q-card.used { background: #eff6ff; border-style: dashed; opacity: 0.72; }
+    .badge-ok {
+      font-size: 0.78rem;
+      background: #1d4ed8;
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
     .drop-slot {
       background: #f8fafc;
       border: 2px dashed #94a3b8;
-      min-height: 52px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      color: var(--text);
     }
     .drop-slot.over { border-color: var(--primary); background: #eff6ff; }
     .drop-slot.correct { border-style: solid; border-color: var(--success); background: #dcfce7; color: #14532d; }
     .drop-slot.wrong { border-style: solid; border-color: var(--danger); background: #fee2e2; color: #7f1d1d; }
+    .unlink-btn {
+      background: #0f172a;
+      color: #fff;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
     .choices {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -177,12 +191,17 @@
     .balloon {
       position: absolute;
       bottom: -70px;
-      padding: 12px 16px;
+      min-width: 58px;
+      height: 58px;
+      padding: 0 14px;
       border-radius: 999px;
       font-weight: 900;
       font-size: 1.15rem;
       color: #fff;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       box-shadow: 0 6px 14px rgba(0,0,0,0.14);
       animation: floatUp linear forwards;
     }
@@ -204,19 +223,9 @@
       font-weight: 800;
     }
     .feedback { margin-top: 12px; font-weight: 800; text-align: center; min-height: 26px; }
-    .primary-btn { background: var(--primary); color: #fff; }
-    .confetti {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 99;
-    }
+    .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 99; }
     .confetti i {
-      position: absolute;
-      top: -12px;
-      width: 10px;
-      height: 16px;
+      position: absolute; top: -12px; width: 10px; height: 16px;
       animation: fall 1.8s ease-in forwards;
     }
     @keyframes fall {
@@ -302,13 +311,6 @@
       clearInterval(balloonTimer);
     }
 
-    function getPair() {
-      const val = tableSelect.value;
-      const a = val === 'all' ? Math.floor(Math.random() * 12) + 1 : Number(val);
-      const b = Math.floor(Math.random() * 12) + 1;
-      return { a, b, ans: a * b, label: `${toAr(a)} × ${toAr(b)}` };
-    }
-
     function shuffle(arr) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -316,6 +318,36 @@
         [copy[i], copy[j]] = [copy[j], copy[i]];
       }
       return copy;
+    }
+
+    function getPair() {
+      const val = tableSelect.value;
+      const a = val === 'all' ? Math.floor(Math.random() * 12) + 1 : Number(val);
+      const b = Math.floor(Math.random() * 12) + 1;
+      return { a, b, ans: a * b, label: `${toAr(a)} × ${toAr(b)}` };
+    }
+
+    function getUniqueMatchPairs(count = 6) {
+      const val = tableSelect.value;
+      if (val !== 'all') {
+        const a = Number(val);
+        const bs = shuffle([1,2,3,4,5,6,7,8,9,10,11,12]).slice(0, count);
+        return bs.map((b, id) => ({ id, a, b, ans: a * b, label: `${toAr(a)} × ${toAr(b)}` }));
+      }
+      const usedAns = new Set();
+      const pairs = [];
+      let safety = 0;
+      while (pairs.length < count && safety < 200) {
+        safety++;
+        const a = Math.floor(Math.random() * 12) + 1;
+        const b = Math.floor(Math.random() * 12) + 1;
+        const ans = a * b;
+        if (!usedAns.has(ans)) {
+          usedAns.add(ans);
+          pairs.push({ id: pairs.length, a, b, ans, label: `${toAr(a)} × ${toAr(b)}` });
+        }
+      }
+      return pairs;
     }
 
     const panel = document.getElementById('gamePanel');
@@ -331,16 +363,19 @@
     }
 
     function renderMatch() {
-      const pairs = Array.from({length: 6}, (_, id) => ({ id, ...getPair() }));
-      const answers = shuffle(pairs.map(p => ({ id: p.id, ans: p.ans })));
+      const pairs = getUniqueMatchPairs(6);
+      const answers = shuffle(pairs.map(p => ({ slotId: p.id, ans: p.ans })));
       let selectedCardId = null;
-      const placements = {};
+      const placements = {}; // slotId -> cardId
       const startTime = Date.now();
 
       panel.innerHTML = `
         <div class="hud">
           <span>اسحب المسألة إلى الناتج أو انقر عليها ثم انقر على الناتج</span>
-          <button class="primary-btn" id="checkMatchBtn" type="button">إرسال الإجابات</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn-ghost" style="background:#64748b" id="resetMatchBtn" type="button">مجموعة جديدة</button>
+            <button class="primary-btn" id="checkMatchBtn" type="button">إرسال الإجابات</button>
+          </div>
         </div>
         <div class="match-board">
           <div>
@@ -363,15 +398,34 @@
         el.className = 'q-card';
         el.draggable = true;
         el.dataset.id = p.id;
-        el.textContent = p.label;
         el.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', String(p.id)));
         el.addEventListener('click', () => {
-          document.querySelectorAll('.q-card').forEach(c => c.classList.remove('selected'));
-          selectedCardId = p.id;
-          el.classList.add('selected');
+          const isUsed = Object.values(placements).includes(p.id);
+          if (isUsed) return;
+          selectedCardId = selectedCardId === p.id ? null : p.id;
           beep(600, 0.06);
+          syncMatchUI();
         });
         qCol.appendChild(el);
+      });
+
+      answers.forEach(item => {
+        const slot = document.createElement('div');
+        slot.className = 'drop-slot';
+        slot.dataset.slot = item.slotId;
+        slot.dataset.ans = item.ans;
+        slot.addEventListener('dragover', e => { e.preventDefault(); slot.classList.add('over'); });
+        slot.addEventListener('dragleave', () => slot.classList.remove('over'));
+        slot.addEventListener('drop', e => {
+          e.preventDefault();
+          slot.classList.remove('over');
+          const cardId = Number(e.dataTransfer.getData('text/plain'));
+          if (!Number.isNaN(cardId)) placeCard(item.slotId, cardId);
+        });
+        slot.addEventListener('click', () => {
+          if (selectedCardId !== null) placeCard(item.slotId, selectedCardId);
+        });
+        aCol.appendChild(slot);
       });
 
       function placeCard(slotId, cardId) {
@@ -384,20 +438,28 @@
       }
 
       function syncMatchUI() {
-        document.querySelectorAll('.q-card').forEach(c => {
-          c.classList.remove('selected', 'used');
-          const id = Number(c.dataset.id);
-          if (Object.values(placements).includes(id)) c.classList.add('used');
+        document.querySelectorAll('.q-card').forEach(el => {
+          const id = Number(el.dataset.id);
+          const pair = pairs.find(p => p.id === id);
+          const isUsed = Object.values(placements).includes(id);
+          el.classList.toggle('selected', selectedCardId === id);
+          el.classList.toggle('used', isUsed);
+          el.innerHTML = `<span>${pair.label}</span>` + (isUsed ? `<span class="badge-ok">مرتبط ✓</span>` : '');
         });
+
         document.querySelectorAll('.drop-slot').forEach(slot => {
           const slotId = Number(slot.dataset.slot);
           const ansVal = Number(slot.dataset.ans);
-          const placedId = placements[slotId];
-          const pair = pairs.find(p => p.id === placedId);
+          const cardId = placements[slotId];
+          const pair = pairs.find(p => p.id === cardId);
           slot.classList.remove('correct', 'wrong');
-          slot.innerHTML = `<span>${toAr(ansVal)}</span>` +
-            (pair ? `<button type="button" class="btn-ghost" style="background:#1e3a8a;padding:4px 8px;font-size:0.85rem" data-clear="${slotId}">${pair.label} ✕</button>` : `<span style="color:#64748b;font-size:0.85rem">أفلت هنا</span>`);
+          slot.innerHTML =
+            `<span>${toAr(ansVal)}</span>` +
+            (pair
+              ? `<button type="button" class="unlink-btn" data-clear="${slotId}">${pair.label} ✕</button>`
+              : `<span style="color:#64748b;font-size:0.85rem">اختر أو أفلت</span>`);
         });
+
         document.querySelectorAll('[data-clear]').forEach(btn => {
           btn.addEventListener('click', e => {
             e.stopPropagation();
@@ -407,27 +469,9 @@
         });
       }
 
-      answers.forEach((item, idx) => {
-        const slot = document.createElement('div');
-        slot.className = 'drop-slot';
-        slot.dataset.slot = idx;
-        slot.dataset.ans = item.ans;
-        slot.addEventListener('dragover', e => { e.preventDefault(); slot.classList.add('over'); });
-        slot.addEventListener('dragleave', () => slot.classList.remove('over'));
-        slot.addEventListener('drop', e => {
-          e.preventDefault();
-          slot.classList.remove('over');
-          const cardId = Number(e.dataTransfer.getData('text/plain'));
-          if (!Number.isNaN(cardId)) placeCard(idx, cardId);
-        });
-        slot.addEventListener('click', () => {
-          if (selectedCardId !== null) placeCard(idx, selectedCardId);
-        });
-        aCol.appendChild(slot);
-      });
-
       syncMatchUI();
 
+      document.getElementById('resetMatchBtn').addEventListener('click', renderMatch);
       document.getElementById('checkMatchBtn').addEventListener('click', () => {
         let right = 0;
         document.querySelectorAll('.drop-slot').forEach(slot => {
@@ -445,14 +489,21 @@
         const secs = Math.max(1, Math.round((Date.now() - startTime) / 1000));
         const fb = document.getElementById('matchFeedback');
         fb.textContent = `النتيجة: ${toAr(right)} من ${toAr(pairs.length)} خلال ${toAr(secs)} ثانية`;
-        if (right === pairs.length) { beep(880, 0.22); celebrate(); } else { beep(240, 0.18); }
+        if (right === pairs.length) { beep(880, 0.22); celebrate(); }
+        else { beep(240, 0.18); }
       });
     }
 
     function renderQuiz() {
       let score = 0, qNum = 1, current = getPair();
       function draw() {
-        const opts = shuffle([current.ans, current.ans + current.a, Math.max(1, current.ans - current.b), current.ans + 2].filter((v, i, a) => a.indexOf(v) === i)).slice(0, 4);
+        const distractors = new Set([current.ans]);
+        while (distractors.size < 4) {
+          const delta = Math.floor(Math.random() * 12) + 1;
+          const cand = Math.random() < 0.5 ? current.ans + delta : Math.max(1, current.ans - delta);
+          distractors.add(cand);
+        }
+        const opts = shuffle([...distractors]);
         panel.innerHTML = `
           <div class="hud"><span>السؤال: ${toAr(qNum)}</span><span>النقاط: ${toAr(score)}</span></div>
           <div class="big-q">${current.label} = ؟</div>
@@ -473,7 +524,7 @@
     }
 
     function renderMemory() {
-      const pairs = Array.from({length: 6}, () => getPair());
+      const pairs = getUniqueMatchPairs(6);
       const cards = shuffle(pairs.flatMap((p, i) => [
         { id: i, text: p.label },
         { id: i, text: toAr(p.ans) }
@@ -513,7 +564,12 @@
       let best = Number(localStorage.getItem(bestKey) || 0);
       let left = 60, score = 0, current = getPair();
       function draw() {
-        const opts = shuffle([current.ans, current.ans + 1, Math.max(1, current.ans - 1), current.ans + current.a]);
+        const distractors = new Set([current.ans]);
+        while (distractors.size < 4) {
+          const delta = Math.floor(Math.random() * 10) + 1;
+          distractors.add(Math.random() < 0.5 ? current.ans + delta : Math.max(1, current.ans - delta));
+        }
+        const opts = shuffle([...distractors]);
         panel.innerHTML = `
           <div class="hud">
             <span>الوقت: ${toAr(left)} ث</span>
@@ -560,11 +616,16 @@
       balloonTimer = setInterval(() => {
         if (lives <= 0) return;
         const isRight = Math.random() < 0.35;
-        const val = isRight ? target.ans : Math.max(1, target.ans + (Math.floor(Math.random() * 9) - 4) || 3);
+        let val = target.ans;
+        if (!isRight) {
+          const offset = (Math.floor(Math.random() * 8) + 1) * (Math.random() < 0.5 ? 1 : -1);
+          val = Math.max(1, target.ans + offset);
+          if (val === target.ans) val += 2;
+        }
         const b = document.createElement('div');
         b.className = 'balloon';
         b.textContent = toAr(val);
-        b.style.left = (Math.random() * 78 + 5) + '%';
+        b.style.left = (Math.random() * 76 + 6) + '%';
         b.style.background = colors[Math.floor(Math.random() * colors.length)];
         b.style.animationDuration = '5.2s';
         b.addEventListener('click', () => {
@@ -592,26 +653,9 @@
       const t = tableSelect.value === 'all' ? 2 : Number(tableSelect.value);
       panel.innerHTML = `
         <div class="hud"><span>جدول ${toAr(t)} التفاعلي</span></div>
-        <div class="table-grid">${Array.from({length: 12}, (_, i) => `<div class="t-item">${toAr(t)} × ${toAr(i+1)} = ${toAr(t*(i+1))}</div>`).join('')}</div>
+        <div class="table-grid">${Array.from({length: 12}, (_, i) => `<div class="t-item">${toAr(t)} × ${toAr(i+1)} =${toAr(t*(i+1))}</div>`).join('')}</div>
       `;
     }
 
     document.querySelectorAll('.tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentGame = btn.dataset.game;
-        render();
-      });
-    });
-
-    document.getElementById('soundBtn').addEventListener('click', e => {
-      soundOn = !soundOn;
-      e.target.textContent = soundOn ? '🔊 الصوت: يعمل' : '🔇 الصوت: مكتوم';
-    });
-
-    tableSelect.addEventListener('change', render);
-    render();
-  </script>
-</body>
-</html>
+      btn.addEventListener('click
