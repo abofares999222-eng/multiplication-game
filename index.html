@@ -2,312 +2,131 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>مغامرة جدول الضرب</title>
   <style>
     :root {
       --bg: #fff8eb;
       --card: #ffffff;
       --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --accent: #f59e0b;
       --success: #16a34a;
       --danger: #e11d48;
       --text: #0f172a;
       --border: #fde68a;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body { max-width: 100%; overflow-x: hidden; }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background:
-        radial-gradient(circle at 12% 10%, #fef08a 0%, transparent 28%),
-        radial-gradient(circle at 88% 15%, #fbcfe8 0%, transparent 28%),
-        radial-gradient(circle at 50% 100%, #bae6fd 0%, transparent 35%),
-        var(--bg);
+      background: linear-gradient(180deg, #fef9c3 0%, #fff8eb 45%, #e0f2fe 100%);
       color: var(--text);
-      min-height: 100dvh;
+      min-height: 100vh;
     }
     header {
-      background: linear-gradient(120deg, #ff6b6b, #f59e0b 48%, #2563eb);
+      background: linear-gradient(120deg, #ff6b6b, #f59e0b 50%, #2563eb);
       color: #fff;
-      padding: 14px 16px;
+      padding: 14px 18px;
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.2);
     }
-    header h1 {
-      margin: 0;
-      font-size: clamp(1.1rem, 2.5vw, 1.45rem);
-      text-shadow: 0 2px 6px rgba(0,0,0,0.2);
-    }
+    header h1 { margin: 0; font-size: 1.3rem; }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     select, button {
       font-family: inherit;
       border: none;
       border-radius: 12px;
-      padding: 10px 14px;
-      font-size: clamp(0.88rem, 1.8vw, 1rem);
+      padding: 9px 14px;
+      font-size: 0.95rem;
       cursor: pointer;
       font-weight: 800;
-      touch-action: manipulation;
-      transition: transform 0.12s ease;
     }
-    button:active { transform: scale(0.97); }
-    select {
-      background: #fff;
-      color: var(--text);
-      min-width: 120px;
-      box-shadow: 0 3px 0 rgba(0,0,0,0.12);
-    }
-    .btn-ghost { background: rgba(255,255,255,0.26); color: #fff; }
-    .primary-btn {
-      background: linear-gradient(135deg, #2563eb, #7c3aed);
-      color: #fff;
-      box-shadow: 0 4px 0 #1e3a8a;
-    }
-    .secondary-btn {
-      background: linear-gradient(135deg, #f59e0b, #ea580c);
-      color: #fff;
-      box-shadow: 0 4px 0 #9a3412;
-    }
-    .container { max-width: 1020px; margin: 14px auto; padding: 0 12px 40px; }
+    select { background: #fff; color: var(--text); min-width: 125px; }
+    .btn-ghost { background: rgba(255,255,255,0.28); color: #fff; }
+    .primary-btn { background: #2563eb; color: #fff; }
+    .secondary-btn { background: #f59e0b; color: #fff; }
+    .container { max-width: 1000px; margin: 16px auto; padding: 0 12px 36px; }
     .tabs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
       gap: 8px;
       margin-bottom: 14px;
     }
     .tab {
       background: #fff;
       border: 2px solid #e2e8f0;
-      color: var(--text);
-      padding: 11px 8px;
-      border-radius: 14px;
+      padding: 10px 8px;
+      border-radius: 12px;
       font-weight: 800;
-      box-shadow: 0 3px 0 #e2e8f0;
     }
-    .tab[data-game="match"].active { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; box-shadow: 0 3px 0 #93c5fd; }
-    .tab[data-game="quiz"].active { background: #fef3c7; border-color: #d97706; color: #92400e; box-shadow: 0 3px 0 #fcd34d; }
-    .tab[data-game="memory"].active { background: #fce7f3; border-color: #db2777; color: #9d174d; box-shadow: 0 3px 0 #f9a8d4; }
-    .tab[data-game="race"].active { background: #ede9fe; border-color: #7c3aed; color: #5b21b6; box-shadow: 0 3px 0 #c4b5fd; }
-    .tab[data-game="balloon"].active { background: #ccfbf1; border-color: #0d9488; color: #115e59; box-shadow: 0 3px 0 #5eead4; }
-    .tab[data-game="table"].active { background: #dcfce7; border-color: #16a34a; color: #166534; box-shadow: 0 3px 0 #86efac; }
-
+    .tab.active { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
     .panel {
       background: var(--card);
-      border-radius: 20px;
-      padding: clamp(12px, 2.5vw, 20px);
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      border-radius: 18px;
+      padding: 16px;
       border: 3px solid var(--border);
+      box-shadow: 0 8px 24px rgba(15,23,42,0.07);
     }
     .hud {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      padding: 11px 14px;
-      background: linear-gradient(90deg, #eff6ff, #fef9c3, #fdf2f8);
-      border-radius: 14px;
-      border: 2px solid #e2e8f0;
-      font-weight: 800;
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
+      margin-bottom: 14px; padding: 10px 14px; background: #fef9c3; border-radius: 12px; font-weight: 800;
     }
-    .match-board {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      align-items: start;
-    }
-    @media (max-width: 560px) {
-      .match-board { gap: 8px; }
-      .q-card, .drop-slot { padding: 9px 8px; font-size: 0.9rem; min-height: 52px; }
-      .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    .match-col-title {
-      text-align: center;
-      font-weight: 900;
-      margin-bottom: 8px;
-      padding: 7px;
-      border-radius: 10px;
-      color: #fff;
-    }
-    .q-title { background: linear-gradient(135deg, #2563eb, #0ea5e9); }
-    .a-title { background: linear-gradient(135deg, #ec4899, #f59e0b); }
+    .match-board { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .match-col-title { text-align: center; font-weight: 900; margin-bottom: 8px; padding: 6px; border-radius: 10px; color: #fff; }
+    .q-title { background: #2563eb; }
+    .a-title { background: #ec4899; }
     .match-list { display: flex; flex-direction: column; gap: 8px; }
     .q-card, .drop-slot {
-      border-radius: 13px;
-      padding: 11px 12px;
-      min-height: 56px;
-      font-weight: 800;
-      font-size: clamp(0.92rem, 1.8vw, 1.06rem);
-      user-select: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
+      border-radius: 12px; padding: 11px 12px; min-height: 54px; font-weight: 800;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .q-card {
-      background: linear-gradient(135deg, #dbeafe, #e0f2fe);
-      border: 2px solid #60a5fa;
-      color: #1e3a8a;
-      cursor: grab;
-      touch-action: none;
-    }
-    .q-card.selected { outline: 3px solid #f59e0b; transform: scale(1.01); }
-    .q-card.used { background: #f1f5f9; border-style: dashed; border-color: #93c5fd; opacity: 0.78; cursor: default; touch-action: manipulation; }
-    .badge-ok {
-      font-size: 0.74rem;
-      background: #16a34a;
-      color: #fff;
-      padding: 2px 7px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .drop-slot {
-      background: #fffbeb;
-      border: 2px dashed #f59e0b;
-      color: #78350f;
-    }
-    .drop-slot.over { background: #fef3c7; border-color: #2563eb; }
+    .q-card { background: #dbeafe; border: 2px solid #60a5fa; color: #1e3a8a; cursor: pointer; }
+    .q-card.selected { outline: 3px solid #f59e0b; }
+    .q-card.used { opacity: 0.72; border-style: dashed; }
+    .badge-ok { background: #16a34a; color: #fff; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; }
+    .drop-slot { background: #fffbeb; border: 2px dashed #f59e0b; color: #78350f; cursor: pointer; }
     .drop-slot.correct { border-style: solid; border-color: var(--success); background: #dcfce7; color: #14532d; }
     .drop-slot.wrong { border-style: solid; border-color: var(--danger); background: #ffe4e6; color: #881337; }
-    .slot-meta { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-    .picked-tag {
-      background: #1d4ed8;
-      color: #fff;
-      padding: 3px 7px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      direction: ltr;
-      unicode-bidi: isolate;
-    }
-    .unlink-btn { background: #fee2e2; color: #991b1b; padding: 3px 7px; border-radius: 8px; font-size: 0.76rem; }
-    .drag-ghost {
-      position: fixed;
-      z-index: 9999;
-      pointer-events: none;
-      background: #1d4ed8;
-      color: #fff;
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-weight: 900;
-      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.25);
-      transform: translate(-50%, -50%);
-    }
-
-    .choices {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .choice-btn {
-      color: #fff;
-      padding: 16px;
-      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
-      border-radius: 14px;
-      box-shadow: 0 4px 0 rgba(0,0,0,0.14);
-    }
+    .picked-tag { background: #1d4ed8; color: #fff; padding: 3px 8px; border-radius: 8px; font-size: 0.85rem; direction: ltr; unicode-bidi: isolate; }
+    .unlink-btn { background: #fee2e2; color: #991b1b; padding: 3px 8px; border-radius: 8px; font-size: 0.78rem; }
+    .choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+    .choice-btn { color: #fff; padding: 15px; font-size: 1.2rem; border-radius: 12px; }
     .choice-btn:nth-child(1) { background: #2563eb; }
     .choice-btn:nth-child(2) { background: #ec4899; }
     .choice-btn:nth-child(3) { background: #f59e0b; }
     .choice-btn:nth-child(4) { background: #0d9488; }
-
-    .big-q { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 900; text-align: center; margin: 12px 0; color: #1e3a8a; }
-    .memory-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
-      gap: 10px;
-    }
-    .mem-card {
-      background: linear-gradient(135deg, #8b5cf6, #ec4899);
-      color: #fff;
-      min-height: 76px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 1.1rem;
-      cursor: pointer;
-      box-shadow: 0 4px 0 rgba(0,0,0,0.12);
-      padding: 6px;
-      text-align: center;
-    }
-    .mem-card.revealed { background: #eff6ff; color: #1e3a8a; border: 3px solid #2563eb; box-shadow: none; }
-    .mem-card.matched { background: #dcfce7; color: #14532d; border: 3px solid #16a34a; box-shadow: none; }
-
-    .balloon-arena {
-      position: relative;
-      height: clamp(280px, 45dvh, 380px);
-      background: linear-gradient(180deg, #7dd3fc 0%, #e0f2fe 65%, #bbf7d0 100%);
-      border-radius: 16px;
-      overflow: hidden;
-      border: 3px solid #38bdf8;
-    }
-    .balloon {
-      position: absolute;
-      bottom: -65px;
-      min-width: 56px;
-      height: 56px;
-      padding: 0 12px;
-      border-radius: 999px;
-      font-weight: 900;
-      font-size: 1.12rem;
-      color: #fff;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: inset -4px -6px 10px rgba(0,0,0,0.18), 0 6px 12px rgba(0,0,0,0.14);
-      animation: floatUp 5.4s linear forwards;
-    }
-    @keyframes floatUp {
-      from { transform: translateY(0); }
-      to { transform: translateY(-440px); }
-    }
-    .table-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 10px;
-    }
-    .t-item {
-      background: linear-gradient(135deg, #fef9c3, #dcfce7);
-      border: 2px solid #86efac;
-      border-radius: 14px;
-      padding: 13px;
-      text-align: center;
-      font-weight: 900;
-      color: #14532d;
-    }
-    .feedback { margin-top: 12px; font-weight: 900; text-align: center; min-height: 26px; font-size: 1.05rem; }
+    .big-q { font-size: 1.9rem; font-weight: 900; text-align: center; margin: 12px 0; color: #1e3a8a; }
+    .memory-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 10px; }
+    .mem-card { background: #8b5cf6; color: #fff; min-height: 74px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 900; cursor: pointer; }
+    .mem-card.revealed { background: #eff6ff; color: #1e3a8a; border: 2px solid #2563eb; }
+    .mem-card.matched { background: #dcfce7; color: #14532d; border: 2px solid #16a34a; }
+    .balloon-arena { position: relative; height: 310px; background: linear-gradient(180deg, #7dd3fc, #e0f2fe); border-radius: 14px; overflow: hidden; }
+    .balloon { position: absolute; bottom: -60px; min-width: 56px; height: 56px; border-radius: 999px; color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; animation: floatUp 5.2s linear forwards; }
+    @keyframes floatUp { from { transform: translateY(0); } to { transform: translateY(-390px); } }
+    .table-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+    .t-item { background: #dcfce7; border: 2px solid #86efac; border-radius: 12px; padding: 12px; text-align: center; font-weight: 900; color: #14532d; }
+    .feedback { margin-top: 12px; font-weight: 900; text-align: center; min-height: 24px; }
   </style>
 </head>
 <body>
   <header>
-    <h1>🌟 مغامرة جدول الضرب</h1>
+    <h1>مغامرة جدول الضرب</h1>
     <div class="controls">
       <label for="tableSelect">الجدول:</label>
       <select id="tableSelect"></select>
-      <button class="btn-ghost" id="soundBtn" type="button">🔊 الصوت: يعمل</button>
+      <button class="btn-ghost" id="soundBtn" type="button">الصوت: يعمل</button>
     </div>
   </header>
-
   <main class="container">
     <div class="tabs" id="tabs">
-      <button class="tab active" data-game="match">🧩 المطابقة (عمودان)</button>
-      <button class="tab" data-game="quiz">⚡ الاختيار السريع</button>
-      <button class="tab" data-game="memory">🃏 الذاكرة</button>
-      <button class="tab" data-game="race">⏱️ سباق ٦٠ ثانية</button>
-      <button class="tab" data-game="balloon">🎈 صائد النواتج</button>
-      <button class="tab" data-game="table">📘 الجدول التفاعلي</button>
+      <button class="tab active" data-game="match">المطابقة (عمودان)</button>
+      <button class="tab" data-game="quiz">الاختيار السريع</button>
+      <button class="tab" data-game="memory">الذاكرة</button>
+      <button class="tab" data-game="race">سباق ٦٠ ثانية</button>
+      <button class="tab" data-game="balloon">صائد النواتج</button>
+      <button class="tab" data-game="table">الجدول التفاعلي</button>
     </div>
     <section class="panel" id="gamePanel"></section>
   </main>
@@ -315,79 +134,49 @@
   <script>
     const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
     const toAr = (n) => String(n).replace(/\d/g, (d) => AR[d]);
+    let soundOn = true, audioCtx = null;
 
-    let soundOn = true;
-    let audioCtx = null;
-    function unlockAudio() {
+    function beep(freq, dur) {
       if (!soundOn) return;
       try {
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return;
         audioCtx = audioCtx || new Ctx();
         if (audioCtx.state === 'suspended') audioCtx.resume();
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.frequency.value = freq; g.gain.value = 0.06;
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + dur);
       } catch (e) {}
     }
-    function beep(freq, dur) {
-      if (!soundOn) return;
-      try {
-        unlockAudio();
-        if (!audioCtx) return;
-        const o = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-        o.frequency.value = freq;
-        g.gain.value = 0.07;
-        o.connect(g);
-        g.connect(audioCtx.destination);
-        o.start();
-        o.stop(audioCtx.currentTime + dur);
-      } catch (e) {}
-    }
-    document.addEventListener('pointerdown', unlockAudio, { once: true });
 
     const tableSelect = document.getElementById('tableSelect');
-    function fillTableSelect() {
-      tableSelect.innerHTML = '';
-      const all = document.createElement('option');
-      all.value = 'all';
-      all.textContent = 'تحدي الكل';
-      tableSelect.appendChild(all);
-      for (let i = 1; i <= 12; i++) {
-        const opt = document.createElement('option');
-        opt.value = String(i);
-        opt.textContent = 'جدول ' + toAr(i);
-        tableSelect.appendChild(opt);
-      }
-      tableSelect.value = '2';
+    tableSelect.length = 0;
+    const allOpt = document.createElement('option');
+    allOpt.value = 'all'; allOpt.textContent = 'تحدي الكل';
+    tableSelect.appendChild(allOpt);
+    for (let i = 1; i <= 12; i++) {
+      const opt = document.createElement('option');
+      opt.value = String(i); opt.textContent = 'جدول ' + toAr(i);
+      tableSelect.appendChild(opt);
     }
-    fillTableSelect();
+    tableSelect.value = '2';
 
-    let currentGame = 'match';
-    let raceTimer = null;
-    let balloonTimer = null;
+    let currentGame = 'match', raceTimer = null, balloonTimer = null;
+    const panel = document.getElementById('gamePanel');
 
-    function clearTimers() {
-      if (raceTimer) clearInterval(raceTimer);
-      if (balloonTimer) clearInterval(balloonTimer);
-      raceTimer = null;
-      balloonTimer = null;
-    }
-
+    function clearTimers() { clearInterval(raceTimer); clearInterval(balloonTimer); raceTimer = null; balloonTimer = null; }
     function shuffle(arr) {
       const a = arr.slice();
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
-      }
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
       return a;
     }
-
     function getPair() {
       const v = tableSelect.value;
       const a = v === 'all' ? Math.floor(Math.random() * 12) + 1 : Number(v);
       const b = Math.floor(Math.random() * 12) + 1;
       return { a, b, ans: a * b, label: toAr(a) + ' × ' + toAr(b) };
     }
-
     function getUniquePairs(count) {
       const v = tableSelect.value;
       if (v !== 'all') {
@@ -395,23 +184,15 @@
         const bs = shuffle([1,2,3,4,5,6,7,8,9,10,11,12]).slice(0, count);
         return bs.map((b, id) => ({ id, a, b, ans: a * b, label: toAr(a) + ' × ' + toAr(b) }));
       }
-      const seen = {};
-      const out = [];
-      let guard = 0;
-      while (out.length < count && guard < 400) {
-        guard++;
-        const a = Math.floor(Math.random() * 12) + 1;
-        const b = Math.floor(Math.random() * 12) + 1;
-        const ans = a * b;
-        if (!seen[ans]) {
-          seen[ans] = true;
-          out.push({ id: out.length, a, b, ans, label: toAr(a) + ' × ' + toAr(b) });
-        }
+      const seen = {}, out = [];
+      let g = 0;
+      while (out.length < count && g < 400) {
+        g++;
+        const a = Math.floor(Math.random() * 12) + 1, b = Math.floor(Math.random() * 12) + 1, ans = a * b;
+        if (!seen[ans]) { seen[ans] = true; out.push({ id: out.length, a, b, ans, label: toAr(a) + ' × ' + toAr(b) }); }
       }
       return out;
     }
-
-    const panel = document.getElementById('gamePanel');
 
     function render() {
       clearTimers();
@@ -427,166 +208,68 @@
       const pairs = getUniquePairs(10);
       const slots = shuffle(pairs.map((p) => ({ slotId: p.id, ans: p.ans })));
       let selectedId = null;
-      let pointerDragId = null;
-      let startX = 0, startY = 0, moved = false;
-      let ghostEl = null;
       const placements = {};
       const started = Date.now();
 
       panel.innerHTML =
-        '<div class="hud">' +
-          '<span id="matchProg">١٠ فقرات • المرتبط: ٠ / ١٠</span>' +
-          '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-            '<button class="secondary-btn" id="newMatchBtn" type="button">مجموعة جديدة</button>' +
-            '<button class="primary-btn" id="checkMatchBtn" type="button">إرسال الإجابات</button>' +
-          '</div>' +
-        '</div>' +
-        '<div class="match-board">' +
-          '<div><div class="match-col-title q-title">مسائل الضرب</div><div class="match-list" id="qCol"></div></div>' +
-          '<div><div class="match-col-title a-title">النواتج</div><div class="match-list" id="aCol"></div></div>' +
-        '</div>' +
-        '<div class="feedback" id="matchFb"></div>';
+        '<div class="hud"><span id="mProg">١٠ فقرات • المرتبط: ٠ / ١٠</span><div style="display:flex;gap:8px"><button class="secondary-btn" id="newM" type="button">مجموعة جديدة</button><button class="primary-btn" id="chkM" type="button">إرسال الإجابات</button></div></div>' +
+        '<div class="match-board"><div><div class="match-col-title q-title">مسائل الضرب</div><div class="match-list" id="qCol"></div></div><div><div class="match-col-title a-title">النواتج</div><div class="match-list" id="aCol"></div></div></div>' +
+        '<div class="feedback" id="mFb"></div>';
 
-      const qCol = document.getElementById('qCol');
-      const aCol = document.getElementById('aCol');
-
-      function removeGhost() {
-        if (ghostEl && ghostEl.parentNode) ghostEl.parentNode.removeChild(ghostEl);
-        ghostEl = null;
-      }
-
-      function place(slotId, cardId) {
-        Object.keys(placements).forEach((k) => {
-          if (placements[k] === cardId) delete placements[k];
-        });
-        placements[slotId] = cardId;
-        selectedId = null;
-        beep(700, 0.06);
-        sync();
-      }
-
+      const qCol = document.getElementById('qCol'), aCol = document.getElementById('aCol');
       pairs.forEach((p) => {
         const el = document.createElement('div');
-        el.className = 'q-card';
-        el.dataset.id = String(p.id);
-
-        el.addEventListener('pointerdown', (e) => {
-          if (e.button !== undefined && e.button !== 0) return;
-          const used = Object.keys(placements).some((k) => placements[k] === p.id);
-          if (used) return;
-          pointerDragId = p.id;
-          startX = e.clientX;
-          startY = e.clientY;
-          moved = false;
-          el.setPointerCapture && el.setPointerCapture(e.pointerId);
+        el.className = 'q-card'; el.dataset.id = String(p.id);
+        el.addEventListener('click', () => {
+          if (Object.keys(placements).some((k) => placements[k] === p.id)) return;
+          selectedId = selectedId === p.id ? null : p.id;
+          beep(620, 0.06); sync();
         });
-
-        el.addEventListener('pointermove', (e) => {
-          if (pointerDragId !== p.id) return;
-          if (!moved && Math.hypot(e.clientX - startX, e.clientY - startY) > 8) {
-            moved = true;
-            removeGhost();
-            ghostEl = document.createElement('div');
-            ghostEl.className = 'drag-ghost';
-            ghostEl.textContent = p.label;
-            document.body.appendChild(ghostEl);
-          }
-          if (moved && ghostEl) {
-            ghostEl.style.left = e.clientX + 'px';
-            ghostEl.style.top = e.clientY + 'px';
-            document.querySelectorAll('.drop-slot').forEach((s) => s.classList.remove('over'));
-            const under = document.elementFromPoint(e.clientX, e.clientY);
-            const slot = under && under.closest ? under.closest('.drop-slot') : null;
-            if (slot) slot.classList.add('over');
-          }
-        });
-
-        const finishPointer = (e) => {
-          if (pointerDragId !== p.id) return;
-          const cardId = pointerDragId;
-          const wasMoved = moved;
-          pointerDragId = null;
-          moved = false;
-          document.querySelectorAll('.drop-slot').forEach((s) => s.classList.remove('over'));
-          removeGhost();
-
-          if (wasMoved) {
-            const under = document.elementFromPoint(e.clientX, e.clientY);
-            const slot = under && under.closest ? under.closest('.drop-slot') : null;
-            if (slot) place(Number(slot.dataset.slot), cardId);
-          } else {
-            selectedId = selectedId === cardId ? null : cardId;
-            beep(620, 0.06);
-            sync();
-          }
-        };
-
-        el.addEventListener('pointerup', finishPointer);
-        el.addEventListener('pointercancel', () => { pointerDragId = null; moved = false; removeGhost(); });
         qCol.appendChild(el);
       });
 
       slots.forEach((s) => {
         const el = document.createElement('div');
-        el.className = 'drop-slot';
-        el.dataset.slot = String(s.slotId);
-        el.dataset.ans = String(s.ans);
+        el.className = 'drop-slot'; el.dataset.slot = String(s.slotId); el.dataset.ans = String(s.ans);
         el.addEventListener('click', () => {
-          if (selectedId !== null) place(s.slotId, selectedId);
+          if (selectedId === null) return;
+          Object.keys(placements).forEach((k) => { if (placements[k] === selectedId) delete placements[k]; });
+          placements[s.slotId] = selectedId; selectedId = null; beep(720, 0.06); sync();
         });
         aCol.appendChild(el);
       });
 
       function sync() {
-        const countUsed = Object.keys(placements).length;
-        const prog = document.getElementById('matchProg');
-        if (prog) prog.textContent = '١٠ فقرات • المرتبط: ' + toAr(countUsed) + ' / ' + toAr(pairs.length);
-
+        const usedCount = Object.keys(placements).length;
+        const prog = document.getElementById('mProg');
+        if (prog) prog.textContent = '١٠ فقرات • المرتبط: ' + toAr(usedCount) + ' / ' + toAr(pairs.length);
         document.querySelectorAll('.q-card').forEach((el) => {
-          const id = Number(el.dataset.id);
-          const pair = pairs.find((x) => x.id === id);
+          const id = Number(el.dataset.id), pair = pairs.find((x) => x.id === id);
           const used = Object.keys(placements).some((k) => placements[k] === id);
           el.className = 'q-card' + (selectedId === id ? ' selected' : '') + (used ? ' used' : '');
-          el.innerHTML = '<span>' + pair.label + '</span>' + (used ? '<span class="badge-ok">مرتبط ✓</span>' : '');
+          el.innerHTML = '<span>' + pair.label + '</span>' + (used ? '<span class="badge-ok">مرتبط</span>' : '');
         });
-
         document.querySelectorAll('.drop-slot').forEach((el) => {
-          const slotId = Number(el.dataset.slot);
-          const ans = Number(el.dataset.ans);
-          const cardId = placements[slotId];
-          const pair = pairs.find((x) => x.id === cardId);
+          const slotId = Number(el.dataset.slot), ans = Number(el.dataset.ans), pair = pairs.find((x) => x.id === placements[slotId]);
           el.className = 'drop-slot';
-          el.innerHTML =
-            '<span>' + toAr(ans) + '</span>' +
-            (pair
-              ? '<span class="slot-meta"><span class="picked-tag">' + pair.label + '</span><button type="button" class="unlink-btn" data-clear="' + slotId + '">فك</button></span>'
-              : '<span style="color:#92400e;font-size:0.82rem">اسحب أو انقر</span>');
+          el.innerHTML = '<span>' + toAr(ans) + '</span>' + (pair ? '<span style="display:flex;gap:6px;align-items:center"><span class="picked-tag">' + pair.label + '</span><button type="button" class="unlink-btn" data-c="' + slotId + '">فك</button></span>' : '<span style="color:#92400e;font-size:0.85rem">انقر للربط</span>');
         });
-
-        document.querySelectorAll('[data-clear]').forEach((btn) => {
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            delete placements[Number(btn.dataset.clear)];
-            sync();
-          });
+        document.querySelectorAll('[data-c]').forEach((btn) => {
+          btn.addEventListener('click', (e) => { e.stopPropagation(); delete placements[Number(btn.dataset.c)]; sync(); });
         });
       }
-
       sync();
-      document.getElementById('newMatchBtn').addEventListener('click', () => { removeGhost(); renderMatch(); });
-      document.getElementById('checkMatchBtn').addEventListener('click', () => {
+
+      document.getElementById('newM').addEventListener('click', renderMatch);
+      document.getElementById('chkM').addEventListener('click', () => {
         let right = 0;
         document.querySelectorAll('.drop-slot').forEach((el) => {
-          const slotId = Number(el.dataset.slot);
-          const ans = Number(el.dataset.ans);
-          const pair = pairs.find((x) => x.id === placements[slotId]);
+          const slotId = Number(el.dataset.slot), ans = Number(el.dataset.ans), pair = pairs.find((x) => x.id === placements[slotId]);
           el.classList.remove('correct', 'wrong');
-          if (pair && pair.ans === ans) { right++; el.classList.add('correct'); }
-          else { el.classList.add('wrong'); }
+          if (pair && pair.ans === ans) { right++; el.classList.add('correct'); } else { el.classList.add('wrong'); }
         });
         const sec = Math.max(1, Math.round((Date.now() - started) / 1000));
-        document.getElementById('matchFb').textContent =
-          '🎉 النتيجة: ' + toAr(right) + ' من ' + toAr(pairs.length) + ' خلال ' + toAr(sec) + ' ثانية';
+        document.getElementById('mFb').textContent = 'النتيجة: ' + toAr(right) + ' من ' + toAr(pairs.length) + ' خلال ' + toAr(sec) + ' ثانية';
         beep(right === pairs.length ? 880 : 240, 0.2);
       });
     }
@@ -595,59 +278,30 @@
       let score = 0, q = 1, cur = getPair();
       function draw() {
         const set = {}; set[cur.ans] = true; const opts = [cur.ans];
-        while (opts.length < 4) {
-          const d = Math.floor(Math.random() * 10) + 1;
-          const cand = Math.max(1, cur.ans + (Math.random() < 0.5 ? d : -d));
-          if (!set[cand]) { set[cand] = true; opts.push(cand); }
-        }
-        panel.innerHTML =
-          '<div class="hud"><span>السؤال: ' + toAr(q) + '</span><span>⭐ النقاط: ' + toAr(score) + '</span></div>' +
-          '<div class="big-q">' + cur.label + ' = ؟</div>' +
-          '<div class="choices">' + shuffle(opts).map((o) => '<button class="choice-btn" data-v="' + o + '">' + toAr(o) + '</button>').join('') + '</div>' +
-          '<div class="feedback" id="qFb"></div>';
-        panel.querySelectorAll('.choice-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const v = Number(btn.dataset.v);
-            if (v === cur.ans) { score += 10; beep(760, 0.12); document.getElementById('qFb').textContent = 'أحسنت! 🌟'; }
-            else { beep(220, 0.15); document.getElementById('qFb').textContent = 'الصحيح: ' + toAr(cur.ans); }
-            q++; cur = getPair();
-            setTimeout(draw, 500);
-          });
-        });
+        while (opts.length < 4) { const d = Math.floor(Math.random() * 10) + 1; const c = Math.max(1, cur.ans + (Math.random() < 0.5 ? d : -d)); if (!set[c]) { set[c] = true; opts.push(c); } }
+        panel.innerHTML = '<div class="hud"><span>السؤال: ' + toAr(q) + '</span><span>النقاط: ' + toAr(score) + '</span></div><div class="big-q">' + cur.label + ' = ؟</div><div class="choices">' + shuffle(opts).map((o) => '<button class="choice-btn" data-v="' + o + '">' + toAr(o) + '</button>').join('') + '</div><div class="feedback" id="qFb"></div>';
+        panel.querySelectorAll('.choice-btn').forEach((btn) => btn.addEventListener('click', () => {
+          const v = Number(btn.dataset.v);
+          if (v === cur.ans) { score += 10; beep(760, 0.12); document.getElementById('qFb').textContent = 'أحسنت'; } else { beep(220, 0.15); document.getElementById('qFb').textContent = 'الصحيح: ' + toAr(cur.ans); }
+          q++; cur = getPair(); setTimeout(draw, 500);
+        }));
       }
       draw();
     }
 
     function renderMemory() {
-      const pairs = getUniquePairs(6);
-      const cards = shuffle(pairs.flatMap((p, i) => [
-        { id: i, text: p.label },
-        { id: i, text: toAr(p.ans) }
-      ]));
+      const pairs = getUniquePairs(6), cards = shuffle(pairs.flatMap((p, i) => [{ id: i, text: p.label }, { id: i, text: toAr(p.ans) }]));
       let first = null, lock = false, matched = 0;
       panel.innerHTML = '<div class="hud"><span>طابق المسألة مع ناتجها</span><span id="mStat">٠ / ٦</span></div><div class="memory-grid" id="mGrid"></div>';
       const grid = document.getElementById('mGrid');
       cards.forEach((c) => {
-        const el = document.createElement('div');
-        el.className = 'mem-card';
-        el.textContent = '؟';
+        const el = document.createElement('div'); el.className = 'mem-card'; el.textContent = '؟';
         el.addEventListener('click', () => {
           if (lock || el.className.indexOf('revealed') !== -1 || el.className.indexOf('matched') !== -1) return;
           el.textContent = c.text; el.classList.add('revealed');
           if (!first) { first = { el, c }; return; }
-          if (first.c.id === c.id && first.el !== el) {
-            first.el.classList.add('matched'); el.classList.add('matched');
-            matched++; beep(820, 0.14);
-            document.getElementById('mStat').textContent = toAr(matched) + ' / ٦';
-            first = null;
-          } else {
-            lock = true; beep(240, 0.14);
-            setTimeout(() => {
-              first.el.textContent = '؟'; first.el.classList.remove('revealed');
-              el.textContent = '؟'; el.classList.remove('revealed');
-              first = null; lock = false;
-            }, 650);
-          }
+          if (first.c.id === c.id && first.el !== el) { first.el.classList.add('matched'); el.classList.add('matched'); matched++; beep(820, 0.14); document.getElementById('mStat').textContent = toAr(matched) + ' / ٦'; first = null; }
+          else { lock = true; beep(240, 0.14); setTimeout(() => { first.el.textContent = '؟'; first.el.classList.remove('revealed'); el.textContent = '؟'; el.classList.remove('revealed'); first = null; lock = false; }, 650); }
         });
         grid.appendChild(el);
       });
@@ -657,84 +311,52 @@
       let left = 60, score = 0, cur = getPair();
       function draw() {
         const set = {}; set[cur.ans] = true; const opts = [cur.ans];
-        while (opts.length < 4) {
-          const d = Math.floor(Math.random() * 9) + 1;
-          const cand = Math.max(1, cur.ans + (Math.random() < 0.5 ? d : -d));
-          if (!set[cand]) { set[cand] = true; opts.push(cand); }
-        }
-        panel.innerHTML =
-          '<div class="hud"><span id="rTime">الوقت: ' + toAr(left) + ' ث</span><span>النقاط: ' + toAr(score) + '</span></div>' +
-          '<div class="big-q">' + cur.label + ' = ؟</div>' +
-          '<div class="choices">' + shuffle(opts).map((o) => '<button class="choice-btn" data-v="' + o + '">' + toAr(o) + '</button>').join('') + '</div>';
-        panel.querySelectorAll('.choice-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            if (left <= 0) return;
-            if (Number(btn.dataset.v) === cur.ans) { score++; beep(780, 0.08); } else { beep(220, 0.1); }
-            cur = getPair(); draw();
-          });
-        });
+        while (opts.length < 4) { const d = Math.floor(Math.random() * 9) + 1; const c = Math.max(1, cur.ans + (Math.random() < 0.5 ? d : -d)); if (!set[c]) { set[c] = true; opts.push(c); } }
+        panel.innerHTML = '<div class="hud"><span id="rTime">الوقت: ' + toAr(left) + ' ث</span><span>النقاط: ' + toAr(score) + '</span></div><div class="big-q">' + cur.label + ' = ؟</div><div class="choices">' + shuffle(opts).map((o) => '<button class="choice-btn" data-v="' + o + '">' + toAr(o) + '</button>').join('') + '</div>';
+        panel.querySelectorAll('.choice-btn').forEach((btn) => btn.addEventListener('click', () => { if (left <= 0) return; if (Number(btn.dataset.v) === cur.ans) { score++; beep(780, 0.08); } else { beep(220, 0.1); } cur = getPair(); draw(); }));
       }
       draw();
       raceTimer = setInterval(() => {
         left--;
-        if (left <= 0) {
-          clearTimers();
-          panel.innerHTML = '<div class="big-q">انتهى الوقت! نتيجتك: ' + toAr(score) + '</div><div style="text-align:center"><button class="primary-btn" id="retryRace" type="button">إعادة السباق</button></div>';
-          document.getElementById('retryRace').addEventListener('click', renderRace);
-        } else {
-          const t = document.getElementById('rTime');
-          if (t) t.textContent = 'الوقت: ' + toAr(left) + ' ث';
-        }
+        if (left <= 0) { clearTimers(); panel.innerHTML = '<div class="big-q">انتهى الوقت! نتيجتك: ' + toAr(score) + '</div><div style="text-align:center"><button class="primary-btn" id="retryR" type="button">إعادة السباق</button></div>'; document.getElementById('retryR').addEventListener('click', renderRace); }
+        else { const t = document.getElementById('rTime'); if (t) t.textContent = 'الوقت: ' + toAr(left) + ' ث'; }
       }, 1000);
     }
 
     function renderBalloon() {
       let lives = 3, score = 0, target = getPair();
-      panel.innerHTML =
-        '<div class="hud"><span id="bT">فرقع ناتج: ' + target.label + '</span><span id="bL">القلوب: ♥♥♥</span><span id="bS">النقاط: ٠</span></div>' +
-        '<div class="balloon-arena" id="arena"></div>';
-      const arena = document.getElementById('arena');
-      const colors = ['#ef4444','#3b82f6','#10b981','#f59e0b','#8b5cf6','#ec4899'];
+      panel.innerHTML = '<div class="hud"><span id="bT">فرقع ناتج: ' + target.label + '</span><span id="bL">القلوب: ♥♥♥</span><span id="bS">النقاط: ٠</span></div><div class="balloon-arena" id="arena"></div>';
+      const arena = document.getElementById('arena'), colors = ['#ef4444','#3b82f6','#10b981','#f59e0b','#8b5cf6'];
       balloonTimer = setInterval(() => {
         if (lives <= 0) return;
         const right = Math.random() < 0.35;
         let val = target.ans;
-        if (!right) {
-          const d = (Math.floor(Math.random() * 8) + 1) * (Math.random() < 0.5 ? 1 : -1);
-          val = Math.max(1, target.ans + d);
-          if (val === target.ans) val += 2;
-        }
-        const b = document.createElement('div');
-        b.className = 'balloon';
-        b.textContent = toAr(val);
-        b.style.left = (Math.random() * 75 + 6) + '%';
-        b.style.background = colors[Math.floor(Math.random() * colors.length)];
+        if (!right) { const d = (Math.floor(Math.random() * 8) + 1) * (Math.random() < 0.5 ? 1 : -1); val = Math.max(1, target.ans + d); if (val === target.ans) val += 2; }
+        const b = document.createElement('div'); b.className = 'balloon'; b.textContent = toAr(val);
+        b.style.left = (Math.random() * 75 + 6) + '%'; b.style.background = colors[Math.floor(Math.random() * colors.length)];
         b.addEventListener('click', () => {
           b.remove();
-          if (val === target.ans) {
-            score += 10; beep(840, 0.12);
-            target = getPair();
-            document.getElementById('bT').textContent = 'فرقع ناتج: ' + target.label;
-            document.getElementById('bS').textContent = 'النقاط: ' + toAr(score);
-          } else {
-            lives--; beep(200, 0.16);
-            document.getElementById('bL').textContent = 'القلوب: ' + '♥'.repeat(Math.max(0, lives));
-            if (lives <= 0) { clearTimers(); arena.innerHTML = '<div class="big-q" style="padding-top:90px">انتهت المحاولات! نقاطك: ' + toAr(score) + '</div>'; }
-          }
+          if (val === target.ans) { score += 10; beep(840, 0.12); target = getPair(); document.getElementById('bT').textContent = 'فرقع ناتج: ' + target.label; document.getElementById('bS').textContent = 'النقاط: ' + toAr(score); }
+          else { lives--; beep(200, 0.16); document.getElementById('bL').textContent = 'القلوب: ' + '♥'.repeat(Math.max(0, lives)); if (lives <= 0) { clearTimers(); arena.innerHTML = '<div class="big-q" style="padding-top:90px">انتهت المحاولات! نقاطك: ' + toAr(score) + '</div>'; } }
         });
-        arena.appendChild(b);
-        setTimeout(() => b.remove(), 5600);
+        arena.appendChild(b); setTimeout(() => b.remove(), 5400);
       }, 950);
     }
 
     function renderTable() {
       const t = tableSelect.value === 'all' ? 2 : Number(tableSelect.value);
       let items = '';
-      for (let i = 1; i <= 12; i++) {
-        items += '<div class="t-item">' + toAr(t) + ' × ' + toAr(i) + ' = ' + toAr(t * i) + '</div>';
-      }
+      for (let i = 1; i <= 12; i++) items += '<div class="t-item">' + toAr(t) + ' × ' + toAr(i) + ' = ' + toAr(t * i) + '</div>';
       panel.innerHTML = '<div class="hud"><span>جدول ' + toAr(t) + ' التفاعلي</span></div><div class="table-grid">' + items + '</div>';
     }
 
-    document.querySelectorAll('.tab').forEach((btn) => {
-      btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach((btn) => btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active'); currentGame = btn.dataset.game; render();
+    }));
+    document.getElementById('soundBtn').addEventListener('click', (e) => { soundOn = !soundOn; e.target.textContent = soundOn ? 'الصوت: يعمل' : 'الصوت: مكتوم'; });
+    tableSelect.addEventListener('change', render);
+    render();
+  </script>
+</body>
+</html>
