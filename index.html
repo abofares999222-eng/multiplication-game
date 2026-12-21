@@ -105,7 +105,7 @@
     .q-card, .drop-slot {
       border-radius: 12px;
       padding: 12px;
-      min-height: 54px;
+      min-height: 58px;
       font-weight: 800;
       font-size: 1.05rem;
       user-select: none;
@@ -136,7 +136,28 @@
     }
     .drop-slot.correct { border-style: solid; border-color: var(--success); background: #dcfce7; color: #14532d; }
     .drop-slot.wrong { border-style: solid; border-color: var(--danger); background: #fee2e2; color: #7f1d1d; }
-    .unlink-btn { background: #0f172a; color: #fff; padding: 4px 8px; border-radius: 8px; font-size: 0.8rem; }
+    .slot-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .picked-tag {
+      background: #1e293b;
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .unlink-btn {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+    }
     .choices {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -421,7 +442,7 @@
           el.innerHTML =
             '<span>' + toAr(ans) + '</span>' +
             (pair
-              ? '<button type="button" class="unlink-btn" data-clear="' + slotId + '">' + pair.label + ' ×</button>'
+              ? '<span class="slot-meta"><span class="picked-tag">' + pair.label + '</span><button type="button" class="unlink-btn" data-clear="' + slotId + '">فك</button></span>'
               : '<span style="color:#64748b;font-size:0.85rem">اختر أو أفلت</span>');
         });
 
@@ -456,9 +477,7 @@
     function renderQuiz() {
       let score = 0, q = 1, cur = getPair();
       function draw() {
-        const set = {};
-        set[cur.ans] = true;
-        const opts = [cur.ans];
+        const set = {}; set[cur.ans] = true; const opts = [cur.ans];
         while (opts.length < 4) {
           const d = Math.floor(Math.random() * 10) + 1;
           const cand = Math.max(1, cur.ans + (Math.random() < 0.5 ? d : -d));
