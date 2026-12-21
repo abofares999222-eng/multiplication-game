@@ -257,16 +257,22 @@
     }
 
     const tableSelect = document.getElementById('tableSelect');
-    tableSelect.length = 0;
-    const allOpt = document.createElement('option');
-    allOpt.value = 'all'; allOpt.textContent = 'تحدي الكل';
-    tableSelect.appendChild(allOpt);
-    for (let i = 0; i <= MAX_NUM; i++) {
-      const opt = document.createElement('option');
-      opt.value = String(i); opt.textContent = 'جدول ' + toAr(i);
-      tableSelect.appendChild(opt);
+    function populateTables() {
+      if (!tableSelect) return;
+      tableSelect.innerHTML = '';
+      const allOpt = document.createElement('option');
+      allOpt.value = 'all';
+      allOpt.textContent = 'تحدي الكل';
+      tableSelect.appendChild(allOpt);
+      for (let i = 0; i <= MAX_NUM; i++) {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = 'جدول ' + toAr(i);
+        tableSelect.appendChild(opt);
+      }
+      tableSelect.value = '2';
     }
-    tableSelect.value = '2';
+    populateTables();
 
     let currentGame = 'match', raceTimer = null, balloonTimer = null, gradeTimer = null;
     const panel = document.getElementById('gamePanel');
@@ -285,14 +291,14 @@
     }
 
     function getPair() {
-      const v = tableSelect.value;
+      const v = tableSelect.value || '2';
       const a = v === 'all' ? Math.floor(Math.random() * (MAX_NUM + 1)) : Number(v);
       const b = Math.floor(Math.random() * (MAX_NUM + 1));
       return { a, b, ans: a * b, label: toAr(a) + ' × ' + toAr(b) };
     }
 
     function getUniquePairs(count) {
-      const v = tableSelect.value;
+      const v = tableSelect.value || '2';
       if (v !== 'all') {
         const a = Number(v);
         const bs = shuffle(MULTIPLIERS).slice(0, count);
@@ -517,4 +523,45 @@
         b.addEventListener('click', () => {
           b.remove();
           if (val === target.ans) { score += 10; beep(840, 0.14); target = getPair(); document.getElementById('bT').textContent = 'فرقع ناتج: ' + target.label; document.getElementById('bS').textContent = 'النقاط: ' + toAr(score); }
-          else { lives--; beep(200, 0.18); document.getElementById('bL').textContent = 'القلوب: ' + '♥'.repeat(Math.max(0, lives)); if (lives <= 0) { clearTimers(); arena.innerHTML = '<div class="big-q
+          else { lives--; beep(200, 0.18); document.getElementById('bL').textContent = 'القلوب: ' + '♥'.repeat(Math.max(0, lives)); if (lives <= 0) { clearTimers(); arena.innerHTML = '<div class="big-q" style="padding-top:90px">انتهت المحاولات! نقاطك: ' + toAr(score) + '</div>'; } }
+        });
+        arena.appendChild(b); setTimeout(() => b.remove(), 5400);
+      }, 950);
+    }
+
+    function renderTable() {
+      const t = tableSelect.value === 'all' ? 2 : Number(tableSelect.value);
+      let items = '';
+      for (let i = 0; i <= MAX_NUM; i++) items += '<div class="t-item">' + toAr(t) + ' × ' + toAr(i) + ' = ' + toAr(t * i) + '</div>';
+      panel.innerHTML = '<div class="hud"><span>جدول ' + toAr(t) + ' التفاعلي (٠ إلى ١٠)</span></div><div class="table-grid">' + items + '</div>';
+    }
+
+    document.getElementById('startBtn').addEventListener('click', () => {
+      welcomeScreen.style.display = 'none';
+      gameApp.style.display = 'block';
+      beep(660, 0.12);
+      render();
+    });
+
+    document.getElementById('homeBtn').addEventListener('click', () => {
+      clearTimers();
+      gameApp.style.display = 'none';
+      welcomeScreen.style.display = 'block';
+      beep(520, 0.08);
+    });
+
+    document.querySelectorAll('.tab').forEach((btn) => btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active'); currentGame = btn.dataset.game; beep(560, 0.08); render();
+    }));
+
+    document.getElementById('soundBtn').addEventListener('click', (e) => {
+      soundOn = !soundOn;
+      e.target.textContent = soundOn ? 'الصوت: يعمل' : 'الصوت: مكتوم';
+      if (soundOn) beep(660, 0.15);
+    });
+
+    tableSelect.addEventListener('change', render);
+  </script>
+</body>
+</html>
