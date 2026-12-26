@@ -1,514 +1,376 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>مغامرة جدول الضرب - مجمع الجهراء التعليمي</title>
-  <style>
-    :root {
-      --bg: #fff8eb; --card: #ffffff; --primary: #2563eb;
-      --success: #16a34a; --danger: #e11d48; --text: #0f172a; --border: #fde68a;
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body { max-width: 100%; overflow-x: hidden; }
-    body {
-      margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: linear-gradient(180deg, #fef9c3 0%, #fff8eb 45%, #e0f2fe 100%);
-      color: var(--text); min-height: 100dvh;
-    }
-    body.projector .panel { font-size: 1.18rem; }
-    body.projector .q-card, body.projector .drop-slot { min-height: 66px; font-size: 1.25rem; }
-    header {
-      background: linear-gradient(120deg, #ff6b6b, #f59e0b 50%, #2563eb);
-      color: #fff; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 8px;
-      align-items: center; justify-content: space-between;
-    }
-    header h1 { margin: 0; font-size: clamp(1.05rem, 2.4vw, 1.35rem); }
-    .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    select, button, input {
-      font-family: inherit; border: none; border-radius: 12px;
-      padding: 8px 12px; font-size: 0.92rem; font-weight: 800; touch-action: manipulation;
-    }
-    button { cursor: pointer; }
-    select, input { background: #fff; color: var(--text); }
-    select { min-width: 118px; }
-    .btn-ghost { background: rgba(255,255,255,0.28); color: #fff; }
-    .primary-btn { background: #2563eb; color: #fff; }
-    .secondary-btn { background: #f59e0b; color: #fff; }
-    .soft-btn { background: #e2e8f0; color: #0f172a; }
-    .container { max-width: 1000px; margin: 14px auto; padding: 0 12px 36px; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f766e">
+<meta name="author" content="الأستاذ عيسى الحربي — مجمع الجهراء التعليمي">
+<title>تحدي الضرب — الصف الثالث الابتدائي</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0;padding:14px;
+    font-family:Tahoma,Arial,sans-serif;
+    background:#f4f7fb;color:#0f172a;
+    direction:rtl;text-align:right;
+  }
+  .wrap{max-width:860px;margin:0 auto}
+  body.proj-mode .wrap{max-width:1040px}
+  body.proj-mode .eq-box{font-size:42px}
+  body.proj-mode .slot{width:108px;height:86px;font-size:42px}
+  body.proj-mode .bank-num{min-width:104px;padding:14px 20px;font-size:34px}
 
-    .welcome-screen {
-      background: #fff; border: 4px solid #f59e0b; border-radius: 22px;
-      padding: 28px 20px; text-align: center; box-shadow: 0 10px 24px rgba(15,23,42,0.08);
-    }
-    .welcome-badge { display: inline-block; background: #dbeafe; color: #1e3a8a; font-weight: 900; padding: 5px 14px; border-radius: 999px; }
-    .welcome-title { margin: 10px 0 14px; font-size: clamp(1.5rem, 3.8vw, 2.2rem); color: #1e3a8a; }
-    .welcome-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; max-width: 620px; margin: 14px auto 20px; }
-    .meta-box { background: #fef9c3; border: 2px solid #fde68a; border-radius: 14px; padding: 12px; font-weight: 800; }
-    .meta-label { color: #64748b; font-size: 0.85rem; }
-    .start-btn { background: linear-gradient(120deg, #16a34a, #2563eb); color: #fff; font-size: 1.15rem; padding: 13px 30px; border-radius: 14px; }
-    .qr-box { margin-top: 16px; display: none; padding: 12px; border: 2px dashed #94a3b8; border-radius: 14px; background: #f8fafc; }
-    .qr-box img { width: 148px; height: 148px; display: block; margin: 8px auto; border-radius: 8px; }
+  .top{
+    background:linear-gradient(135deg,#0f766e,#0369a1);
+    color:#fff;border-radius:20px;padding:18px;
+    display:flex;flex-direction:column;gap:12px;
+    box-shadow:0 8px 20px rgba(3,105,161,.18);
+  }
+  .title{font-size:25px;font-weight:900;margin:0}
+  .sub{font-size:13px;font-weight:700;opacity:.95}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .pill{
+    background:#fef08a;color:#0f172a;font-weight:900;
+    padding:6px 12px;border-radius:999px;font-size:14px;
+  }
+  .pill.hearts{background:#fee2e2;color:#991b1b}
+  .btn{
+    border:none;border-radius:12px;padding:9px 15px;
+    font-weight:900;font-size:14px;cursor:pointer;
+    background:#e2e8f0;color:#0f172a;font-family:inherit;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-main{background:#0369a1;color:#fff}
+  .btn-gold{background:#b45309;color:#fff}
+  .btn-proj{background:#ecfeff;color:#0f766e;border:2px solid #99f6e4}
 
-    .tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-bottom: 12px; }
-    .tab { background: #fff; border: 2px solid #e2e8f0; padding: 10px 8px; border-radius: 12px; font-weight: 800; }
-    .tab.active { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
-    .panel { background: var(--card); border-radius: 18px; padding: 14px; border: 3px solid var(--border); box-shadow: 0 6px 18px rgba(15,23,42,0.06); }
-    .hud {
-      display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center;
-      margin-bottom: 12px; padding: 10px 12px; background: #fef9c3; border-radius: 12px; font-weight: 800;
-    }
-    .match-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .match-col-title { text-align: center; font-weight: 900; margin-bottom: 8px; padding: 6px; border-radius: 10px; color: #fff; }
-    .q-title { background: #2563eb; }
-    .a-title { background: #ec4899; }
-    .match-list { display: flex; flex-direction: column; gap: 8px; }
-    .q-card, .drop-slot {
-      border-radius: 12px; padding: 10px 12px; min-height: 52px; font-weight: 800;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-    }
-    .q-card { border: 2px solid transparent; color: #fff; cursor: pointer; }
-    .q-card.selected { outline: 4px solid #0f172a; }
-    .q-card.used { background: #f1f5f9 !important; color: #64748b !important; border: 2px dashed #cbd5e1 !important; }
-    .badge-ok { background: #16a34a; color: #fff; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; }
-    .drop-slot { background: #fffbeb; border: 2px dashed #f59e0b; color: #78350f; cursor: pointer; }
-    .drop-slot.filled { border-style: solid; border-color: rgba(0,0,0,0.18); color: #fff; }
-    .drop-slot.checking { outline: 4px solid #0f172a; }
-    .drop-slot.correct { border: 3px solid #14532d !important; }
-    .drop-slot.wrong { border: 3px solid #881337 !important; }
-    .picked-tag { background: rgba(0,0,0,0.22); color: #fff; padding: 3px 8px; border-radius: 8px; font-size: 0.85rem; direction: ltr; unicode-bidi: isolate; }
-    .unlink-btn { background: #fff; color: #0f172a; padding: 3px 8px; border-radius: 8px; font-size: 0.78rem; }
-    .grade-mark { background: #fff; color: #0f172a; padding: 2px 9px; border-radius: 999px; font-size: 0.92rem; font-weight: 900; }
-    .drop-slot.correct .grade-mark { background: #14532d; color: #dcfce7; }
-    .drop-slot.wrong .grade-mark { background: #881337; color: #ffe4e6; }
+  .tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+  .tab{
+    border:2px solid #cbd5e1;background:#fff;color:#0f172a;
+    border-radius:14px;padding:11px;font-weight:900;font-size:14px;
+    cursor:pointer;font-family:inherit;
+  }
+  .tab.active{background:#0f766e;border-color:#0f766e;color:#fff}
 
-    .summary-card {
-      margin-top: 12px; padding: 12px; border-radius: 14px; background: #f8fafc;
-      border: 2px solid #cbd5e1; display: none;
-    }
-    .medal { display: inline-block; background: #fef08a; color: #854d0e; border: 2px solid #eab308; padding: 4px 12px; border-radius: 999px; font-weight: 900; margin-bottom: 6px; }
-    .pre-box { background: #eff6ff; border: 2px solid #93c5fd; border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+  .card{
+    background:#fff;border-radius:18px;padding:20px;margin-top:12px;
+    border:2px solid #e2e8f0;box-shadow:0 4px 12px rgba(15,23,42,.04);
+    text-align:center;
+  }
+  .badge{
+    display:inline-block;padding:4px 12px;border-radius:999px;
+    font-size:12px;font-weight:900;background:#dbeafe;color:#1e3a8a;
+    border:1.5px solid #93c5fd;margin-bottom:8px;
+  }
+  .prompt{font-size:19px;font-weight:900;margin:4px 0 14px;color:#0f172a}
+  .hint{font-size:13px;font-weight:700;color:#475569;margin-bottom:14px}
 
-    .choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
-    .choice-btn { color: #fff; padding: 14px; font-size: 1.15rem; border-radius: 12px; }
-    .choice-btn:nth-child(1) { background: #2563eb; }
-    .choice-btn:nth-child(2) { background: #ec4899; }
-    .choice-btn:nth-child(3) { background: #f59e0b; }
-    .choice-btn:nth-child(4) { background: #0d9488; }
-    .big-q { font-size: 1.85rem; font-weight: 900; text-align: center; margin: 12px 0; color: #1e3a8a; }
-    .memory-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 10px; }
-    .mem-card { background: #8b5cf6; color: #fff; min-height: 72px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 900; cursor: pointer; }
-    .mem-card.revealed { background: #eff6ff; color: #1e3a8a; border: 2px solid #2563eb; }
-    .mem-card.matched { background: #dcfce7; color: #14532d; border: 2px solid #16a34a; }
-    .balloon-arena { position: relative; height: 300px; background: linear-gradient(180deg, #7dd3fc, #e0f2fe); border-radius: 14px; overflow: hidden; }
-    .balloon { position: absolute; bottom: -60px; min-width: 56px; height: 56px; border-radius: 999px; color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; animation: floatUp 5.2s linear forwards; }
-    @keyframes floatUp { from { transform: translateY(0); } to { transform: translateY(-380px); } }
-    .table-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
-    .t-item { background: #dcfce7; border: 2px solid #86efac; border-radius: 12px; padding: 12px; text-align: center; font-weight: 900; color: #14532d; }
-    .feedback { margin-top: 10px; font-weight: 900; text-align: center; min-height: 22px; }
+  .bank{
+    display:flex;justify-content:center;flex-wrap:wrap;gap:14px;
+    padding:14px;border-radius:16px;background:#f8fafc;
+    border:2px dashed #94a3b8;max-width:520px;margin:0 auto 18px;
+  }
+  .bank-num{
+    min-width:86px;padding:10px 16px;border-radius:14px;
+    border:3px solid #0f766e;background:#ecfeff;color:#0f172a;
+    font-size:28px;font-weight:900;cursor:grab;font-family:inherit;
+    user-select:none;-webkit-user-select:none;touch-action:manipulation;
+  }
+  .bank-num.selected{box-shadow:0 0 0 4px rgba(3,105,161,.35);background:#dbeafe;border-color:#0369a1}
+  .bank-num.used{opacity:.28;pointer-events:none;border-style:dashed}
 
-    @media print {
-      @page { size: auto; margin: 8mm; }
-      header, .tabs, .hud button, #summaryActions, #preBox, .unlink-btn { display: none !important; }
-      html, body { height: auto !important; overflow: visible !important; background: #fff !important; }
-      .container { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
-      .panel { border: 2px solid #cbd5e1 !important; box-shadow: none !important; padding: 8px !important; break-inside: avoid; }
-      .hud { margin-bottom: 6px !important; padding: 6px 10px !important; font-size: 0.85rem !important; }
-      .match-board { gap: 5px !important; }
-      .match-col-title { padding: 3px !important; margin-bottom: 4px !important; font-size: 0.82rem !important; }
-      .match-list { gap: 4px !important; }
-      .q-card, .drop-slot { min-height: 32px !important; padding: 4px 8px !important; font-size: 0.82rem !important; border-radius: 8px !important; }
-      .feedback { margin-top: 6px !important; min-height: 18px !important; font-size: 0.9rem !important; }
-      .summary-card { margin-top: 6px !important; padding: 8px !important; font-size: 0.85rem !important; break-inside: avoid; page-break-inside: avoid; }
-    }
-  </style>
+  .eq-wrap{
+    display:flex;justify-content:center;align-items:center;
+    flex-wrap:wrap;gap:12px;margin:10px auto 18px;
+    direction:ltr;unicode-bidi:isolate;
+  }
+  .eq-box{display:inline-flex;align-items:center;gap:12px;font-size:34px;font-weight:900}
+  .slot{
+    width:92px;height:74px;border-radius:14px;
+    border:3px solid #dc2626;background:#fff;color:#0f172a;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:34px;font-weight:900;cursor:pointer;font-family:inherit;
+    transition:transform .15s ease,background .15s ease,border-color .15s ease;
+  }
+  .slot.over{transform:scale(1.05);background:#fef2f2;box-shadow:0 0 0 4px rgba(220,38,38,.25)}
+  .slot.filled{background:#fefce8;border-color:#0369a1}
+  .slot.good{background:#dcfce7;border-color:#16a34a;color:#14532d}
+  .slot.bad{background:#fee2e2;border-color:#dc2626;color:#991b1b}
+  .sym{color:#dc2626;font-weight:900;user-select:none}
+
+  .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+  .msg{font-size:18px;font-weight:900;min-height:28px;margin-top:12px}
+  .msg.ok{color:#15803d}
+  .msg.no{color:#b91c1c}
+
+  .footer{
+    margin-top:14px;padding:10px 14px;border-radius:14px;
+    background:#fff;border:1.5px solid #cbd5e1;text-align:center;
+    font-size:12px;font-weight:700;color:#475569;
+  }
+  .footer strong{color:#0f766e}
+</style>
 </head>
 <body>
-  <header>
-    <h1>مغامرة جدول الضرب</h1>
-    <div class="controls">
-      <button class="btn-ghost" id="homeBtn" type="button">الواجهة</button>
-      <button class="btn-ghost" id="projBtn" type="button">عرض صفي</button>
-      <span class="btn-ghost" id="projTimer" style="display:none">٦٠ ث</span>
-      <label for="tableSelect">الجدول:</label>
-      <select id="tableSelect">
-        <option value="all">تحدي الكل</option>
-        <option value="0">جدول ٠</option>
-        <option value="1">جدول ١</option>
-        <option value="2" selected>جدول ٢</option>
-        <option value="3">جدول ٣</option>
-        <option value="4">جدول ٤</option>
-        <option value="5">جدول ٥</option>
-        <option value="6">جدول ٦</option>
-        <option value="7">جدول ٧</option>
-        <option value="8">جدول ٨</option>
-        <option value="9">جدول ٩</option>
-        <option value="10">جدول ١٠</option>
-      </select>
-      <button class="btn-ghost" id="soundBtn" type="button">الصوت: يعمل</button>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="title">تحدي الضرب — الصف الثالث الابتدائي</div>
+      <div class="sub">عائلة حقائق الضرب (سحب وإفلات أو نقر) • مناسب للبروجيكتر والآيفون</div>
     </div>
-  </header>
-
-  <main class="container">
-    <section class="welcome-screen" id="welcomeScreen">
-      <div class="welcome-badge">أرقام عربية (٠ – ١٠)</div>
-      <h2 class="welcome-title">مغامرة جدول الضرب التفاعلية</h2>
-      <div class="welcome-meta">
-        <div class="meta-box"><div class="meta-label">اسم المعلم</div><div>عيسى الحربي</div></div>
-        <div class="meta-box"><div class="meta-label">اسم المدرسة</div><div>مجمع الجهراء التعليمي</div></div>
-      </div>
-      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-        <button class="start-btn" id="startBtn" type="button">ابدأ المغامرة</button>
-        <button class="soft-btn" id="qrBtn" type="button">رمز QR</button>
-      </div>
-      <div class="qr-box" id="qrBox">
-        <div style="font-weight:800">امسح الرمز للفتح السريع</div>
-        <img id="qrImg" alt="رمز QR للعبة" />
-        <div id="qrLink" style="font-size:0.85rem;word-break:break-all;color:#334155"></div>
-      </div>
-    </section>
-
-    <div id="gameApp" style="display:none">
-      <div class="tabs" id="tabs">
-        <button class="tab active" data-game="match">المطابقة (عمودان)</button>
-        <button class="tab" data-game="quiz">الاختيار السريع</button>
-        <button class="tab" data-game="memory">الذاكرة</button>
-        <button class="tab" data-game="race">سباق ٦٠ ثانية</button>
-        <button class="tab" data-game="balloon">صائد النواتج</button>
-        <button class="tab" data-game="table">الجدول التفاعلي</button>
-      </div>
-      <section class="panel" id="gamePanel"></section>
+    <div class="pills">
+      <span class="pill" id="pillScore">⭐ ٠</span>
+      <span class="pill hearts" id="pillLives">❤️ ٣</span>
+      <span class="pill" id="pillRound">جولة ١ / ٦</span>
+      <button class="btn btn-proj" id="btnProj" type="button">📽️ وضع البروجيكتر</button>
     </div>
-  </main>
+  </div>
 
-  <script>
-    try {
-      const MAX_NUM = 10;
-      const MULTIPLIERS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-      const MATCH_COUNT = MULTIPLIERS.length;
-      const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
-      const PAIR_COLORS = ['#2563eb','#e11d48','#16a34a','#ea580c','#7c3aed','#0d9488','#db2777','#ca8a04','#4f46e5','#0284c7','#059669'];
-      const toAr = (n) => String(n).replace(/\d/g, (d) => AR[d]);
-      let soundOn = true, audioCtx = null;
+  <div class="tabs">
+    <button class="tab active" id="tabFamily" type="button">🧩 عائلة حقائق الضرب (سحب وترتيب)</button>
+    <button class="tab" id="tabQuick" type="button">⚡ تدريب الضرب السريع</button>
+  </div>
 
-      function unlockAudio() {
-        try {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) return;
-          if (!audioCtx) audioCtx = new Ctx();
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-        } catch (e) {}
-      }
-      function beep(freq, dur) {
-        if (!soundOn) return;
-        try {
-          unlockAudio();
-          if (!audioCtx) return;
-          const now = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
-          o.type = 'sine'; o.frequency.setValueAtTime(freq, now);
-          g.gain.setValueAtTime(0.18, now); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
-          o.connect(g); g.connect(audioCtx.destination); o.start(now); o.stop(now + dur);
-        } catch (e) {}
-      }
+  <div class="card" id="gameCard"></div>
 
-      const tableSelect = document.getElementById('tableSelect');
-      const STUBBORN_KEY = 'jahra_mult_stubborn_v1';
-      function getStubborn() {
-        try { return JSON.parse(localStorage.getItem(STUBBORN_KEY) || '{}'); } catch (e) { return {}; }
-      }
-      function addStubborn(key) {
-        const map = getStubborn(); map[key] = (map[key] || 0) + 1;
-        try { localStorage.setItem(STUBBORN_KEY, JSON.stringify(map)); } catch (e) {}
-      }
+  <footer class="footer">
+    إعداد وتصميم: <strong>الأستاذ عيسى الحربي</strong> • مجمع الجهراء التعليمي
+  </footer>
+</div>
 
-      let currentGame = 'match', raceTimer = null, balloonTimer = null, gradeTimer = null, projInterval = null;
-      const panel = document.getElementById('gamePanel');
-      const welcomeScreen = document.getElementById('welcomeScreen');
-      const gameApp = document.getElementById('gameApp');
+<script>
+(function(){
+  var KEY = "mult_game_state_v1";
+  var TOTAL_ROUNDS = 6;
+  var FAMILIES = [
+    {a:2, b:6, p:12},
+    {a:3, b:4, p:12},
+    {a:2, b:8, p:16},
+    {a:4, b:5, p:20},
+    {a:3, b:7, p:21},
+    {a:5, b:6, p:30},
+    {a:4, b:8, p:32},
+    {a:6, b:7, p:42}
+  ];
 
-      function clearTimers() {
-        clearInterval(raceTimer); clearInterval(balloonTimer); clearTimeout(gradeTimer);
-        raceTimer = null; balloonTimer = null; gradeTimer = null;
-      }
-      function shuffle(arr) {
-        const a = arr.slice();
-        for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
-        return a;
-      }
-      function getPair() {
-        const v = (tableSelect && tableSelect.value) || '2';
-        const a = v === 'all' ? Math.floor(Math.random() * (MAX_NUM + 1)) : Number(v);
-        const b = Math.floor(Math.random() * (MAX_NUM + 1));
-        return { a, b, key: a + 'x' + b, ans: a * b, label: toAr(a) + ' × ' + toAr(b) };
-      }
-      function getUniquePairs(count, forcedKeys) {
-        if (forcedKeys && forcedKeys.length) {
-          return forcedKeys.slice(0, count).map((k, id) => {
-            const parts = k.split('x'); const a = Number(parts[0]), b = Number(parts[1]);
-            return { id, a, b, key: k, ans: a * b, color: PAIR_COLORS[id % PAIR_COLORS.length], label: toAr(a) + ' × ' + toAr(b) };
-          });
-        }
-        const v = (tableSelect && tableSelect.value) || '2';
-        if (v !== 'all') {
-          const a = Number(v), bs = shuffle(MULTIPLIERS).slice(0, count);
-          return bs.map((b, id) => ({ id, a, b, key: a + 'x' + b, ans: a * b, color: PAIR_COLORS[id % PAIR_COLORS.length], label: toAr(a) + ' × ' + toAr(b) }));
-        }
-        const seenAns = {}, seenLabel = {}, out = [];
-        for (let g = 0; out.length < count && g < 800; g++) {
-          const a = Math.floor(Math.random() * (MAX_NUM + 1)), b = Math.floor(Math.random() * (MAX_NUM + 1)), ans = a * b, key = a + 'x' + b;
-          if (!seenAns[ans] && !seenLabel[key]) {
-            seenAns[ans] = true; seenLabel[key] = true;
-            out.push({ id: out.length, a, b, key, ans, color: PAIR_COLORS[out.length % PAIR_COLORS.length], label: toAr(a) + ' × ' + toAr(b) });
-          }
-        }
-        for (let f = 0; out.length < count && f < 400; f++) {
-          const a = Math.floor(Math.random() * (MAX_NUM + 1)), b = Math.floor(Math.random() * (MAX_NUM + 1)), key = a + 'x' + b;
-          if (!seenLabel[key]) {
-            seenLabel[key] = true;
-            out.push({ id: out.length, a, b, key, ans: a * b, color: PAIR_COLORS[out.length % PAIR_COLORS.length], label: toAr(a) + ' × ' + toAr(b) });
-          }
-        }
-        return out;
-      }
+  var state = {mode:"family", round:1, score:0, lives:3, proj:false};
+  try{
+    var saved = JSON.parse(localStorage.getItem(KEY));
+    if(saved && typeof saved === "object") state = Object.assign(state, saved);
+  }catch(e){}
 
-      function render() {
-        clearTimers();
-        if (currentGame === 'match') renderMatch();
-        else if (currentGame === 'quiz') renderQuiz();
-        else if (currentGame === 'memory') renderMemory();
-        else if (currentGame === 'race') renderRace();
-        else if (currentGame === 'balloon') renderBalloon();
-        else renderTable();
-      }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function ar(n){ return String(n).replace(/\d/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; }
+    return a;
+  }
 
-      function renderMatch(forcedKeys) {
-        const pairs = getUniquePairs(forcedKeys ? forcedKeys.length : MATCH_COUNT, forcedKeys);
-        const slots = shuffle(pairs.map((p) => ({ slotId: p.id, ans: p.ans })));
-        const stubbornKeys = Object.keys(getStubborn());
-        let selectedId = null, isGrading = false, preScore = null;
-        const placements = {};
-        const started = Date.now();
+  function renderTop(){
+    document.body.classList.toggle("proj-mode", !!state.proj);
+    document.getElementById("btnProj").textContent = state.proj ? "📽️ البروجيكتر: مفعّل" : "📽️ وضع البروجيكتر";
+    document.getElementById("pillScore").textContent = "⭐ " + ar(state.score);
+    document.getElementById("pillLives").textContent = "❤️ " + ar(state.lives);
+    document.getElementById("pillRound").textContent = "جولة " + ar(state.round) + " / " + ar(TOTAL_ROUNDS);
+    document.getElementById("tabFamily").classList.toggle("active", state.mode === "family");
+    document.getElementById("tabQuick").classList.toggle("active", state.mode === "quick");
+  }
 
-        panel.innerHTML =
-          '<div class="hud"><span id="mProg">' + toAr(pairs.length) + ' فقرة • المرتبط: ٠</span>' +
-            '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
-              '<button class="soft-btn" id="preBtn" type="button">تشخيص سريع (٣)</button>' +
-              (stubbornKeys.length ? '<button class="soft-btn" id="warmBtn" type="button">إحماء العنيدة (' + toAr(stubbornKeys.length) + ')</button>' : '') +
-              '<button class="soft-btn" id="peerBtn" type="button">المعلم الصغير</button>' +
-              '<button class="secondary-btn" id="newM" type="button">مجموعة جديدة</button>' +
-              '<button class="primary-btn" id="chkM" type="button">فرز الإجابات</button>' +
-            '</div>' +
-          '</div>' +
-          '<div class="pre-box" id="preBox" style="display:none"></div>' +
-          '<div class="match-board"><div><div class="match-col-title q-title">مسائل الضرب</div><div class="match-list" id="qCol"></div></div><div><div class="match-col-title a-title">النواتج</div><div class="match-list" id="aCol"></div></div></div>' +
-          '<div class="feedback" id="mFb"></div>' +
-          '<div class="summary-card" id="summaryCard"></div>';
+  function nextRound(ok){
+    if(ok){
+      state.score += 1;
+      state.round = state.round >= TOTAL_ROUNDS ? 1 : state.round + 1;
+    }else{
+      state.lives -= 1;
+      if(state.lives <= 0){ state.lives = 3; state.round = 1; }
+    }
+    save();
+    renderTop();
+    setTimeout(renderGame, ok ? 750 : 900);
+  }
 
-        const qCol = document.getElementById('qCol'), aCol = document.getElementById('aCol');
-        pairs.forEach((p) => {
-          const el = document.createElement('div'); el.className = 'q-card'; el.dataset.id = String(p.id);
-          el.addEventListener('click', () => {
-            if (isGrading || Object.keys(placements).some((k) => placements[k] === p.id)) return;
-            selectedId = selectedId === p.id ? null : p.id; beep(620, 0.1); sync();
-          });
-          qCol.appendChild(el);
+  function renderFamily(){
+    var fam = FAMILIES[(state.round - 1) % FAMILIES.length];
+    var bankNums = shuffle([fam.a, fam.b, fam.p]);
+    var slots = [null, null, null]; // [عامل١، عامل٢، ناتج]
+    var selectedNum = null;
+    var draggedNum = null;
+    var locked = false;
+
+    var card = document.getElementById("gameCard");
+    card.innerHTML =
+      "<div class='badge'>عائلة حقائق الضرب</div>" +
+      "<div class='prompt'>اسحب الأرقام الثلاثة إلى أماكنها الصحيحة في جملة الضرب:</div>" +
+      "<div class='hint'>يمكنك السحب بالإصبع/الماوس أو النقر على الرقم ثم النقر على المربع • انقر على مربع ممتلئ لإرجاعه</div>" +
+      "<div class='bank' id='bank'></div>" +
+      "<div class='eq-wrap'>" +
+        "<div class='eq-box'>" +
+          "<button type='button' class='slot' id='s0' data-i='0' aria-label='العامل الأول'></button>" +
+          "<span class='sym'>×</span>" +
+          "<button type='button' class='slot' id='s1' data-i='1' aria-label='العامل الثاني'></button>" +
+          "<span class='sym'>=</span>" +
+          "<button type='button' class='slot' id='s2' data-i='2' aria-label='الناتج'></button>" +
+        "</div>" +
+      "</div>" +
+      "<div class='actions'>" +
+        "<button type='button' class='btn' id='btnClear'>🔄 إعادة الترتيب</button>" +
+        "<button type='button' class='btn btn-main' id='btnCheck'>✓ تحقق</button>" +
+      "</div>" +
+      "<div class='msg' id='msg'></div>";
+
+    var bankEl = document.getElementById("bank");
+    var msgEl = document.getElementById("msg");
+
+    function placeInSlot(slotIdx, val){
+      if(locked || val === null || val === undefined) return;
+      var prevIdx = slots.indexOf(val);
+      if(prevIdx !== -1) slots[prevIdx] = null;
+      slots[slotIdx] = val;
+      selectedNum = null;
+      draggedNum = null;
+      draw();
+    }
+
+    function draw(){
+      bankEl.innerHTML = "";
+      bankNums.forEach(function(n){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "bank-num";
+        b.textContent = ar(n);
+        b.draggable = !locked;
+        if(slots.indexOf(n) !== -1) b.classList.add("used");
+        if(selectedNum === n) b.classList.add("selected");
+        b.onclick = function(){
+          if(locked) return;
+          selectedNum = (selectedNum === n) ? null : n;
+          draw();
+        };
+        b.addEventListener("dragstart", function(){
+          if(locked) return;
+          draggedNum = n;
+          selectedNum = n;
         });
-        slots.forEach((s) => {
-          const el = document.createElement('div'); el.className = 'drop-slot'; el.dataset.slot = String(s.slotId); el.dataset.ans = String(s.ans);
-          el.addEventListener('click', () => {
-            if (isGrading || selectedId === null) return;
-            Object.keys(placements).forEach((k) => { if (placements[k] === selectedId) delete placements[k]; });
-            placements[s.slotId] = selectedId; selectedId = null; beep(760, 0.12); sync();
-          });
-          aCol.appendChild(el);
-        });
-
-        function sync() {
-          const usedCount = Object.keys(placements).length;
-          const prog = document.getElementById('mProg');
-          if (prog) prog.textContent = toAr(pairs.length) + ' فقرة • المرتبط: ' + toAr(usedCount);
-          document.querySelectorAll('.q-card').forEach((el) => {
-            const id = Number(el.dataset.id), pair = pairs.find((x) => x.id === id), used = Object.keys(placements).some((k) => placements[k] === id);
-            el.className = 'q-card' + (selectedId === id ? ' selected' : '') + (used ? ' used' : '');
-            el.style.background = used ? '' : pair.color;
-            el.innerHTML = '<span>' + pair.label + '</span>' + (used ? '<span class="badge-ok">مرتبط</span>' : '');
-          });
-          document.querySelectorAll('.drop-slot').forEach((el) => {
-            const slotId = Number(el.dataset.slot), ans = Number(el.dataset.ans), pair = pairs.find((x) => x.id === placements[slotId]);
-            el.className = 'drop-slot' + (pair ? ' filled' : '');
-            el.style.background = pair ? pair.color : '';
-            el.innerHTML = '<span>' + toAr(ans) + '</span>' + (pair
-              ? '<span style="display:flex;gap:6px;align-items:center"><span class="picked-tag">' + pair.label + '</span><button type="button" class="unlink-btn" data-c="' + slotId + '">فك</button></span>'
-              : '<span style="color:#92400e;font-size:0.85rem">انقر للربط</span>');
-          });
-          document.querySelectorAll('[data-c]').forEach((btn) => btn.addEventListener('click', (e) => {
-            e.stopPropagation(); if (isGrading) return; delete placements[Number(btn.dataset.c)]; sync();
-          }));
-        }
-        sync();
-
-        document.getElementById('preBtn').addEventListener('click', () => {
-          const box = document.getElementById('preBox'), sample = shuffle(pairs).slice(0, 3);
-          let i = 0, hits = 0; box.style.display = 'block';
-          function ask() {
-            if (i >= sample.length) { preScore = hits; box.innerHTML = '<strong>القياس القبلي:</strong> ' + toAr(hits) + ' من ٣ — ابدأ الفرز للمقارنة.'; return; }
-            const q = sample[i], ans = Number(prompt('تشخيص سريع: كم ' + q.label + '؟', ''));
-            if (ans === q.ans) hits++; i++; ask();
-          }
-          ask();
-        });
-
-        const warmBtn = document.getElementById('warmBtn');
-        if (warmBtn) warmBtn.addEventListener('click', () => renderMatch(stubbornKeys.slice(0, MATCH_COUNT)));
-
-        document.getElementById('peerBtn').addEventListener('click', () => {
-          const keys = shuffle(pairs).slice(0, 3).map((p) => p.key);
-          renderMatch(keys);
-        });
-
-        document.getElementById('newM').addEventListener('click', () => renderMatch());
-
-        document.getElementById('chkM').addEventListener('click', () => {
-          if (isGrading) return; isGrading = true;
-          const slotEls = Array.from(document.querySelectorAll('.drop-slot'));
-          slotEls.forEach((el) => { el.classList.remove('correct', 'wrong', 'checking'); const m = el.querySelector('.grade-mark'); if (m) m.remove(); });
-          const fb = document.getElementById('mFb'), wrongPairs = [];
-          let idx = 0, right = 0;
-
-          function stepGrade() {
-            slotEls.forEach((el) => el.classList.remove('checking'));
-            if (idx >= slotEls.length) {
-              isGrading = false;
-              const sec = Math.max(1, Math.round((Date.now() - started) / 1000));
-              fb.textContent = 'اكتمل الفرز: ' + toAr(right) + ' من ' + toAr(pairs.length) + ' خلال ' + toAr(sec) + ' ثانية';
-              beep(right === pairs.length ? 880 : 240, 0.25);
-
-              const sum = document.getElementById('summaryCard'); sum.style.display = 'block';
-              const tableLabel = tableSelect ? tableSelect.options[tableSelect.selectedIndex].text : 'جدول ٢';
-              const medal = right === pairs.length ? '<div class="medal">وسام الإتقان: بطل ' + tableLabel + '</div>' : '';
-              const cmp = preScore !== null ? '<div>المقارنة: قبل (' + toAr(preScore) + '/٣) ← بعد (' + toAr(right) + '/' + toAr(pairs.length) + ')</div>' : '';
-              const errTxt = wrongPairs.length ? '<div>الأخطاء: ' + wrongPairs.map((w) => w.label).join(' ، ') + '</div>' : '<div>لا توجد أخطاء.</div>';
-              sum.innerHTML = medal +
-                '<div id="summaryActions" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><input id="stuName" placeholder="اسم الطالب (اختياري)" style="border:1px solid #cbd5e1;max-width:210px" /><button class="soft-btn" id="copySum" type="button">نسخ الملخص</button><button class="soft-btn" id="printSum" type="button">طباعة</button>' +
-                (wrongPairs.length ? '<button class="secondary-btn" id="retryErr" type="button">إعادة فرز الخطأ (' + toAr(wrongPairs.length) + ')</button>' : '') + '</div>' +
-                cmp + errTxt;
-
-              document.getElementById('copySum').addEventListener('click', () => {
-                const name = (document.getElementById('stuName').value || 'طالب').trim();
-                const txt = 'مجمع الجهراء التعليمي - ' + name + ' - ' + tableLabel + ' - النتيجة: ' + toAr(right) + '/' + toAr(pairs.length);
-                navigator.clipboard && navigator.clipboard.writeText(txt);
-                fb.textContent = 'تم نسخ الملخص.';
-              });
-              document.getElementById('printSum').addEventListener('click', () => window.print());
-              const retryErr = document.getElementById('retryErr');
-              if (retryErr) retryErr.addEventListener('click', () => renderMatch(wrongPairs.map((w) => w.key)));
-              return;
-            }
-            const el = slotEls[idx], slotId = Number(el.dataset.slot), ans = Number(el.dataset.ans), pair = pairs.find((x) => x.id === placements[slotId]);
-            el.classList.add('checking'); fb.textContent = 'فرز الفقرة ' + toAr(idx + 1) + ' من ' + toAr(slotEls.length) + '...';
-            const mark = document.createElement('span'); mark.className = 'grade-mark';
-            if (pair && pair.ans === ans) { right++; el.classList.add('correct'); mark.textContent = '✓'; beep(780, 0.1); }
-            else { el.classList.add('wrong'); mark.textContent = '✕'; beep(250, 0.12); if (pair) { addStubborn(pair.key); wrongPairs.push(pair); } }
-            el.appendChild(mark); idx++; gradeTimer = setTimeout(stepGrade, 850);
-          }
-          stepGrade();
-        });
-      }
-
-      function renderQuiz() {
-        let score = 0, q = 1, cur = getPair();
-        function draw() {
-          const set = {}; set[cur.ans] = true; const opts = [cur.ans];
-          while (opts.length < 4) { const d = Math.floor(Math.random() * 10) + 1, c = Math.max(0, cur.ans + (Math.random() < 0.5 ? d : -d)); if (!set[c]) { set[c] = true; opts.push(c); } }
-          panel.innerHTML = '<div class="hud"><span>السؤال: ' + toAr(q) + '</span><span>النقاط: ' + toAr(score) + '</span></div><div class="big-q">' + cur.label + ' = ؟</div><div class="choices">' + shuffle(opts).map((o) => '<button class="choice-btn" data-v="' + o + '">' + toAr(o) + '</button>').join('') + '</div><div class="feedback" id="qFb"></div>';
-          panel.querySelectorAll('.choice-btn').forEach((btn) => btn.addEventListener('click', () => {
-            const v = Number(btn.dataset.v);
-            if (v === cur.ans) { score += 10; beep(760, 0.14); document.getElementById('qFb').textContent = 'أحسنت'; }
-            else { addStubborn(cur.key); beep(220, 0.18); document.getElementById('qFb').textContent = 'الصحيح: ' + toAr(cur.ans); }
-            q++; cur = getPair(); setTimeout(draw, 450);
-          }));
-        }
-        draw();
-      }
-
-      function renderMemory() {
-        const pairs = getUniquePairs(6), cards = shuffle(pairs.flatMap((p, i) => [{ id: i, text: p.label }, { id: i, text: toAr(p.ans) }]));
-        let first = null, lock = false, matched = 0;
-        panel.innerHTML = '<div class="hud"><span>طابق المسألة مع ناتجها</span><span id="mStat">٠ / ٦</span></div><div class="memory-grid" id="mGrid"></div>';
-        const grid = document.getElementById('mGrid');
-        cards.forEach((c) => {
-          const el = document.createElement('div'); el.className = 'mem-card'; el.textContent = '؟';
-          el.addEventListener('click', () => {
-            if (lock || el.className.indexOf('revealed') !== -1 || el.className.indexOf('matched') !== -1) return;
-            el.textContent = c.text; el.classList.add('revealed');
-            if (!first) { first = { el, c }; return; }
-            if (first.c.id === c.id && first.el !== el) { first.el.classList.add('matched'); el.classList.add('matched'); matched++; beep(820, 0.15); document.getElementById('mStat').textContent = toAr(matched) + ' / ٦'; first = null; }
-            else { lock = true; beep(240, 0.15); setTimeout(() => { first.el.textContent = '؟'; first.el.classList.remove('revealed'); el.textContent = '؟'; el.classList.remove('revealed'); first = null; lock = false; }, 600); }
-          });
-          grid.appendChild(el);
-        });
-      }
-
-      function renderRace() {
-        let left = 60, score = 0, cur = getPair();
-        function draw() {
-          const set = {}; set[cur.ans] = true; const opts = [cur.ans];
-          while (opts.length < 4) { const d = Math.floor(Math.random() * 9) + 1, c = Math.max(0, cur.ans + (Math.random() < 0.5 ? d : -d)); if (!set[c]) { set[c] = true; opts.push(c); } }
-          panel.innerHTML = '<div class="hud"><span id="rTime">الوقت: ' + toAr(left) + ' ث</span><span>النقاط: ' + toAr(score) + '</span></div><div class="big-q">' + cur.label + ' = ؟</div><div class="choices">' + shuffle(opts).map((o) => '<button class="choice-btn" data-v="' + o + '">' + toAr(o) + '</button>').join('') + '</div>';
-          panel.querySelectorAll('.choice-btn').forEach((btn) => btn.addEventListener('click', () => { if (left <= 0) return; if (Number(btn.dataset.v) === cur.ans) score++; cur = getPair(); draw(); }));
-        }
-        draw();
-        raceTimer = setInterval(() => { left--; if (left <= 0) { clearTimers(); panel.innerHTML = '<div class="big-q">انتهى الوقت! نتيجتك: ' + toAr(score) + '</div>'; } else { const t = document.getElementById('rTime'); if (t) t.textContent = 'الوقت: ' + toAr(left) + ' ث'; } }, 1000);
-      }
-
-      function renderBalloon() {
-        let lives = 3, score = 0, target = getPair();
-        panel.innerHTML = '<div class="hud"><span id="bT">فرقع ناتج: ' + target.label + '</span><span id="bL">القلوب: ♥♥♥</span><span id="bS">النقاط: ٠</span></div><div class="balloon-arena" id="arena"></div>';
-        const arena = document.getElementById('arena'), colors = ['#ef4444','#3b82f6','#10b981','#f59e0b','#8b5cf6'];
-        balloonTimer = setInterval(() => {
-          if (lives <= 0) return;
-          const right = Math.random() < 0.35; let val = target.ans;
-          if (!right) { const d = (Math.floor(Math.random() * 8) + 1) * (Math.random() < 0.5 ? 1 : -1); val = Math.max(0, target.ans + d); if (val === target.ans) val += 2; }
-          const b = document.createElement('div'); b.className = 'balloon'; b.textContent = toAr(val);
-          b.style.left = (Math.random() * 75 + 6) + '%'; b.style.background = colors[Math.floor(Math.random() * colors.length)];
-          b.addEventListener('click', () => { b.remove(); if (val === target.ans) { score += 10; beep(840, 0.12); target = getPair(); document.getElementById('bT').textContent = 'فرقع ناتج: ' + target.label; document.getElementById('bS').textContent = 'النقاط: ' + toAr(score); } else { lives--; beep(200, 0.16); document.getElementById('bL').textContent = 'القلوب: ' + '♥'.repeat(Math.max(0, lives)); if (lives <= 0) { clearTimers(); arena.innerHTML = '<div class="big-q" style="padding-top:90px">انتهت المحاولات! نقاطك: ' + toAr(score) + '</div>'; } } });
-          arena.appendChild(b); setTimeout(() => b.remove(), 5400);
-        }, 950);
-      }
-
-      function renderTable() {
-        const t = tableSelect.value === 'all' ? 2 : Number(tableSelect.value);
-        let items = ''; for (let i = 0; i <= MAX_NUM; i++) items += '<div class="t-item">' + toAr(t) + ' × ' + toAr(i) + ' = ' + toAr(t * i) + '</div>';
-        panel.innerHTML = '<div class="hud"><span>جدول ' + toAr(t) + ' التفاعلي (٠ إلى ١٠)</span></div><div class="table-grid">' + items + '</div>';
-      }
-
-      document.getElementById('startBtn').addEventListener('click', () => { welcomeScreen.style.display = 'none'; gameApp.style.display = 'block'; render(); });
-      document.getElementById('homeBtn').addEventListener('click', () => { clearTimers(); gameApp.style.display = 'none'; welcomeScreen.style.display = 'block'; });
-      document.getElementById('qrBtn').addEventListener('click', () => {
-        const box = document.getElementById('qrBox'), show = box.style.display !== 'block';
-        box.style.display = show ? 'block' : 'none';
-        if (show) {
-          const url = location.href.indexOf('http') === 0 ? location.href : 'https://abofares999222-eng.github.io/multiplication-game/';
-          document.getElementById('qrLink').textContent = url;
-          document.getElementById('qrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=' + encodeURIComponent(url);
-        }
+        b.addEventListener("dragend", function(){ draggedNum = null; });
+        bankEl.appendChild(b);
       });
-      document.getElementById('projBtn').addEventListener('click', () => {
-        const on = document.body.classList.toggle('projector'), timerEl = document.getElementById('projTimer');
-        clearInterval(projInterval);
-        if (on) {
-          let sec = 60; timerEl.style.display = 'inline-block'; timerEl.textContent = toAr(sec) + ' ث';
-          projInterval = setInterval(() => { sec--; timerEl.textContent = toAr(Math.max(0, sec)) + ' ث'; if (sec <= 0) clearInterval(projInterval); }, 1000);
-        } else timerEl.style.display = 'none';
+
+      [0,1,2].forEach(function(i){
+        var s = document.getElementById("s" + i);
+        s.classList.remove("filled","good","bad","over");
+        s.textContent = slots[i] !== null ? ar(slots[i]) : "؟";
+        if(slots[i] !== null) s.classList.add("filled");
+
+        s.onclick = function(){
+          if(locked) return;
+          if(selectedNum !== null){
+            placeInSlot(i, selectedNum);
+          }else if(slots[i] !== null){
+            slots[i] = null;
+            draw();
+          }
+        };
+        s.addEventListener("dragover", function(e){
+          if(locked) return;
+          e.preventDefault();
+          s.classList.add("over");
+        });
+        s.addEventListener("dragleave", function(){ s.classList.remove("over"); });
+        s.addEventListener("drop", function(e){
+          e.preventDefault();
+          s.classList.remove("over");
+          var val = draggedNum !== null ? draggedNum : selectedNum;
+          if(val !== null) placeInSlot(i, val);
+        });
       });
-      document.querySelectorAll('.tab').forEach((btn) => btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active'); currentGame = btn.dataset.game; render();
-      }));
-      document.getElementById('soundBtn').addEventListener('click', (e) => { soundOn = !soundOn; e.target.textContent = soundOn ? 'الصوت: يعمل' : 'الصوت: مكتوم'; if (soundOn) beep(660, 0.14); });
-      tableSelect.addEventListener('change', render);
-    } catch (e) {}
-  </script>
+    }
+
+    document.getElementById("btnClear").onclick = function(){
+      if(locked) return;
+      slots = [null, null, null];
+      selectedNum = null;
+      msgEl.textContent = "";
+      msgEl.className = "msg";
+      draw();
+    };
+
+    document.getElementById("btnCheck").onclick = function(){
+      if(locked) return;
+      if(slots[0] === null || slots[1] === null || slots[2] === null){
+        msgEl.textContent = "أكمل المربعات الثلاثة أولاً";
+        msgEl.className = "msg no";
+        return;
+      }
+      var validFactors = (slots[0] === fam.a && slots[1] === fam.b) || (slots[0] === fam.b && slots[1] === fam.a);
+      var validProd = (slots[2] === fam.p);
+      [0,1,2].forEach(function(i){
+        var el = document.getElementById("s" + i);
+        var ok = i < 2 ? validFactors : validProd;
+        el.classList.add(ok ? "good" : "bad");
+      });
+      locked = true;
+      if(validFactors && validProd){
+        msgEl.textContent = "✓ ممتاز! " + ar(slots[0]) + " × " + ar(slots[1]) + " = " + ar(slots[2]);
+        msgEl.className = "msg ok";
+        nextRound(true);
+      }else{
+        msgEl.textContent = "✗ راجع العوامل والناتج (الصحيح: " + ar(fam.a) + " × " + ar(fam.b) + " = " + ar(fam.p) + ")";
+        msgEl.className = "msg no";
+        nextRound(false);
+      }
+    };
+
+    draw();
+  }
+
+  function renderQuick(){
+    var fam = FAMILIES[(state.round - 1) % FAMILIES.length];
+    var opts = shuffle([fam.p, fam.p + fam.a, Math.max(2, fam.p - fam.b), fam.a + fam.b]);
+    var card = document.getElementById("gameCard");
+    card.innerHTML =
+      "<div class='badge'>تدريب الضرب السريع</div>" +
+      "<div class='prompt'>اختر ناتج الضرب الصحيح:</div>" +
+      "<div class='eq-wrap'><div class='eq-box'><span class='slot good'>" + ar(fam.a) + "</span><span class='sym'>×</span><span class='slot good'>" + ar(fam.b) + "</span><span class='sym'>=</span><span class='slot' id='qAns'>؟</span></div></div>" +
+      "<div class='bank' id='qOpts'></div>" +
+      "<div class='msg' id='msg'></div>";
+    var qOpts = document.getElementById("qOpts");
+    var msgEl = document.getElementById("msg");
+    var locked = false;
+    opts.forEach(function(v){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "bank-num"; b.textContent = ar(v);
+      b.onclick = function(){
+        if(locked) return;
+        locked = true;
+        var slot = document.getElementById("qAns");
+        slot.textContent = ar(v);
+        if(v === fam.p){
+          slot.classList.add("good");
+          msgEl.textContent = "✓ إجابة صحيحة!"; msgEl.className = "msg ok";
+          nextRound(true);
+        }else{
+          slot.classList.add("bad");
+          msgEl.textContent = "✗ الناتج الصحيح هو " + ar(fam.p); msgEl.className = "msg no";
+          nextRound(false);
+        }
+      };
+      qOpts.appendChild(b);
+    });
+  }
+
+  function renderGame(){
+    renderTop();
+    if(state.mode === "family") renderFamily();
+    else renderQuick();
+  }
+
+  document.getElementById("btnProj").onclick = function(){ state.proj = !state.proj; save(); renderTop(); };
+  document.getElementById("tabFamily").onclick = function(){ state.mode = "family"; save(); renderGame(); };
+  document.getElementById("tabQuick").onclick = function(){ state.mode = "quick"; save(); renderGame(); };
+
+  renderGame();
+})();
+</script>
 </body>
 </html>
