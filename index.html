@@ -42,44 +42,63 @@
   }
   .btn:active{transform:scale(.97)}
   .btn-main{background:#0369a1;color:#fff}
+  .btn-gold{background:#b45309;color:#fff}
   .btn-proj{background:#ecfeff;color:#0f766e;border:2px solid #99f6e4}
 
   .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
   .tab{
     border:2px solid #cbd5e1;background:#fff;color:#0f172a;
-    border-radius:14px;padding:11px 8px;font-weight:900;font-size:13px;
+    border-radius:14px;padding:12px 8px;font-weight:900;font-size:14px;
     cursor:pointer;font-family:inherit;
   }
   .tab.active{background:#0f766e;border-color:#0f766e;color:#fff}
 
-  .table-bar{
-    display:flex;flex-wrap:wrap;justify-content:center;gap:6px;
-    margin-top:10px;background:#fff;padding:10px;border-radius:14px;
-    border:2px solid #e2e8f0;
-  }
-  .t-btn{
-    min-width:44px;padding:7px 10px;border-radius:10px;
-    border:2px solid #cbd5e1;background:#f8fafc;color:#0f172a;
-    font-weight:900;font-size:13px;cursor:pointer;font-family:inherit;
-  }
-  .t-btn.active{background:#0369a1;border-color:#0369a1;color:#fff}
-
   .card{
-    background:#fff;border-radius:18px;padding:20px;margin-top:12px;
-    border:2px solid #e2e8f0;box-shadow:0 4px 12px rgba(15,23,42,.04);
+    background:#fff;border-radius:20px;padding:20px;margin-top:12px;
+    border:2px solid #e2e8f0;box-shadow:0 6px 18px rgba(15,23,42,.05);
     text-align:center;
   }
   .badge{
-    display:inline-block;padding:4px 12px;border-radius:999px;
+    display:inline-block;padding:4px 14px;border-radius:999px;
     font-size:12px;font-weight:900;background:#dbeafe;color:#1e3a8a;
     border:1.5px solid #93c5fd;margin-bottom:8px;
   }
-  .prompt{font-size:19px;font-weight:900;margin:4px 0 10px;color:#0f172a}
+  .prompt{font-size:20px;font-weight:900;margin:4px 0 8px;color:#0f172a}
   .hint{font-size:13px;font-weight:700;color:#475569;margin-bottom:14px}
+
+  .picker-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+    gap:10px;max-width:680px;margin:12px auto 16px;
+  }
+  .pick-tile{
+    padding:16px 10px;border-radius:16px;border:2.5px solid #cbd5e1;
+    background:linear-gradient(180deg,#f8fafc,#f1f5f9);color:#0f172a;
+    font-weight:900;font-size:16px;cursor:pointer;font-family:inherit;
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+    transition:transform .15s ease,border-color .15s ease,background .15s ease;
+  }
+  .pick-tile:hover{transform:translateY(-2px);border-color:#0f766e;background:#ecfeff}
+  .pick-num{font-size:26px;color:#0f766e}
+  .pick-tile.all-tile{border-color:#0369a1;background:linear-gradient(180deg,#eff6ff,#dbeafe)}
+  .pick-tile.all-tile .pick-num{color:#0369a1}
+
+  .step-bar{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+    gap:8px;background:#f8fafc;border:1.5px solid #e2e8f0;
+    border-radius:14px;padding:10px 14px;margin-bottom:14px;
+  }
+  .step-dots{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+  .s-dot{
+    width:28px;height:28px;border-radius:50%;border:2px solid #94a3b8;
+    background:#fff;color:#334155;font-size:12px;font-weight:900;
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .s-dot.cur{border-color:#0369a1;background:#dbeafe;color:#1e3a8a}
+  .s-dot.done{border-color:#16a34a;background:#dcfce7;color:#14532d}
 
   .cols{
     display:grid;grid-template-columns:1fr 1fr;gap:14px;
-    max-width:680px;margin:0 auto 14px;
+    max-width:720px;margin:0 auto 14px;
   }
   .col{display:flex;flex-direction:column;gap:10px}
   .col-title{font-size:13px;font-weight:900;color:#334155}
@@ -147,23 +166,21 @@
   <div class="top">
     <div>
       <div class="title">تحدي الضرب — الصف الثالث الابتدائي</div>
-      <div class="sub">جداول الضرب (١–١٠) • العمودان • عائلة حقائق الضرب • الضرب السريع</div>
+      <div class="sub">العمودان (١–١٠) • عائلة حقائق الضرب • الضرب السريع</div>
     </div>
     <div class="pills">
       <span class="pill" id="pillScore">⭐ ٠</span>
       <span class="pill hearts" id="pillLives">❤️ ٣</span>
-      <span class="pill" id="pillRound">جولة ١ / ٦</span>
+      <span class="pill" id="pillProgress">سؤال ١ / ١٠</span>
       <button class="btn btn-proj" id="btnProj" type="button">📽️ وضع البروجيكتر</button>
     </div>
   </div>
 
   <div class="tabs">
-    <button class="tab active" id="tabCols" type="button">🔗 العمودان (١–١٠)</button>
+    <button class="tab active" id="tabCols" type="button">🔗 العمودان</button>
     <button class="tab" id="tabFamily" type="button">🧩 عائلة الحقائق</button>
     <button class="tab" id="tabQuick" type="button">⚡ الضرب السريع</button>
   </div>
-
-  <div class="table-bar" id="tableBar"></div>
 
   <div class="card" id="gameCard"></div>
 
@@ -174,9 +191,17 @@
 
 <script>
 (function(){
-  var KEY = "mult_game_state_v2";
-  var TOTAL_ROUNDS = 6;
-  var state = {mode:"cols", table:2, round:1, score:0, lives:3, proj:false};
+  var KEY = "mult_game_state_v3";
+  var TOTAL_Q = 10;
+  var state = {
+    mode: "cols",
+    table: null,      // null = شاشة اختيار الجدول داخل العمودان، 0 = الكل، 1..10 = جدول محدد
+    batch: 0,         // 0 = الأسئلة (١–٥)، 1 = الأسئلة (٦–١٠)
+    qIndex: 0,        // 0..9 لبقية الألعاب
+    score: 0,
+    lives: 3,
+    proj: false
+  };
 
   try{
     var saved = JSON.parse(localStorage.getItem(KEY));
@@ -192,76 +217,84 @@
     return a;
   }
 
-  function pickFactor(){
-    if(state.table === 0) return rand(1, 10);
-    return state.table;
-  }
-
-  function renderTableBar(){
-    var bar = document.getElementById("tableBar");
-    bar.innerHTML = "";
-    var items = [
-      {val:0, lbl:"الكل"},
-      {val:1, lbl:"١"}, {val:2, lbl:"٢"}, {val:3, lbl:"٣"}, {val:4, lbl:"٤"}, {val:5, lbl:"٥"},
-      {val:6, lbl:"٦"}, {val:7, lbl:"٧"}, {val:8, lbl:"٨"}, {val:9, lbl:"٩"}, {val:10, lbl:"١٠"}
-    ];
-    items.forEach(function(it){
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "t-btn" + (state.table === it.val ? " active" : "");
-      b.textContent = it.val === 0 ? it.lbl : ("جدول " + it.lbl);
-      b.onclick = function(){
-        state.table = it.val;
-        save();
-        renderGame();
-      };
-      bar.appendChild(b);
-    });
-  }
-
   function renderTop(){
     document.body.classList.toggle("proj-mode", !!state.proj);
     document.getElementById("btnProj").textContent = state.proj ? "📽️ البروجيكتر: مفعّل" : "📽️ وضع البروجيكتر";
     document.getElementById("pillScore").textContent = "⭐ " + ar(state.score);
     document.getElementById("pillLives").textContent = "❤️ " + ar(state.lives);
-    document.getElementById("pillRound").textContent = "جولة " + ar(state.round) + " / " + ar(TOTAL_ROUNDS);
+    var curNum = state.mode === "cols" ? (state.batch * 5 + 1) : (state.qIndex + 1);
+    document.getElementById("pillProgress").textContent = "سؤال " + ar(Math.min(curNum, TOTAL_Q)) + " / " + ar(TOTAL_Q);
     document.getElementById("tabCols").classList.toggle("active", state.mode === "cols");
     document.getElementById("tabFamily").classList.toggle("active", state.mode === "family");
     document.getElementById("tabQuick").classList.toggle("active", state.mode === "quick");
-    renderTableBar();
   }
 
-  function nextRound(ok){
-    if(ok){
-      state.score += 1;
-      state.round = state.round >= TOTAL_ROUNDS ? 1 : state.round + 1;
-    }else{
-      state.lives -= 1;
-      if(state.lives <= 0){ state.lives = 3; state.round = 1; }
-    }
-    save();
-    renderTop();
-    setTimeout(renderGame, ok ? 750 : 950);
-  }
+  function renderTablePicker(){
+    var card = document.getElementById("gameCard");
+    var tiles = [1,2,3,4,5,6,7,8,9,10].map(function(n){
+      return "<button type='button' class='pick-tile' data-t='" + n + "'>" +
+        "<span class='pick-num'>" + ar(n) + "</span>" +
+        "<span>جدول " + ar(n) + "</span>" +
+      "</button>";
+    }).join("");
 
-  function renderCols(){
-    var base = state.table === 0 ? rand(1, 10) : state.table;
-    var mults = shuffle([1,2,3,4,5,6,7,8,9,10]).slice(0, 4);
-    var pairs = mults.map(function(m, idx){
-      return {id:idx, q:ar(base) + " × " + ar(m), ans:base * m};
+    card.innerHTML =
+      "<div class='badge'>العمودان — اختر الجدول</div>" +
+      "<div class='prompt'>اختر جدول الضرب لبدء الأسئلة العشرة:</div>" +
+      "<div class='hint'>اضغط على أي جدول من ١ إلى ١٠ لربط المسائل بالنواتج في العمودين</div>" +
+      "<div class='picker-grid'>" +
+        tiles +
+        "<button type='button' class='pick-tile all-tile' data-t='0'>" +
+          "<span class='pick-num'>١–١٠</span>" +
+          "<span>منوع شامل</span>" +
+        "</button>" +
+      "</div>";
+
+    card.querySelectorAll(".pick-tile").forEach(function(btn){
+      btn.onclick = function(){
+        state.table = Number(btn.getAttribute("data-t"));
+        state.batch = 0;
+        save();
+        renderColsRound();
+      };
     });
+  }
+
+  function renderColsRound(){
+    if(state.table === null){ renderTablePicker(); return; }
+
+    var base = state.table === 0 ? rand(1, 10) : state.table;
+    var startM = state.batch === 0 ? 1 : 6;
+    var mults = [startM, startM+1, startM+2, startM+3, startM+4];
+    var pairs = mults.map(function(m, idx){
+      var f1 = state.table === 0 ? rand(1, 10) : base;
+      return {id:idx, q:ar(f1) + " × " + ar(m), ans:f1 * m};
+    });
+
     var leftItems = shuffle(pairs);
     var rightItems = shuffle(pairs);
-    var selLeft = null;
-    var dragLeft = null;
-    var links = {}; // leftId -> rightId
+    var selRight = null;
+    var dragRight = null;
+    var links = {}; // rightId -> leftId
     var checked = false;
+
+    var dotsHtml = "";
+    for(var i=0;i<TOTAL_Q;i++){
+      var isDone = (state.batch === 1 && i < 5) || (checked && state.batch === 1);
+      var isCur = (state.batch === 0 && i < 5) || (state.batch === 1 && i >= 5);
+      dotsHtml += "<span class='s-dot" + (isDone ? " done" : (isCur ? " cur" : "")) + "'>" + ar(i+1) + "</span>";
+    }
 
     var card = document.getElementById("gameCard");
     card.innerHTML =
-      "<div class='badge'>العمودان — " + (state.table === 0 ? "جداول ١ إلى ١٠" : "جدول " + ar(base)) + "</div>" +
+      "<div class='badge'>العمودان — " + (state.table === 0 ? "منوع شامل" : "جدول " + ar(base)) + "</div>" +
+      "<div class='step-bar'>" +
+        "<strong>المجموعة " + ar(state.batch + 1) + " من ٢ (أسئلة " + ar(startM) + "–" + ar(startM+4) + " من ١٠)</strong>" +
+        "<div class='step-dots'>" + dotsHtml + "</div>" +
+        "<button type='button' class='btn' id='btnChangeTable'>📋 تغيير الجدول</button>" +
+      "</div>" +
       "<div class='prompt'>اربط كل مسألة في العمود الأيمن بناتجها في العمود الأيسر:</div>" +
-      "<div class='hint'>انقر على المسألة ثم على الناتج (أو اسحب المسألة إلى الناتج) • انقر على زوج موصّل لفكّه</div>" +
+      "<div class='hint'>انقر على المسألة ثم على الناتج (أو اسحبها) • انقر على زوج موصّل لفكّه</div>" +
       "<div class='cols'>" +
         "<div class='col' id='colRight'><div class='col-title'>العمود الأيمن (المسائل)</div></div>" +
         "<div class='col' id='colLeft'><div class='col-title'>العمود الأيسر (النواتج)</div></div>" +
@@ -276,19 +309,18 @@
     var colL = document.getElementById("colLeft");
     var msgEl = document.getElementById("msg");
 
-    function findLeftByRight(rId){
+    function findRightByLeft(lId){
       var k;
-      for(k in links){ if(links[k] === rId) return Number(k); }
+      for(k in links){ if(links[k] === lId) return Number(k); }
       return null;
     }
 
-    function connect(lId, rId){
+    function connect(rId, lId){
       if(checked) return;
-      var prevL = findLeftByRight(rId);
-      if(prevL !== null) delete links[prevL];
-      links[lId] = rId;
-      selLeft = null;
-      dragLeft = null;
+      var prevR = findRightByLeft(lId);
+      if(prevR !== null) delete links[prevR];
+      links[rId] = lId;
+      selRight = null; dragRight = null;
       draw();
     }
 
@@ -296,237 +328,207 @@
       colR.querySelectorAll(".m-card").forEach(function(n){ n.remove(); });
       colL.querySelectorAll(".m-card").forEach(function(n){ n.remove(); });
 
-      leftItems.forEach(function(p){
+      rightItems.forEach(function(p){
         var b = document.createElement("button");
-        b.type = "button";
-        b.className = "m-card";
-        b.draggable = !checked;
+        b.type = "button"; b.className = "m-card"; b.draggable = !checked;
         var hasLink = links[p.id] !== undefined;
-        var rItem = hasLink ? rightItems.find(function(x){ return x.id === links[p.id]; }) : null;
-        b.textContent = hasLink ? (p.q + "  ←  " + ar(rItem.ans)) : p.q;
-        if(selLeft === p.id) b.classList.add("selected");
+        var lItem = hasLink ? leftItems.find(function(x){ return x.id === links[p.id]; }) : null;
+        b.textContent = hasLink ? (p.q + "  ←  " + ar(lItem.ans)) : p.q;
+        if(selRight === p.id) b.classList.add("selected");
         else if(hasLink && !checked) b.classList.add("paired");
         if(checked){
-          var ok = hasLink && links[p.id] === p.id;
-          b.classList.add(ok ? "ok" : "bad");
+          b.classList.add((hasLink && links[p.id] === p.id) ? "ok" : "bad");
         }
         b.onclick = function(){
           if(checked) return;
-          if(hasLink && selLeft === null){
-            delete links[p.id];
-            draw();
-            return;
-          }
-          selLeft = (selLeft === p.id) ? null : p.id;
+          if(hasLink && selRight === null){ delete links[p.id]; draw(); return; }
+          selRight = (selRight === p.id) ? null : p.id;
           draw();
         };
-        b.addEventListener("dragstart", function(){ dragLeft = p.id; selLeft = p.id; });
-        b.addEventListener("dragend", function(){ dragLeft = null; });
+        b.addEventListener("dragstart", function(){ dragRight = p.id; selRight = p.id; });
+        b.addEventListener("dragend", function(){ dragRight = null; });
         colR.appendChild(b);
       });
 
-      rightItems.forEach(function(p){
+      leftItems.forEach(function(p){
         var b = document.createElement("button");
-        b.type = "button";
-        b.className = "m-card";
-        var linkedL = findLeftByRight(p.id);
+        b.type = "button"; b.className = "m-card";
+        var linkedR = findRightByLeft(p.id);
         b.textContent = ar(p.ans);
-        if(linkedL !== null && !checked) b.classList.add("paired");
+        if(linkedR !== null && !checked) b.classList.add("paired");
         if(checked){
-          var ok = linkedL === p.id;
-          b.classList.add(ok ? "ok" : "bad");
+          b.classList.add(linkedR === p.id ? "ok" : "bad");
         }
         b.onclick = function(){
           if(checked) return;
-          if(selLeft !== null){
-            connect(selLeft, p.id);
-          }else if(linkedL !== null){
-            delete links[linkedL];
-            draw();
-          }
+          if(selRight !== null) connect(selRight, p.id);
+          else if(linkedR !== null){ delete links[linkedR]; draw(); }
         };
         b.addEventListener("dragover", function(e){ if(!checked){ e.preventDefault(); b.classList.add("over"); } });
         b.addEventListener("dragleave", function(){ b.classList.remove("over"); });
         b.addEventListener("drop", function(e){
-          e.preventDefault();
-          b.classList.remove("over");
-          var lId = dragLeft !== null ? dragLeft : selLeft;
-          if(lId !== null) connect(lId, p.id);
+          e.preventDefault(); b.classList.remove("over");
+          var rId = dragRight !== null ? dragRight : selRight;
+          if(rId !== null) connect(rId, p.id);
         });
         colL.appendChild(b);
       });
     }
 
+    document.getElementById("btnChangeTable").onclick = function(){
+      state.table = null; state.batch = 0; save(); renderTablePicker();
+    };
     document.getElementById("btnResetCols").onclick = function(){
       if(checked) return;
-      links = {}; selLeft = null; msgEl.textContent = ""; msgEl.className = "msg";
-      draw();
+      links = {}; selRight = null; msgEl.textContent = ""; msgEl.className = "msg"; draw();
     };
-
     document.getElementById("btnCheckCols").onclick = function(){
       if(checked) return;
-      if(Object.keys(links).length < leftItems.length){
-        msgEl.textContent = "وصّل جميع المسائل الأربعة أولاً";
-        msgEl.className = "msg no";
-        return;
+      if(Object.keys(links).length < rightItems.length){
+        msgEl.textContent = "وصّل جميع المسائل الخمس أولاً"; msgEl.className = "msg no"; return;
       }
-      checked = true;
-      draw();
-      var correct = leftItems.every(function(p){ return links[p.id] === p.id; });
-      if(correct){
-        msgEl.textContent = "✓ أحسنت! جميع التوصيلات صحيحة";
+      checked = true; draw();
+      var ok = rightItems.every(function(p){ return links[p.id] === p.id; });
+      if(ok){
+        state.score += 5;
+        msgEl.textContent = state.batch === 0 ? "✓ ممتاز! ننتقل للأسئلة (٦–١٠)" : "✓ أحسنت! أتممت الأسئلة العشرة بنجاح";
         msgEl.className = "msg ok";
-        nextRound(true);
+        save(); renderTop();
+        setTimeout(function(){
+          if(state.batch === 0){ state.batch = 1; save(); renderTop(); renderColsRound(); }
+          else { state.table = null; state.batch = 0; save(); renderTop(); renderTablePicker(); }
+        }, 1000);
       }else{
-        msgEl.textContent = "✗ يوجد خطأ في الربط — راجع البطاقات الحمراء";
-        msgEl.className = "msg no";
-        nextRound(false);
+        state.lives -= 1;
+        if(state.lives <= 0){ state.lives = 3; state.batch = 0; }
+        msgEl.textContent = "✗ راجع التوصيلات الحمراء ثم أعد المحاولة"; msgEl.className = "msg no";
+        save(); renderTop();
+        setTimeout(function(){ checked = false; links = {}; draw(); }, 1100);
       }
     };
 
     draw();
   }
 
+  function advanceSingle(ok){
+    if(ok){
+      state.score += 1;
+      state.qIndex = (state.qIndex + 1) % TOTAL_Q;
+    }else{
+      state.lives -= 1;
+      if(state.lives <= 0){ state.lives = 3; state.qIndex = 0; }
+    }
+    save(); renderTop();
+    setTimeout(renderGame, ok ? 700 : 900);
+  }
+
   function renderFamily(){
-    var a = pickFactor();
-    var b = rand(1, 10);
-    var p = a * b;
-    var bankNums = shuffle([a, b, p]);
+    var f1 = state.table ? state.table : rand(1, 10);
+    var f2 = (state.qIndex % 10) + 1;
+    var prod = f1 * f2;
+    var bankNums = shuffle([f1, f2, prod]);
     var slots = [null, null, null];
-    var selectedNum = null;
-    var draggedNum = null;
-    var locked = false;
+    var sel = null, drag = null, locked = false;
 
     var card = document.getElementById("gameCard");
     card.innerHTML =
       "<div class='badge'>عائلة حقائق الضرب</div>" +
-      "<div class='prompt'>اسحب الأرقام الثلاثة إلى أماكنها الصحيحة في جملة الضرب:</div>" +
-      "<div class='hint'>يمكنك السحب بالإصبع/الماوس أو النقر على الرقم ثم على المربع • انقر على مربع ممتلئ لإرجاعه</div>" +
+      "<div class='prompt'>اسحب الأرقام الثلاثة إلى أماكنها الصحيحة:</div>" +
+      "<div class='hint'>اسحب الرقم أو انقر عليه ثم على المربع • انقر على مربع ممتلئ لإرجاعه</div>" +
       "<div class='bank' id='bank'></div>" +
-      "<div class='eq-wrap'>" +
-        "<div class='eq-box'>" +
-          "<button type='button' class='slot' id='s0' aria-label='العامل الأول'></button>" +
-          "<span class='sym'>×</span>" +
-          "<button type='button' class='slot' id='s1' aria-label='العامل الثاني'></button>" +
-          "<span class='sym'>=</span>" +
-          "<button type='button' class='slot' id='s2' aria-label='الناتج'></button>" +
-        "</div>" +
-      "</div>" +
+      "<div class='eq-wrap'><div class='eq-box'>" +
+        "<button type='button' class='slot' id='s0'></button><span class='sym'>×</span>" +
+        "<button type='button' class='slot' id='s1'></button><span class='sym'>=</span>" +
+        "<button type='button' class='slot' id='s2'></button>" +
+      "</div></div>" +
       "<div class='actions'>" +
         "<button type='button' class='btn' id='btnClear'>🔄 إعادة الترتيب</button>" +
         "<button type='button' class='btn btn-main' id='btnCheck'>✓ تحقق</button>" +
       "</div>" +
       "<div class='msg' id='msg'></div>";
 
-    var bankEl = document.getElementById("bank");
-    var msgEl = document.getElementById("msg");
-
-    function placeInSlot(slotIdx, val){
-      if(locked || val === null || val === undefined) return;
-      var prevIdx = slots.indexOf(val);
-      if(prevIdx !== -1) slots[prevIdx] = null;
-      slots[slotIdx] = val;
-      selectedNum = null; draggedNum = null;
-      draw();
+    var bankEl = document.getElementById("bank"), msgEl = document.getElementById("msg");
+    function place(i, v){
+      if(locked || v === null) return;
+      var p = slots.indexOf(v); if(p !== -1) slots[p] = null;
+      slots[i] = v; sel = null; drag = null; draw();
     }
-
     function draw(){
       bankEl.innerHTML = "";
       bankNums.forEach(function(n){
-        var bBtn = document.createElement("button");
-        bBtn.type = "button"; bBtn.className = "bank-num";
-        bBtn.textContent = ar(n); bBtn.draggable = !locked;
-        if(slots.indexOf(n) !== -1) bBtn.classList.add("used");
-        if(selectedNum === n) bBtn.classList.add("selected");
-        bBtn.onclick = function(){ if(!locked){ selectedNum = (selectedNum === n) ? null : n; draw(); } };
-        bBtn.addEventListener("dragstart", function(){ if(!locked){ draggedNum = n; selectedNum = n; } });
-        bBtn.addEventListener("dragend", function(){ draggedNum = null; });
-        bankEl.appendChild(bBtn);
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "bank-num"; b.textContent = ar(n); b.draggable = !locked;
+        if(slots.indexOf(n) !== -1) b.classList.add("used");
+        if(sel === n) b.classList.add("selected");
+        b.onclick = function(){ if(!locked){ sel = sel === n ? null : n; draw(); } };
+        b.addEventListener("dragstart", function(){ if(!locked){ drag = n; sel = n; } });
+        b.addEventListener("dragend", function(){ drag = null; });
+        bankEl.appendChild(b);
       });
-
       [0,1,2].forEach(function(i){
         var s = document.getElementById("s" + i);
-        s.classList.remove("filled","good","bad","over");
+        s.className = "slot" + (slots[i] !== null ? " filled" : "");
         s.textContent = slots[i] !== null ? ar(slots[i]) : "؟";
-        if(slots[i] !== null) s.classList.add("filled");
         s.onclick = function(){
           if(locked) return;
-          if(selectedNum !== null) placeInSlot(i, selectedNum);
+          if(sel !== null) place(i, sel);
           else if(slots[i] !== null){ slots[i] = null; draw(); }
         };
         s.addEventListener("dragover", function(e){ if(!locked){ e.preventDefault(); s.classList.add("over"); } });
         s.addEventListener("dragleave", function(){ s.classList.remove("over"); });
         s.addEventListener("drop", function(e){
           e.preventDefault(); s.classList.remove("over");
-          var val = draggedNum !== null ? draggedNum : selectedNum;
-          if(val !== null) placeInSlot(i, val);
+          var v = drag !== null ? drag : sel;
+          if(v !== null) place(i, v);
         });
       });
     }
-
-    document.getElementById("btnClear").onclick = function(){
-      if(locked) return;
-      slots = [null,null,null]; selectedNum = null; msgEl.textContent = ""; msgEl.className = "msg";
-      draw();
-    };
-
+    document.getElementById("btnClear").onclick = function(){ if(!locked){ slots=[null,null,null]; sel=null; msgEl.textContent=""; draw(); } };
     document.getElementById("btnCheck").onclick = function(){
       if(locked) return;
-      if(slots[0] === null || slots[1] === null || slots[2] === null){
-        msgEl.textContent = "أكمل المربعات الثلاثة أولاً"; msgEl.className = "msg no"; return;
-      }
-      var validFactors = (slots[0] === a && slots[1] === b) || (slots[0] === b && slots[1] === a);
-      var validProd = (slots[2] === p);
-      [0,1,2].forEach(function(i){
-        document.getElementById("s" + i).classList.add((i < 2 ? validFactors : validProd) ? "good" : "bad");
-      });
+      if(slots.indexOf(null) !== -1){ msgEl.textContent="أكمل المربعات الثلاثة أولاً"; msgEl.className="msg no"; return; }
+      var okF = (slots[0]===f1 && slots[1]===f2) || (slots[0]===f2 && slots[1]===f1);
+      var okP = slots[2]===prod;
+      [0,1,2].forEach(function(i){ document.getElementById("s"+i).classList.add((i<2?okF:okP)?"good":"bad"); });
       locked = true;
-      if(validFactors && validProd){
-        msgEl.textContent = "✓ ممتاز! " + ar(slots[0]) + " × " + ar(slots[1]) + " = " + ar(slots[2]);
-        msgEl.className = "msg ok"; nextRound(true);
-      }else{
-        msgEl.textContent = "✗ الصحيح: " + ar(a) + " × " + ar(b) + " = " + ar(p);
-        msgEl.className = "msg no"; nextRound(false);
-      }
+      msgEl.textContent = (okF&&okP) ? "✓ ممتاز!" : ("✗ الصحيح: " + ar(f1) + " × " + ar(f2) + " = " + ar(prod));
+      msgEl.className = "msg " + ((okF&&okP) ? "ok" : "no");
+      advanceSingle(okF && okP);
     };
-
     draw();
   }
 
   function renderQuick(){
-    var a = pickFactor();
-    var b = rand(1, 10);
-    var p = a * b;
-    var opts = shuffle([p, p + a, Math.max(1, p - b), a + b]);
+    var f1 = state.table ? state.table : rand(1, 10);
+    var f2 = (state.qIndex % 10) + 1;
+    var prod = f1 * f2;
+    var opts = shuffle([prod, prod + f1, Math.max(1, prod - f2), f1 + f2]);
     var card = document.getElementById("gameCard");
     card.innerHTML =
       "<div class='badge'>الضرب السريع</div>" +
       "<div class='prompt'>اختر ناتج الضرب الصحيح:</div>" +
-      "<div class='eq-wrap'><div class='eq-box'><span class='slot good'>" + ar(a) + "</span><span class='sym'>×</span><span class='slot good'>" + ar(b) + "</span><span class='sym'>=</span><span class='slot' id='qAns'>؟</span></div></div>" +
+      "<div class='eq-wrap'><div class='eq-box'><span class='slot good'>" + ar(f1) + "</span><span class='sym'>×</span><span class='slot good'>" + ar(f2) + "</span><span class='sym'>=</span><span class='slot' id='qAns'>؟</span></div></div>" +
       "<div class='bank' id='qOpts'></div>" +
       "<div class='msg' id='msg'></div>";
     var qOpts = document.getElementById("qOpts"), msgEl = document.getElementById("msg"), locked = false;
     opts.forEach(function(v){
-      var btn = document.createElement("button");
-      btn.type = "button"; btn.className = "bank-num"; btn.textContent = ar(v);
-      btn.onclick = function(){
-        if(locked) return;
-        locked = true;
-        var slot = document.getElementById("qAns");
-        slot.textContent = ar(v);
-        if(v === p){
-          slot.classList.add("good"); msgEl.textContent = "✓ إجابة صحيحة!"; msgEl.className = "msg ok"; nextRound(true);
-        }else{
-          slot.classList.add("bad"); msgEl.textContent = "✗ الناتج الصحيح هو " + ar(p); msgEl.className = "msg no"; nextRound(false);
-        }
+      var b = document.createElement("button"); b.type="button"; b.className="bank-num"; b.textContent=ar(v);
+      b.onclick = function(){
+        if(locked) return; locked = true;
+        var s = document.getElementById("qAns"); s.textContent = ar(v);
+        var ok = v === prod;
+        s.classList.add(ok ? "good" : "bad");
+        msgEl.textContent = ok ? "✓ إجابة صحيحة!" : ("✗ الناتج الصحيح هو " + ar(prod));
+        msgEl.className = "msg " + (ok ? "ok" : "no");
+        advanceSingle(ok);
       };
-      qOpts.appendChild(btn);
+      qOpts.appendChild(b);
     });
   }
 
   function renderGame(){
     renderTop();
-    if(state.mode === "cols") renderCols();
+    if(state.mode === "cols") renderColsRound();
     else if(state.mode === "family") renderFamily();
     else renderQuick();
   }
